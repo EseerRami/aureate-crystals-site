@@ -89,6 +89,12 @@ A sale was a mistake (refund, customer changed mind, you found a duplicate stone
 - Resolution: refund one buyer in Stripe Dashboard. The webhook ran for both but only took effect once (idempotent).
 - Mitigation if this becomes a real problem: switch to Stripe Inventory or a real database. For one-of-a-kind crystals at this scale, refunds are rare enough that it's not worth the complexity.
 
+## Gift card emails
+
+Verify `gifts.aureatecrystals.com` in the shop's Resend account and create a sending-only API key for that domain. In Netlify, save it as the production Functions secret `RESEND_API_KEY` and redeploy. The default sender is `Aureate Crystals <giftcards@gifts.aureatecrystals.com>`. To use another verified sender, set `GIFT_CARD_FROM_EMAIL` in the same environment. Replies go to `aureatecrystals@gmail.com`.
+
+Paid live purchases generate a private gift card email for the buyer and one for a distinct recipient, with a shared code and balance. Stripe sends the buyer's payment receipt separately. The signed checkout webhook processes the gift card immediately when configured. The scheduled `retry-gift-card-email` function checks pending purchases against Stripe every five minutes, including when the buyer closes checkout or an email service request fails. Test checkout never sends customer mail.
+
 ## What if I want to disable auto-mark-sold?
 
 Just remove the webhook endpoint in Stripe Dashboard. The function stays deployed but never fires. You can also delete `netlify/functions/stripe-webhook.js` if you want to remove it permanently.
