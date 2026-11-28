@@ -21,6 +21,7 @@
 import Stripe from 'stripe';
 import { cardStore } from '../lib/card-store.mjs';
 import giftCards from '../lib/gift-cards.js';
+import mail from '../lib/gift-card-mail.js';
 const { settleOrder } = giftCards;
 
 const REPO   = process.env.GITHUB_REPO;
@@ -117,7 +118,7 @@ export default async function handler(request) {
 
   const stripeKey = process.env.STRIPE_SECRET_KEY;
   const whSecret  = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!stripeKey || !whSecret || !REPO || !TOKEN) {
+  if (!stripeKey || !whSecret) {
     console.error('[webhook] missing required env vars');
     return new Response('Webhook misconfigured', { status: 500 });
   }
@@ -146,7 +147,11 @@ export default async function handler(request) {
   if (!session.livemode || !['paid', 'no_payment_required'].includes(session.payment_status)) {
     return new Response('ignored', { status: 200 });
   }
-  if (session.metadata?.gift_purchase) return new Response('gift card funded', { status: 200 });
+  if (session.metadata?.gift_purchase) {
+    try { await mail.deliverGiftCopies(cardStore('live'), session); }
+    catch { return new Response('Gift card email delivery pending', { status: 500 }); }
+    return new Response('gift card funded', { status: 200 });
+  }
   if (session.metadata?.gift_debit) {
     try { await settleOrder(cardStore('live'), session); }
     catch { return new Response('Gift card settlement pending', { status: 500 }); }
@@ -157,7 +162,8 @@ export default async function handler(request) {
     return new Response('no manifest', { status: 200 });
   }
 
-  // Process sequentially — keeps git history readable and avoids hammering
+  if (!REPO || !TOKEN) return new Response('Inventory update misconfigured', { status: 500 });
+  // Process sequentially - keeps git history readable and avoids hammering
   // the GitHub API. A handful of items per checkout is normal.
   for (const item of cart) {
     try {
