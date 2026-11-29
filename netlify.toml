@@ -1,6 +1,6 @@
 [build]
   # Regenerate index.html / data/*.json from content/products/ on every deploy.
-  command = "node scripts/build-catalog.js"
+  command = "npm run build"
   publish = "."
   functions = "netlify/functions"
 
