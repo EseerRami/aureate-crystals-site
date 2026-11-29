@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Grounding &amp; New Beginnings Mystery Box · Aureate Crystals</title>
+  <meta name="description" content="A one-time Aureate Crystals mystery box with rainbow moonstone, pyrite, selenite and ritual favorites. $49.99 plus $8 US shipping.">
+  <link rel="canonical" href="https://aureatecrystals.com/mystery-boxes/">
+  <link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/mystery-boxes/box.css">
+</head>
+<body>
+  <header><a class="brand" href="/">Aureate Crystals</a><a href="/#shop">Back to shop</a></header>
+  <main>
+    <section class="offer" aria-labelledby="title">
+      <div class="design" aria-hidden="true"><img src="/assets/logo.png" alt=""><span>Aureate Crystals</span><small>Mystery Box</small></div>
+      <div class="details">
+        <p class="edition">Aureate Crystals Mystery Box · Edition 01</p>
+        <h1 id="title">Grounding &amp;<br>New Beginnings</h1>
+        <p>Unwrap a rainbow moonstone palm stone, a pyrite turtle, and a selenite heart, along with a few small pieces for your daily rituals. The color and markings of each stone make every box a little different.</p>
+        <p class="price">$49.99 <span>+ $8 US shipping and applicable tax</span></p>
+        <form method="post" action="/.netlify/functions/mystery-box-checkout"><button>Buy the mystery box</button></form>
+        <p class="caption">One-time purchase. Limited to ten boxes. Ships from California within five business days.</p>
+        <p role="status" id="payment-status"></p>
+      </div>
+    </section>
+    <section class="inside"><h2>Inside the box</h2><dl>
+      <div><dt>Three crystals</dt><dd>Rainbow moonstone palm stone, pyrite turtle, and selenite heart.</dd></div>
+      <div><dt>Ritual favorites</dt><dd>A pendulum, white sage, palo santo, and a tealight.</dd></div>
+      <div><dt>Little keepsakes</dt><dd>A bracelet, a keychain, and an Aureate grounding guide.</dd></div>
+    </dl><a href="/mystery-boxes/guide/">Read the grounding guide</a></section>
+    <section class="policies"><h2>Shipping &amp; returns</h2>
+      <details><summary>When will my box ship?</summary><p>Amber Ramirez packs and ships each box from California within five business days of payment. US shipping is $8 per box. Carrier transit follows dispatch.</p></details>
+      <details><summary>Can I cancel or return my order?</summary><p>Email us before dispatch for a full refund. After dispatch, we accept claims for damaged, incorrect, or missing orders. Change-of-mind returns and exchanges are unavailable.</p>
+      <p>Contact us within seven days of delivery, or of the expected delivery date for a missing box. For damage, include photos of the item and packaging. Choose a replacement if available or a full refund including shipping and applicable tax. We cover any return postage for these issues.</p></details>
+      <details><summary>Who will process my payment?</summary><p>Amber sells and fulfills this physical box. Stripe processes the payment through her existing seller account. Your statement may show CRYSTALBAD.</p></details>
+    </section>
+  </main>
+  <footer><a href="mailto:aureatecrystals@gmail.com">Contact Aureate Crystals</a></footer>
+  <script>
+  const outcome = new URLSearchParams(location.search).get('checkout');
+  if (outcome === 'complete') document.getElementById('payment-status').textContent = 'Thank you for your order. Please check your email for your Stripe receipt.';
+  </script>
+</body></html>
