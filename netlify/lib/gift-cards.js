@@ -106,7 +106,7 @@ async function inspect(store, stripe, key, fingerprint) {
 
 async function redeem(store, stripe, code, params) {
   const key = keyFor(code);
-  const fingerprint = hash(JSON.stringify([params.line_items, params.success_url]));
+  const fingerprint = hash(JSON.stringify([params.line_items, params.success_url, ...(params.metadata?.therapy_cards ? [params.metadata.therapy_cards] : [])]));
   const { balance, record, url } = await inspect(store, stripe, key, fingerprint);
   if (url) return { url };
   const total = params.line_items.reduce((sum, line) => sum + line.quantity * line.price_data.unit_amount, 0);
