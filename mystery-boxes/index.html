@@ -3,35 +3,97 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Grounding &amp; New Beginnings Mystery Box · Aureate Crystals</title>
-  <meta name="description" content="A one-time Aureate Crystals mystery box with rainbow moonstone, pyrite, selenite and ritual favorites. $49.99 plus $8 US shipping.">
+  <meta name="description" content="A one-time Aureate Crystals mystery box with crystals, cleansing and charging items, and one tarot or oracle card. A $100 value for $79.99, plus $10 flat-rate US shipping.">
   <link rel="canonical" href="https://aureatecrystals.com/mystery-boxes/">
   <link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/mystery-boxes/box.css">
-</head>
-<body>
-  <header><a class="brand" href="/">Aureate Crystals</a><a href="/#shop">Back to shop</a></header>
+
+<link rel="stylesheet" href="/assets/brand-type.css">
+<link rel="stylesheet" href="/assets/site-shell.css"></head>
+<body class="shop-service">
+  <nav class="nav" id="nav">
+  <a href="/" id="home" class="nav-logo">
+    <img src="/assets/logo.png" alt="Aureate Crystals">
+    <span>Aureate Crystals</span>
+  </a>
+<div class="nav-links" id="navLinks">
+    <a href="/">Home</a>
+    <details class="shop-menu" id="shopMenu">
+      <summary>Shop</summary>
+      <div class="shop-menu-list">
+        <a href="/#shop" id="shop">Shop all</a>
+        <details>
+          <summary>Crystal Type</summary>
+          <a href="/#shop/crystal-type" data-label="Crystal Type">All Crystal Types</a>
+          <details>
+            <summary>Polished</summary>
+            <a href="/#shop/crystal-type/polished" data-label="Polished">All Polished</a>
+            <a href="/#shop/crystal-type/polished/bumblebee-jasper">Bumblebee Jasper</a>
+            <a href="/#shop/crystal-type/polished/sumatran-blue-amber">Sumatran Blue Amber</a>
+          </details>
+          <details>
+            <summary>Specimen</summary>
+            <a href="/#shop/crystal-type/specimen" data-label="Specimen">All Specimens</a>
+            <a href="/#shop/crystal-type/specimen/black-tourmaline">Black Tourmaline</a>
+            <a href="/#shop/crystal-type/specimen/quartz">Quartz</a>
+            <a href="/#shop/crystal-type/specimen/feldspar">Feldspar</a>
+          </details>
+        </details>
+        <details>
+          <summary>Statement Pieces</summary>
+          <a href="/#shop/statement-pieces" data-label="Statement Pieces">All Statement Pieces</a>
+          <a href="/#shop/statement-pieces/polished" data-label="Polished Statement Pieces">Polished</a>
+          <a href="/#shop/statement-pieces/specimen" data-label="Statement Specimens">Specimen</a>
+        </details>
+        <details>
+          <summary>Jewelry</summary>
+          <a href="/#shop/jewelry" data-label="Jewelry">All Jewelry</a>
+          <a href="/#shop/jewelry/wire-wrapped">Wire Wrapped</a>
+          <a href="/#shop/jewelry/pendants">Pendants</a>
+          <a href="/#shop/jewelry/rings">Rings</a>
+          <a href="/#shop/jewelry/bracelets">Bracelets</a>
+        </details>
+        <a href="/#shop/cleansing">Cleansing</a>
+        <a href="/mystery-boxes/">Mystery Box</a>
+      </div>
+    </details>
+    <a id="giftCardsLink" href="/gift-cards/">Gift Cards</a>
+    <a href="/crystal-therapy/">Crystal therapy</a>
+    <a href="/about/">About</a>
+    <a href="https://www.tiktok.com/@aureate_crystals">Live sales</a>
+    <a href="mailto:aureatecrystals@gmail.com">Order help</a>
+  </div>
+  <button type="button" class="cart-btn" aria-label="Open cart" data-cart>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block">
+      <path d="M2 3h3l2.4 12h11.8L22 6H6"/>
+      <circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>
+    </svg>
+    <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+  </button>
+  <button type="button" class="nav-toggle" id="navToggle" aria-label="Navigation menu" aria-controls="navLinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
   <main>
     <section class="offer" aria-labelledby="title">
       <div class="design" aria-hidden="true"><img src="/assets/logo.png" alt=""><span>Aureate Crystals</span><small>Mystery Box</small></div>
       <div class="details">
         <p class="edition">Aureate Crystals Mystery Box · Edition 01</p>
         <h1 id="title">Grounding &amp;<br>New Beginnings</h1>
-        <p>Unwrap a rainbow moonstone palm stone, a pyrite turtle, and a selenite heart, along with a few small pieces for your daily rituals. The color and markings of each stone make every box a little different.</p>
-        <p class="price">$49.99 <span>+ $8 US shipping and applicable tax</span></p>
+        <p>Open your box slowly. Let the colors of the crystals catch your eye, choose a stone to hold, and turn over your card. Each box brings together a little wonder and a quiet moment to make your own.</p>
+        <p class="price">$79.99 <span>$100 retail value</span><span>$10 flat-rate US shipping, plus applicable tax</span></p>
         <form method="post" action="/.netlify/functions/mystery-box-checkout"><button>Buy the mystery box</button></form>
         <p class="caption">One-time purchase. Limited to ten boxes. Ships from California within five business days.</p>
         <p role="status" id="payment-status"></p>
       </div>
     </section>
     <section class="inside"><h2>Inside the box</h2><dl>
-      <div><dt>Three crystals</dt><dd>Rainbow moonstone palm stone, pyrite turtle, and selenite heart.</dd></div>
-      <div><dt>Ritual favorites</dt><dd>A pendulum, white sage, palo santo, and a tealight.</dd></div>
-      <div><dt>Little keepsakes</dt><dd>A bracelet, a keychain, and an Aureate grounding guide.</dd></div>
+      <div><dt>Crystals</dt><dd>A handpicked selection of stones to hold, display, and get to know.</dd></div>
+      <div><dt>Cleansing &amp; charging</dt><dd>Items chosen to help you cleanse and charge your crystals as part of your own ritual.</dd></div>
+      <div><dt>A card for reflection</dt><dd>One tarot or oracle card. Let its imagery be a starting point for a journal entry or an intention for the day.</dd></div>
     </dl><a href="/mystery-boxes/guide/">Read the grounding guide</a></section>
     <section class="policies"><h2>Shipping &amp; returns</h2>
-      <details><summary>When will my box ship?</summary><p>Amber Ramirez packs and ships each box from California within five business days of payment. US shipping is $8 per box. Carrier transit follows dispatch.</p></details>
-      <details><summary>Can I cancel or return my order?</summary><p>Email us before dispatch for a full refund. After dispatch, we accept claims for damaged, incorrect, or missing orders. Change-of-mind returns and exchanges are unavailable.</p>
-      <p>Contact us within seven days of delivery, or of the expected delivery date for a missing box. For damage, include photos of the item and packaging. Choose a replacement if available or a full refund including shipping and applicable tax. We cover any return postage for these issues.</p></details>
-      <details><summary>Who will process my payment?</summary><p>Amber sells and fulfills this physical box. Stripe processes the payment through her existing seller account. Your statement may show CRYSTALBAD.</p></details>
+      <details><summary>When will my box ship?</summary><p>We ship your box from California within five business days of payment. Shipping is a flat $10 per box anywhere in the United States.</p></details>
+      <details><summary>What if my item arrives damaged or I receive the wrong item?</summary><p><strong>All sales are final.</strong> If an item arrives damaged or you receive the wrong item, please email <a href="mailto:aureatecrystals@gmail.com">aureatecrystals@gmail.com</a> within seven days of delivery. Include clear photos of both the packaging and the damaged or incorrect item so we can review your order.</p></details>
     </section>
   </main>
   <footer><a href="mailto:aureatecrystals@gmail.com">Contact Aureate Crystals</a></footer>
@@ -39,4 +101,4 @@
   const outcome = new URLSearchParams(location.search).get('checkout');
   if (outcome === 'complete') document.getElementById('payment-status').textContent = 'Thank you for your order. Please check your email for your Stripe receipt.';
   </script>
-</body></html>
+<script src="/assets/site-menu.js"></script></body></html>
