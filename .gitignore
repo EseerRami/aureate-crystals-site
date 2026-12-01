@@ -10,3 +10,4 @@ scraper/progress.json
 scraper/diagnose-output.txt
 box-dashboard/dashboard.bundle.js
 box-dashboard/dashboard.bundle.js.LEGAL.txt
+/dist/
