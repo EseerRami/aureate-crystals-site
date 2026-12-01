@@ -1,0 +1,7 @@
+#consult select{display:block;width:100%;padding:.75rem;margin:.4rem 0 1.4rem;font:inherit;background:white;color:inherit;border:1px solid #b6a996;border-radius:6px}
+#stones article,fieldset{border:0;border-top:1px solid #d7cdbb;padding:1.2rem 0;margin:1rem 0}
+#stones img{float:right;width:84px;height:84px;object-fit:contain;background:white;margin:0 0 10px 16px}#stones h3{margin-top:0}
+.choice{display:flex;align-items:center;gap:.65rem;font-size:1rem}.choice input{width:18px;height:18px}
+#result .actions{margin-top:1rem}legend{font-weight:600}#status:empty{display:none}
+@media print{#nav,#consult,#selection fieldset,.choice,#price,#add,#result .actions,#result article button{display:none}main{padding:0}article{break-inside:avoid}}
+.birthday div{display:flex;gap:.65rem}.birthday select{min-width:0}.birthday output{font-weight:600}
