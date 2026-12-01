@@ -1,0 +1,38 @@
+{
+  "name": "Sunset Labradorite — XL Statement Freeform",
+  "price": 444,
+  "available": true,
+  "image": "/assets/products/sunset-labradorite-01.png",
+  "photos": [
+    "/assets/products/sunset-labradorite-02.png",
+    "/assets/products/sunset-labradorite-03.png",
+    "/assets/products/sunset-labradorite-04.png",
+    "/assets/products/sunset-labradorite-05.png",
+    "/assets/products/sunset-labradorite-06.png",
+    "/assets/products/sunset-labradorite-07.png",
+    "/assets/products/sunset-labradorite-08.png",
+    "/assets/products/sunset-labradorite-09.png",
+    "/assets/products/sunset-labradorite-10.png"
+  ],
+  "categories": [
+    "statement-pieces/polished"
+  ],
+  "chakra": [
+    "third-eye",
+    "crown"
+  ],
+  "zodiac": [
+    "Leo",
+    "Scorpio",
+    "Sagittarius"
+  ],
+  "properties": [
+    "Transformation",
+    "Intuition",
+    "Protection"
+  ],
+  "weight": "Over 10 lb",
+  "description": "A magnificent polished sunset labradorite statement piece featuring warm golden, orange, copper, and rosy iridescent flashes across a natural smoky-gray matrix. Fine white veining, dark mineral inclusions, and a sculptural freeform shape give this substantial specimen exceptional display appeal.\n\nWeight: Over 10 lb",
+  "created": "2026-12-01T04:34:00Z",
+  "oneOfAKind": true
+}

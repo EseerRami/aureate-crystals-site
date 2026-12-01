@@ -1,3 +1,4 @@
+import {selectedCards,saveCards,bindCards,readOrderCard} from '../lib/therapy-orders.mjs';
 /**
  * Netlify Function — POST /.netlify/functions/create-checkout
  *
@@ -32,6 +33,15 @@ function loadCatalog() {
 }
 
 export default async function handler(request) {
+  const url=new URL(request.url);
+  if(request.method==='GET' && url.searchParams.has('card')){
+    const {mode,key}=checkoutContext(request,url.searchParams.get('mode'));
+    const headers={'Content-Type':'text/plain; charset=UTF-8','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff'};
+    try {
+      const details=await readOrderCard(mode,url.searchParams.get('card'),new Stripe(key));
+      return new Response(details || 'Card unavailable.',{status:details ? 200 : 404,headers});
+    } catch {return new Response('Please try again later.',{status:503,headers});}
+  }
   if (request.method !== 'POST') {
     return Response.json({ error: 'Method not allowed' }, { status: 405 });
   }
@@ -64,6 +74,7 @@ export default async function handler(request) {
   // metadata — the post-purchase webhook reads it back to mark items sold.
   const line_items = [];
   const cartManifest = [];
+  const seenOriginals = new Set();
   for (const item of items) {
     const productId = String(item.id);
     const variantName = (item.variantName || '').toString();
@@ -77,6 +88,10 @@ export default async function handler(request) {
       return Response.json({ error: `Unknown product id ${productId}` }, { status: 400 });
     }
 
+    if (product.oneOfAKind === true) {
+      if (qty !== 1 || seenOriginals.has(productId)) return Response.json({error:'Only one of this exact piece is available.'},{status:400});
+      seenOriginals.add(productId);
+    }
     let unitAmount;           // cents
     let displayName = product.name;
 
@@ -127,6 +142,10 @@ export default async function handler(request) {
     line_items,
     success_url: `${origin}${returnPath}?checkout=success`,
     cancel_url: `${origin}${returnPath}?checkout=cancel`,
+    shipping_options: [{ shipping_rate_data: {
+      display_name: 'Flat-rate shipping', type: 'fixed_amount',
+      fixed_amount: { amount: 1000, currency: 'usd' },
+    } }],
     shipping_address_collection: { allowed_countries: ['US', 'CA'] },
     phone_number_collection: { enabled: false },
     automatic_tax: { enabled: false },
@@ -140,11 +159,23 @@ export default async function handler(request) {
       chunks.map((c, i) => ['cart_' + i, c]).concat([['cart_chunks', String(chunks.length)]])
     );
   }
+  let cards;
+  try { cards=selectedCards(items); } catch {return Response.json({error:"Please select your Crystal Therapy recommendation again."},{status:400});}
   let session;
   try {
+    if(cards.length){
+      const id=await saveCards(mode,cards);
+      sessionParams.metadata.therapy_cards=id;
+      const link=new URL('/.netlify/functions/create-checkout','https://aureatecrystals.com');
+      link.searchParams.set('card',id);
+      if(mode==='test')link.searchParams.set('mode','test');
+      sessionParams.metadata.affirmation_card=link.href;
+      sessionParams.payment_intent_data={metadata:{affirmation_card:link.href}};
+    }
     session = body.giftCode
       ? await redeem(cardStore(mode), stripe, body.giftCode, sessionParams)
       : await stripe.checkout.sessions.create(sessionParams);
+    if(cards.length && session.id)await bindCards(mode,sessionParams.metadata.therapy_cards,session.id);
   } catch (err) {
     if (!(err instanceof GiftError)) console.error('Checkout unavailable', err.name, err.code || '');
     return Response.json({ error: err instanceof GiftError ? err.message : 'Checkout is temporarily unavailable. Please try again.' },

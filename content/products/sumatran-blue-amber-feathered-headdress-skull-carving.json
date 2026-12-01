@@ -1,0 +1,30 @@
+{
+  "name": "Sumatran Blue Amber – Feathered Headdress Skull Carving",
+  "price": 875,
+  "available": true,
+  "oneOfAKind": true,
+  "chakra": ["solar-plexus"],
+  "zodiac": ["Leo"],
+  "properties": ["Warmth", "Vitality", "Confidence"],
+  "image": "/assets/products/sumatran-blue-amber/three-quarter.jpg",
+  "photos": [
+    "/assets/products/sumatran-blue-amber/front.jpg",
+    "/assets/products/sumatran-blue-amber/front-lit.jpg",
+    "/assets/products/sumatran-blue-amber/left.jpg",
+    "/assets/products/sumatran-blue-amber/back-in-hand.jpg",
+    "/assets/products/sumatran-blue-amber/right.jpg",
+    "/assets/products/sumatran-blue-amber/three-quarter-detail.jpg",
+    "/assets/products/sumatran-blue-amber/uv-three-quarter.jpg",
+    "/assets/products/sumatran-blue-amber/uv-left.jpg",
+    "/assets/products/sumatran-blue-amber/uv-back.jpg",
+    "/assets/products/sumatran-blue-amber/uv-right.jpg",
+    "/assets/products/sumatran-blue-amber/uv-front.jpg",
+    "/assets/products/sumatran-blue-amber/uv-front-wide.jpg"
+  ],
+  "categories": [
+    "statement-pieces/polished",
+    "crystal-type/polished/sumatran-blue-amber"
+  ],
+  "description": "Layers of carved feathers sweep back from the brow of this polished Sumatran blue amber skull. In daylight, honey-gold streaks catch the light across the deep brown face. Under UV light, the carving glows blue, tracing the ridges of the headdress and the contours around the eyes. The gallery shows the same piece in both lighting conditions, with a hand-held view for scale.",
+  "created": "2026-11-29T19:20:00Z"
+}

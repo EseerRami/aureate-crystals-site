@@ -1,0 +1,21 @@
+:root{--title-font:Georgia,'Times New Roman',serif;--reading-font:Arial,Helvetica,sans-serif}
+body,button,input,textarea,select{font-family:var(--reading-font)}
+h1,h2,h3,.product-name,.feature-copy h1{font-family:var(--title-font);font-style:normal;letter-spacing:-.018em}
+#nav,#nav.scrolled{position:sticky;inset:0 0 auto;z-index:80;display:flex;width:100%;max-width:none;box-sizing:border-box;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:nowrap;padding:7px clamp(14px,4vw,60px);margin:0;background:#fffcf7;color:#382d22;border:0;border-bottom:1px solid #d9cebf;box-shadow:none;backdrop-filter:none}
+#nav .nav-logo{display:flex;align-items:center;gap:9px;margin-right:auto;text-decoration:none;color:inherit}
+#nav .nav-logo img{width:32px;height:36px;object-fit:contain}
+#nav .nav-logo span{font:normal clamp(17px,3.8vw,24px)/1.2 Georgia,serif;letter-spacing:.01em;text-transform:none;color:inherit}
+#nav .cart-btn,#nav .nav-toggle{position:relative;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:#654c2c;width:44px;height:44px;padding:9px;cursor:pointer;margin:0}
+#nav .nav-toggle{flex-direction:column;gap:5px}
+#nav .nav-toggle span{display:block;width:22px;height:2px;background:currentColor}
+#nav .nav-links{display:none}
+#nav .nav-links.open{position:absolute;inset:100% 0 auto auto;display:block;width:min(100%,360px);max-height:75vh;overflow:auto;box-sizing:border-box;padding:12px 20px;background:#fffcf7;border:1px solid #d9cebf;box-shadow:0 10px 22px #33281914;text-align:left}
+#nav .nav-links a,#nav .nav-links summary{display:block;padding:10px 0;text-align:left;color:#382d22;font:normal 16px/1.4 Arial,sans-serif;text-decoration:none;text-transform:none;letter-spacing:normal;cursor:pointer}
+#nav .nav-links summary{display:list-item}
+#nav .shop-menu-list{position:static;width:auto;max-height:none;overflow:visible;background:transparent;box-shadow:none;border:0;padding:0 0 0 14px}
+#nav details:not([open])>.shop-menu-list{display:none}
+#nav .cart-count:empty,#nav [data-cart] .cart-count{display:none}
+.object-feature{margin-top:26px}.object-feature video{width:100%;height:auto;aspect-ratio:4/3;display:block;background:#fff;object-fit:contain}
+.shop-footer{display:block;font:16px/1.4 Georgia,serif;letter-spacing:normal}
+#entry textarea{margin-bottom:18px}
+@media(max-width:700px){.object-feature{margin-top:18px}.shop-footer{padding:22px 5%}}

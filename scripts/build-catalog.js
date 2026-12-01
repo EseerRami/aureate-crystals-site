@@ -30,7 +30,17 @@ fs.mkdirSync(CONTENT, { recursive: true });
 const files = fs.readdirSync(CONTENT).filter(f => f.endsWith('.json'));
 const allProducts = files.map(f => {
   const data = JSON.parse(fs.readFileSync(path.join(CONTENT, f), 'utf-8'));
-  return { ...data, id: f.replace(/\.json$/, '') };
+  const id = f.replace(/\.json$/, '');
+  const chakra = toTagArray(data.chakra).map(associationName);
+  const zodiac = toTagArray(data.zodiac).map(associationName);
+  const properties = toTagArray(data.properties ?? data.keywords);
+  if (!chakra.length || !zodiac.length) {
+    throw new Error(f + ' needs at least one chakra and one zodiac association.');
+  }
+  if (properties.length !== 3 || new Set(properties.map(s => s.toLowerCase())).size !== 3) {
+    throw new Error(f + ' needs exactly three distinct metaphysical keywords.');
+  }
+  return { ...data, id, chakra, zodiac, properties };
 });
 
 // Hide unavailable from the public site. They stay in content/ so wife can
@@ -47,16 +57,18 @@ const products = allProducts
 
 // ───── Helpers ─────
 function escapeJsString(s) {
-  return JSON.stringify(s);
+  return JSON.stringify(s)?.replace(/</g, '\\u003c');
 }
 function arrLit(arr) {
   return '[' + arr.map(escapeJsString).join(',') + ']';
 }
 // Decap's tag-list widget stores values as a CSV string. Accept either form.
 function toTagArray(v) {
-  if (Array.isArray(v)) return v.filter(Boolean);
-  if (typeof v === 'string') return v.split(',').map(s => s.trim()).filter(Boolean);
-  return [];
+  const values = typeof v === 'string' ? v.split(',') : v;
+  return Array.isArray(values) ? values.filter(s => typeof s === 'string').map(s => s.trim()).filter(Boolean) : [];
+}
+function associationName(value) {
+  return value.toLowerCase().replace(/[-_]/g, ' ').replace(/\b[a-z]/g, c => c.toUpperCase());
 }
 
 // ───── Build inline PRODUCTS array ─────
@@ -66,9 +78,16 @@ const productLines = products.map(p => {
     `name:${escapeJsString(p.name)}`,
     `price:${typeof p.price === 'number' ? p.price : 0}`,
     `image:${escapeJsString(p.image || '')}`,
-    `chakra:${arrLit(p.chakra || [])}`,
-    `properties:${arrLit(toTagArray(p.properties))}`,
+    `chakra:${arrLit(p.chakra)}`,
+    `zodiac:${arrLit(p.zodiac)}`,
+    `properties:${arrLit(p.properties)}`,
   ];
+  if (p.oneOfAKind === true) fields.push('oneOfAKind:true');
+  const gallery = [p.image, ...(p.photos || [])].filter(Boolean);
+  if (gallery.length && gallery.every(src => src.startsWith('/assets/products/') &&
+    fs.existsSync(path.join(ROOT, src.replace(/\/([^/]+)$/, '/thumbs/$1'))))) {
+    fields.push('hasThumbnails:true');
+  }
   if (Array.isArray(p.photos) && p.photos.length) fields.push(`photos:${arrLit(p.photos)}`);
   const categories = toTagArray(p.categories);
   if (categories.length) fields.push(`categories:${arrLit(categories)}`);
@@ -114,14 +133,30 @@ for (const p of products) {
 const variantsBlock = 'const VARIANTS = ' + JSON.stringify(variantsObj) + ';';
 
 // ───── Write index.html with both blocks replaced ─────
-let html = fs.readFileSync(INDEX, 'utf-8');
+const kit = {id:'therapy-cleansing-kit',name:'Cleanse & charge kit',price:8,image:''};
+const therapyProducts = [kit];
+const designated = allProducts.filter(p=>p.crystalTherapy === true);
+const launchPieces = new Set(['sumatran-blue-amber-feathered-headdress-skull-carving','bumblebee-jasper-skull-with-headdress','black-tourmaline-quartz-on-feldspar']);
+const selection = designated.length ? designated : allProducts.filter(p=>launchPieces.has(p.id));
+const stones = selection.flatMap(p=>{
+  const options = p.variants?.length ? p.variants : [null];
+  return options.map(v=>({
+    id: v ? JSON.stringify([p.id,v.name]) : p.id,
+    available:p.available!==false && (!v || !!v.available), exact:!designated.length, productId:p.id, variantName:v?.name || '', name:v ? p.name+' · '+v.name : p.name,
+    price:v ? v.price : p.price, image:v?.image || p.image || '',
+    theme:[...toTagArray(p.properties),p.description || ''].join(' ').slice(0,500),
+    hz:Number.isFinite(p.therapyFrequency) && p.therapyFrequency >= 20 && p.therapyFrequency <= 2000 ? p.therapyFrequency : 432
+  })).filter(s=>Number.isFinite(s.price) && s.price>0);
+});
+fs.writeFileSync(path.join(ROOT,'crystal-therapy','catalog.json'),JSON.stringify({kit,stones},null,2)+'\n');
+let html = fs.readFileSync(INDEX, 'utf-8').replace(/const THERAPY_PRODUCTS = .*?;\n/, ()=>'const THERAPY_PRODUCTS = '+JSON.stringify(therapyProducts)+';\n');
 
 const productsRe = /const PRODUCTS\s*=\s*\[[\s\S]*?\n\];/;
 if (!productsRe.test(html)) {
   console.error('❌ Could not find PRODUCTS array in index.html');
   process.exit(1);
 }
-html = html.replace(productsRe, productsBlock);
+html = html.replace(productsRe, () => productsBlock);
 
 const variantsRe = /const VARIANTS\s*=\s*\{[^\n]*\};/;
 if (!variantsRe.test(html)) {
@@ -162,8 +197,9 @@ const slimProducts = products.map(p => ({
   name: p.name,
   price: p.price,
   image: p.image || '',
+  ...(p.oneOfAKind === true ? { oneOfAKind: true } : {}),
 }));
-fs.writeFileSync(OUT_PROD, JSON.stringify(slimProducts, null, 2));
+fs.writeFileSync(OUT_PROD, JSON.stringify([...slimProducts,...therapyProducts], null, 2));
 
 // ───── Write data/variant-prices.clean.json (server variant validation) ─────
 const variantsForServer = {};
@@ -320,3 +356,5 @@ const AUDIT_DIR = path.join(ROOT, 'audit');
 fs.mkdirSync(AUDIT_DIR, { recursive: true });
 fs.writeFileSync(path.join(AUDIT_DIR, 'index.html'), auditHtml);
 console.log(`✅ Wrote audit page → audit/index.html (${auditProducts.length} entries)`);
+
+require('./build-piece-pages')(ROOT, allProducts);

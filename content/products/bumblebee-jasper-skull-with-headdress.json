@@ -1,0 +1,20 @@
+{
+  "name": "Bumblebee Jasper Skull with Headdress",
+  "price": 267,
+  "available": true,
+  "oneOfAKind": true,
+  "chakra": ["sacral", "solar-plexus"],
+  "zodiac": ["Taurus", "Leo"],
+  "properties": ["Courage", "Creativity", "Motivation"],
+  "image": "/assets/products/bumblebee-jasper-skull/front.jpg",
+  "photos": [
+    "/assets/products/bumblebee-jasper-skull/three-quarter.jpg",
+    "/assets/products/bumblebee-jasper-skull/side.jpg",
+    "/assets/products/bumblebee-jasper-skull/opposite-side.jpg",
+    "/assets/products/bumblebee-jasper-skull/back.jpg",
+    "/assets/products/bumblebee-jasper-skull/front-detail.jpg"
+  ],
+  "categories": ["crystal-type/polished/bumblebee-jasper"],
+  "description": "This 2.7 lb skull is hand-carved from high-quality Indonesian Bumblebee Jasper. Golden-orange bands run through the gray and cream stone, crossing the brow and continuing around the back. Fine grooves define each feather of the headdress, and the polished face brings out the stone’s color and pattern. You’ll receive the exact carving pictured.",
+  "created": "2026-11-29T17:35:47Z"
+}

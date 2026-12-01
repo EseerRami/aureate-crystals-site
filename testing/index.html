@@ -12,7 +12,7 @@
   window.AUREATE_MODE = "test";
   window.AUREATE_MAINTENANCE = false;
 </script>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
 <style>
 /* ═══════════════════════════════════════════
    RESET & BASE
@@ -132,6 +132,7 @@ body {
 .shop-trail { text-align: center; color: var(--text); margin-bottom: 12px; }
 .shop-trail a { color: var(--gold); }
 .cart-btn {
+  background: transparent; border: 1px solid var(--gold-border); padding: 8px 12px; border-radius: 4px; font: inherit; white-space: nowrap;
   color: var(--gold) !important;
   cursor: pointer; position: relative;
 }
@@ -657,6 +658,7 @@ footer a {
     max-height: calc(100dvh - 100px); overflow-y: auto;
     border-bottom: 1px solid var(--gold-border);
   }
+  .cart-btn { margin-left: auto; margin-right: 10px; }
   .nav-toggle { display: flex; }
 }
 @media (max-width: 768px) {
@@ -709,6 +711,7 @@ footer a {
 .pdp-thumbs button[aria-pressed="true"] { border-color: var(--gold); }
 .pdp-thumbs img { display: block; width: 44px; height: 44px; object-fit: cover; }
 .pdp-description { font-size: 15px; line-height: 1.55; white-space: pre-line; margin-bottom: 20px; }
+.pdp-associations { margin-bottom: 20px; line-height: 1.55; }
 .pdp-main-img {
   display: block; width: 100%; aspect-ratio: 1; object-fit: contain;
   border-radius: 12px 0 0 12px;
@@ -802,7 +805,9 @@ footer a {
     });
   }
 </script>
-</head>
+<script>if (['#dream','#about'].includes(location.hash) || new URLSearchParams(location.search).has('dream_order')) location.replace((location.hash === '#about' ? '/about/' : '/dream/') + location.search);</script><link rel="stylesheet" href="/assets/store-light.css">
+<link rel="stylesheet" href="/assets/brand-type.css">
+<link rel="stylesheet" href="/assets/storefront.css"><link rel="stylesheet" href="/assets/site-shell.css"></head>
 <body>
 
 <!-- TEST MODE BANNER (shown only on /testing/) -->
@@ -847,11 +852,7 @@ footer a {
     <img src="/assets/logo.png" alt="Aureate Crystals">
     <span>Aureate Crystals</span>
   </a>
-  <form class="nav-search" id="inventorySearch" role="search" aria-label="All inventory">
-    <input type="search" id="headerSearch" aria-label="Search all inventory" placeholder="Search inventory" enterkeyhint="search">
-    <button type="submit">Search</button>
-  </form>
-  <div class="nav-links" id="navLinks">
+<div class="nav-links" id="navLinks">
     <a href="#home">Home</a>
     <details class="shop-menu" id="shopMenu">
       <summary>Shop</summary>
@@ -860,7 +861,12 @@ footer a {
         <details>
           <summary>Crystal Type</summary>
           <a href="#shop/crystal-type" data-label="Crystal Type">All Crystal Types</a>
-          <a href="#shop/crystal-type/polished">Polished</a>
+          <details>
+            <summary>Polished</summary>
+            <a href="#shop/crystal-type/polished" data-label="Polished">All Polished</a>
+            <a href="#shop/crystal-type/polished/bumblebee-jasper">Bumblebee Jasper</a>
+            <a href="#shop/crystal-type/polished/sumatran-blue-amber">Sumatran Blue Amber</a>
+          </details>
           <details>
             <summary>Specimen</summary>
             <a href="#shop/crystal-type/specimen" data-label="Specimen">All Specimens</a>
@@ -869,7 +875,12 @@ footer a {
             <a href="#shop/crystal-type/specimen/feldspar">Feldspar</a>
           </details>
         </details>
-        <a href="#shop/statement-pieces">Statement Pieces</a>
+        <details>
+          <summary>Statement Pieces</summary>
+          <a href="#shop/statement-pieces" data-label="Statement Pieces">All Statement Pieces</a>
+          <a href="#shop/statement-pieces/polished" data-label="Polished Statement Pieces">Polished</a>
+          <a href="#shop/statement-pieces/specimen" data-label="Statement Specimens">Specimen</a>
+        </details>
         <details>
           <summary>Jewelry</summary>
           <a href="#shop/jewelry" data-label="Jewelry">All Jewelry</a>
@@ -879,259 +890,46 @@ footer a {
           <a href="#shop/jewelry/bracelets">Bracelets</a>
         </details>
         <a href="#shop/cleansing">Cleansing</a>
-        <a href="#shop/sale">Sale</a>
-        <a href="#shop/wholesale">Wholesale</a>
+        <a href="/mystery-boxes/">Mystery Box</a>
       </div>
     </details>
-    <a href="/mystery-boxes/">Mystery Box</a>
     <a id="giftCardsLink" href="/gift-cards/">Gift Cards</a>
-    <a href="#dream">Dream Package</a>
-    <a href="#about">About</a>
-    <a href="#" class="cart-btn" onclick="toggleCart(event)">Cart <span class="cart-count" id="cartCount">0</span></a>
+    <a href="/crystal-therapy/">Crystal therapy</a>
+    <a href="/about/">About</a>
+    <a href="https://www.tiktok.com/@aureate_crystals">Live sales</a>
+    <a href="mailto:aureatecrystals@gmail.com">Order help</a>
   </div>
+  <button type="button" class="cart-btn" aria-label="Open cart" aria-controls="cartPanel" onclick="toggleCart(event)">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block">
+      <path d="M2 3h3l2.4 12h11.8L22 6H6"/>
+      <circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>
+    </svg>
+    <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+  </button>
   <button type="button" class="nav-toggle" id="navToggle" onclick="toggleNav()" aria-label="Navigation menu" aria-controls="navLinks" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </nav>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-glow"></div>
-  <div class="hero-content">
-    <div class="hero-badge">✦ Welcome to ✦</div>
-    <h1 class="hero-title">Aureate Crystals</h1>
-    <div class="hero-divider"></div>
-    <p class="hero-tagline">Healing · Energy · Transformation</p>
-    <div class="hero-ctas">
-      <a href="#shop" class="btn-primary">Shop Crystals</a>
-      <a href="#dream" class="btn-outline">✦ Dream Package</a>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURED -->
-<section class="section" id="featured">
-  <div class="reveal">
-    <div class="section-badge">✦ Best Sellers ✦</div>
-    <h2 class="section-title">Featured Crystals</h2>
-    <p class="section-subtitle">Our most loved healing stones</p>
-  </div>
-  <div class="featured-grid reveal" id="featuredGrid"></div>
-</section>
-
+<section class="object-feature" id="home"><video controls muted playsinline preload="none" poster="/assets/products/sumatran-blue-amber/three-quarter.jpg" aria-label="Collection film featuring amber in daylight and UV, jasper, and tourmaline"><source src="/assets/collection-film.mp4" type="video/mp4"></video><div class="feature-copy"><h1>The collection</h1><p>Sumatran blue amber, Indonesian jasper, and black tourmaline.</p></div></section>
 <!-- SHOP -->
 <section class="section" id="shop">
   <div class="reveal">
-    <div class="section-badge">✦ Crystal Shop ✦</div>
+
     <nav class="shop-trail" id="shopTrail" aria-label="Shop categories" hidden></nav>
-    <h2 class="section-title" id="shopTitle" tabindex="-1">Explore Our Collection</h2>
+    <h2 class="section-title" id="shopTitle" tabindex="-1">Available pieces</h2>
   </div>
   <div class="shop-controls reveal">
     <input type="search" class="shop-search" id="shopSearch" aria-label="Search this collection" placeholder="Search this collection" enterkeyhint="search">
-    <button class="filter-btn active" data-sort="newest" onclick="sortProducts(this, 'newest')">Newest</button>
-    <button class="filter-btn" data-sort="price-low" onclick="sortProducts(this, 'price-low')">Price: Low</button>
-    <button class="filter-btn" data-sort="price-high" onclick="sortProducts(this, 'price-high')">Price: High</button>
+    <select class="shop-sort" aria-label="Sort pieces" onchange="sortProducts(this,this.value)"><option value="newest">Newest first</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select>
   </div>
   <div class="shop-count reveal" id="shopCount" role="status"></div>
   <div class="shop-grid reveal" id="shopGrid"></div>
   <button class="load-more-btn reveal" id="loadMoreBtn" onclick="loadMore()">Load More Crystals</button>
 </section>
 
-<!-- DREAM PACKAGE -->
-<section class="section" id="dream">
-  <div class="reveal">
-    <div class="section-badge" style="color: var(--purple);">✦ Mystical Experience ✦</div>
-    <h2 class="section-title">Dream Package</h2>
-    <p class="section-subtitle">Interpret your dreams · Discover your crystals · Find your frequency</p>
-  </div>
-  <div class="dream-container reveal">
-    <div class="dream-progress" id="dreamProgress">
-      <div class="dream-progress-dot active"></div>
-      <div class="dream-progress-dot"></div>
-      <div class="dream-progress-dot"></div>
-      <div class="dream-progress-dot"></div>
-    </div>
-
-    <!-- Step 1: Describe Dream -->
-    <div class="dream-step active" id="dreamStep1">
-      <p class="dream-prompt">Close your eyes, take a breath, and recall your dream...</p>
-      <textarea class="dream-textarea" id="dreamText" placeholder="Describe what you saw, felt, and experienced in your dream. Every detail matters — the colors, the feelings, the symbols..."></textarea>
-      <div class="dream-nav">
-        <button class="dream-btn" onclick="dreamNext(1)" id="dreamNext1">Continue Your Journey ✦</button>
-      </div>
-    </div>
-
-    <!-- Step 2: Emotion -->
-    <div class="dream-step" id="dreamStep2">
-      <p class="dream-prompt">What was the primary emotion in your dream?</p>
-      <div class="dream-options" id="emotionOptions">
-        <div class="dream-option" onclick="selectDreamOption(this, 'emotion')" data-value="peace">
-          <div class="option-icon">🕊</div>
-          <div class="option-label">Peace</div>
-        </div>
-        <div class="dream-option" onclick="selectDreamOption(this, 'emotion')" data-value="fear">
-          <div class="option-icon">🌑</div>
-          <div class="option-label">Fear</div>
-        </div>
-        <div class="dream-option" onclick="selectDreamOption(this, 'emotion')" data-value="wonder">
-          <div class="option-icon">✨</div>
-          <div class="option-label">Wonder</div>
-        </div>
-        <div class="dream-option" onclick="selectDreamOption(this, 'emotion')" data-value="confusion">
-          <div class="option-icon">🌀</div>
-          <div class="option-label">Confusion</div>
-        </div>
-        <div class="dream-option" onclick="selectDreamOption(this, 'emotion')" data-value="joy">
-          <div class="option-icon">☀️</div>
-          <div class="option-label">Joy</div>
-        </div>
-        <div class="dream-option" onclick="selectDreamOption(this, 'emotion')" data-value="longing">
-          <div class="option-icon">🌙</div>
-          <div class="option-label">Longing</div>
-        </div>
-      </div>
-      <div class="dream-nav">
-        <button class="dream-btn-outline" onclick="dreamBack(2)">Back</button>
-        <button class="dream-btn" onclick="dreamNext(2)" id="dreamNext2" disabled>Next ✦</button>
-      </div>
-    </div>
-
-    <!-- Step 3: Symbols -->
-    <div class="dream-step" id="dreamStep3">
-      <p class="dream-prompt">Which symbols appeared in your dream? (Select all that apply)</p>
-      <div class="dream-options" id="symbolOptions">
-        <div class="dream-option" onclick="toggleDreamOption(this, 'symbols')" data-value="water">
-          <div class="option-icon">🌊</div>
-          <div class="option-label">Water</div>
-        </div>
-        <div class="dream-option" onclick="toggleDreamOption(this, 'symbols')" data-value="flying">
-          <div class="option-icon">🦅</div>
-          <div class="option-label">Flying</div>
-        </div>
-        <div class="dream-option" onclick="toggleDreamOption(this, 'symbols')" data-value="animals">
-          <div class="option-icon">🐺</div>
-          <div class="option-label">Animals</div>
-        </div>
-        <div class="dream-option" onclick="toggleDreamOption(this, 'symbols')" data-value="crystals">
-          <div class="option-icon">💎</div>
-          <div class="option-label">Crystals</div>
-        </div>
-        <div class="dream-option" onclick="toggleDreamOption(this, 'symbols')" data-value="light">
-          <div class="option-icon">🔆</div>
-          <div class="option-label">Light</div>
-        </div>
-        <div class="dream-option" onclick="toggleDreamOption(this, 'symbols')" data-value="shadows">
-          <div class="option-icon">🌑</div>
-          <div class="option-label">Shadows</div>
-        </div>
-        <div class="dream-option" onclick="toggleDreamOption(this, 'symbols')" data-value="nature">
-          <div class="option-icon">🌿</div>
-          <div class="option-label">Nature</div>
-        </div>
-        <div class="dream-option" onclick="toggleDreamOption(this, 'symbols')" data-value="stars">
-          <div class="option-icon">⭐</div>
-          <div class="option-label">Stars</div>
-        </div>
-      </div>
-      <div class="dream-nav">
-        <button class="dream-btn-outline" onclick="dreamBack(3)">Back</button>
-        <button class="dream-btn" onclick="dreamNext(3)" id="dreamNext3">Next ✦</button>
-      </div>
-    </div>
-
-    <!-- Step 4: Seeking -->
-    <div class="dream-step" id="dreamStep4">
-      <p class="dream-prompt">What does your soul seek right now?</p>
-      <div class="dream-options" id="seekingOptions">
-        <div class="dream-option" onclick="selectDreamOption(this, 'seeking')" data-value="healing">
-          <div class="option-icon">💚</div>
-          <div class="option-label">Healing</div>
-        </div>
-        <div class="dream-option" onclick="selectDreamOption(this, 'seeking')" data-value="protection">
-          <div class="option-icon">🛡</div>
-          <div class="option-label">Protection</div>
-        </div>
-        <div class="dream-option" onclick="selectDreamOption(this, 'seeking')" data-value="clarity">
-          <div class="option-icon">🔮</div>
-          <div class="option-label">Clarity</div>
-        </div>
-        <div class="dream-option" onclick="selectDreamOption(this, 'seeking')" data-value="love">
-          <div class="option-icon">💗</div>
-          <div class="option-label">Love</div>
-        </div>
-        <div class="dream-option" onclick="selectDreamOption(this, 'seeking')" data-value="abundance">
-          <div class="option-icon">🌟</div>
-          <div class="option-label">Abundance</div>
-        </div>
-        <div class="dream-option" onclick="selectDreamOption(this, 'seeking')" data-value="transformation">
-          <div class="option-icon">🦋</div>
-          <div class="option-label">Transformation</div>
-        </div>
-      </div>
-      <div class="dream-nav">
-        <button class="dream-btn-outline" onclick="dreamBack(4)">Back</button>
-        <button class="dream-btn" onclick="generateDreamResults()" id="dreamNext4" disabled>Reveal My Path ✦</button>
-      </div>
-    </div>
-
-    <!-- Results -->
-    <div class="dream-step" id="dreamStep5">
-      <div class="dream-result" id="dreamInterpretation"></div>
-      <div id="dreamCrystals"></div>
-      <div style="margin-top: 32px;">
-        <h3 style="color: #c4b8e0; font-size: 18px; font-weight: 400; letter-spacing: 3px; text-align: center; margin-bottom: 20px;">✦ Healing Frequencies ✦</h3>
-        <div id="dreamFrequencies"></div>
-      </div>
-      <div class="dream-nav" style="margin-top: 40px;">
-        <button class="dream-btn-outline" onclick="resetDream()">Start New Journey</button>
-        <button class="dream-btn" onclick="addAllDreamCrystals()" id="addAllBtn" style="background: linear-gradient(135deg, var(--gold), var(--gold-dark));">Add All Crystals to Cart ✦</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="section" id="about">
-  <div class="reveal">
-    <div class="section-badge">✦ Our Story ✦</div>
-    <h2 class="section-title">About Aureate Crystals</h2>
-  </div>
-  <div class="about-grid reveal">
-    <div>
-      <p class="about-text">
-        Aureate Crystals is a curated collection of ethically sourced healing crystals, hand-selected for their energy, beauty, and transformative properties. Each crystal in our collection carries its own unique vibration, waiting to connect with the right soul.
-      </p>
-      <p class="about-text" style="margin-top: 16px;">
-        From raw specimens to polished palms, from rare moldavite to everyday amethyst — we believe every crystal finds its way to the person who needs it most. Our journey began with a love for the earth's most beautiful creations and a desire to share their healing power with the world.
-      </p>
-      <div class="about-socials">
-        <a href="#" class="social-link" title="Instagram">✦</a>
-      </div>
-    </div>
-    <div>
-      <div class="about-stats">
-        <div class="stat">
-          <div class="stat-number">2.2K+</div>
-          <div class="stat-label">Followers</div>
-        </div>
-        <div class="stat">
-          <div class="stat-number">602+</div>
-          <div class="stat-label">Crystals Sold</div>
-        </div>
-        <div class="stat">
-          <div class="stat-number">5.0</div>
-          <div class="stat-label">Star Rating</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- FOOTER -->
-<footer>
-  <p>© 2026 Aureate Crystals — Healing · Energy · Transformation</p>
-  <a href="mailto:aureatecrystals@gmail.com">Contact us</a>
-</footer>
+<footer class="shop-footer">Aureate Crystals</footer>
 
 <!-- CART OVERLAY -->
 <div class="cart-overlay" id="cartOverlay" onclick="toggleCart(event)"></div>
@@ -1146,6 +944,8 @@ footer a {
   <div class="cart-footer" id="cartFooter" style="display:none;">
     <label for="cartGiftCode">Gift card code (optional)</label>
     <input class="shop-search" id="cartGiftCode" type="text" placeholder="Enter gift card code" autocomplete="off" spellcheck="false" maxlength="48" style="width:100%;margin:6px 0 12px">
+    <div>Subtotal <span id="cartSubtotal"></span></div>
+    <div>Flat-rate shipping <span>$10.00</span></div>
     <div class="cart-total">
       <span class="cart-total-label">Total</span>
       <span class="cart-total-price" id="cartTotal">$0.00</span>
@@ -1165,8 +965,14 @@ footer a {
       </div>
       <div class="pdp-info">
         <div class="pdp-name" id="pdpName"></div>
-        <div class="pdp-price" id="pdpPrice"></div>
+        <div class="pdp-price" id="pdpPrice"></div><p class="piece-terms">$10 flat U.S. shipping per physical order.</p><a id="pieceHelp" class="piece-help">Ask about this piece</a>
         <div class="pdp-description" id="pdpDescription"></div>
+        <section class="pdp-associations" aria-label="Traditional crystal associations">
+          <h3>Traditional crystal associations</h3>
+          <div><strong>Chakras</strong> · <span id="pdpChakras"></span></div>
+          <div><strong>Zodiac</strong> · <span id="pdpZodiac"></span></div>
+          <div><strong>Keywords</strong> · <span id="pdpKeywords"></span></div>
+        </section>
         <div class="pdp-variants-label" id="pdpVariantsLabel">Select Style</div>
         <div class="pdp-selected-name" id="pdpSelectedName"></div>
         <div class="pdp-variants" id="pdpVariants"></div>
@@ -1233,13 +1039,23 @@ const IMG_CODES = [
 ];
 
 const PRODUCTS = [
-  { id:"black-tourmaline-quartz-on-feldspar", name:"Black Tourmaline (Schorl) with Quartz on Feldspar", price:433, image:"/assets/products/IMG_8579.jpeg", chakra:[], properties:[], photos:["/assets/products/IMG_8575.jpeg","/assets/products/IMG_8577.jpeg","/assets/products/IMG_8578.jpeg","/assets/products/IMG_8576.jpeg","/assets/products/IMG_8580.jpeg","/assets/products/IMG_8582.jpeg","/assets/products/IMG_8583.jpeg","/assets/products/IMG_8581.jpeg"], categories:["statement-pieces","crystal-type/specimen/black-tourmaline","crystal-type/specimen/quartz","crystal-type/specimen/feldspar"], description:"Clear quartz points rise from a bed of creamy white feldspar, with black tourmaline (schorl) crystals scattered across its stepped faces. At 11.2 lb, this natural specimen makes a substantial display piece. Each side shows a different arrangement of glassy quartz, ridged feldspar and slender black crystals.\n\nCondition and care\nSome edges show wear, and loose crystals can shed during handling. Minor crystal loss is possible. Choose a sturdy, permanent display spot and handle the specimen as little as possible. The price reflects its condition.\n\nIn crystal traditions, black tourmaline is associated with grounding, protection and emotional strength. Clear quartz is traditionally paired with it to amplify those qualities." }
+  { id:"sunset-labradorite-xl-statement-freeform", name:"Sunset Labradorite — XL Statement Freeform", price:444, image:"/assets/products/sunset-labradorite-01.png", chakra:["Third Eye","Crown"], zodiac:["Leo","Scorpio","Sagittarius"], properties:["Transformation","Intuition","Protection"], oneOfAKind:true, hasThumbnails:true, photos:["/assets/products/sunset-labradorite-02.png","/assets/products/sunset-labradorite-03.png","/assets/products/sunset-labradorite-04.png","/assets/products/sunset-labradorite-05.png","/assets/products/sunset-labradorite-06.png","/assets/products/sunset-labradorite-07.png","/assets/products/sunset-labradorite-08.png","/assets/products/sunset-labradorite-09.png","/assets/products/sunset-labradorite-10.png"], categories:["statement-pieces/polished"], description:"A magnificent polished sunset labradorite statement piece featuring warm golden, orange, copper, and rosy iridescent flashes across a natural smoky-gray matrix. Fine white veining, dark mineral inclusions, and a sculptural freeform shape give this substantial specimen exceptional display appeal.\n\nWeight: Over 10 lb" },
+  { id:"glacial-blue-chalcedony-diamond-apophyllite-xl", name:"Glacial Blue Chalcedony with Diamond Apophyllite — XL Collector’s Specimen", price:425, image:"/assets/products/glacial-chalcedony-apophyllite-01.png", chakra:["Throat","Third Eye","Crown"], zodiac:["Cancer","Gemini","Libra"], properties:["Calm","Communication","Clarity"], oneOfAKind:true, hasThumbnails:true, photos:["/assets/products/glacial-chalcedony-apophyllite-02.png","/assets/products/glacial-chalcedony-apophyllite-03.png","/assets/products/glacial-chalcedony-apophyllite-04.png","/assets/products/glacial-chalcedony-apophyllite-05.png","/assets/products/glacial-chalcedony-apophyllite-06.png","/assets/products/glacial-chalcedony-apophyllite-07.png","/assets/products/glacial-chalcedony-apophyllite-08.png","/assets/products/glacial-chalcedony-apophyllite-09.png"], categories:["statement-pieces/specimen"], description:"A substantial collector-quality Indian mineral specimen featuring pale icy-blue druzy chalcedony and numerous translucent diamond apophyllite formations. Its intricate three-dimensional structure, sparkling crystal surfaces, and multiple display angles make it a striking centerpiece for mineral collectors.\n\nOrigin: India\nApproximate weight: 5 lb 4.5 oz (84.5 oz)" },
+  { id:"sumatran-blue-amber-feathered-headdress-skull-carving", name:"Sumatran Blue Amber – Feathered Headdress Skull Carving", price:875, image:"/assets/products/sumatran-blue-amber/three-quarter.jpg", chakra:["Solar Plexus"], zodiac:["Leo"], properties:["Warmth","Vitality","Confidence"], oneOfAKind:true, hasThumbnails:true, photos:["/assets/products/sumatran-blue-amber/front.jpg","/assets/products/sumatran-blue-amber/front-lit.jpg","/assets/products/sumatran-blue-amber/left.jpg","/assets/products/sumatran-blue-amber/back-in-hand.jpg","/assets/products/sumatran-blue-amber/right.jpg","/assets/products/sumatran-blue-amber/three-quarter-detail.jpg","/assets/products/sumatran-blue-amber/uv-three-quarter.jpg","/assets/products/sumatran-blue-amber/uv-left.jpg","/assets/products/sumatran-blue-amber/uv-back.jpg","/assets/products/sumatran-blue-amber/uv-right.jpg","/assets/products/sumatran-blue-amber/uv-front.jpg","/assets/products/sumatran-blue-amber/uv-front-wide.jpg"], categories:["statement-pieces/polished","crystal-type/polished/sumatran-blue-amber"], description:"Layers of carved feathers sweep back from the brow of this polished Sumatran blue amber skull. In daylight, honey-gold streaks catch the light across the deep brown face. Under UV light, the carving glows blue, tracing the ridges of the headdress and the contours around the eyes. The gallery shows the same piece in both lighting conditions, with a hand-held view for scale." },
+  { id:"bumblebee-jasper-skull-with-headdress", name:"Bumblebee Jasper Skull with Headdress", price:267, image:"/assets/products/bumblebee-jasper-skull/front.jpg", chakra:["Sacral","Solar Plexus"], zodiac:["Taurus","Leo"], properties:["Courage","Creativity","Motivation"], oneOfAKind:true, hasThumbnails:true, photos:["/assets/products/bumblebee-jasper-skull/three-quarter.jpg","/assets/products/bumblebee-jasper-skull/side.jpg","/assets/products/bumblebee-jasper-skull/opposite-side.jpg","/assets/products/bumblebee-jasper-skull/back.jpg","/assets/products/bumblebee-jasper-skull/front-detail.jpg"], categories:["crystal-type/polished/bumblebee-jasper"], description:"This 2.7 lb skull is hand-carved from high-quality Indonesian Bumblebee Jasper. Golden-orange bands run through the gray and cream stone, crossing the brow and continuing around the back. Fine grooves define each feather of the headdress, and the polished face brings out the stone’s color and pattern. You’ll receive the exact carving pictured." },
+  { id:"black-tourmaline-quartz-on-feldspar", name:"Black Tourmaline (Schorl) with Quartz on Feldspar", price:433, image:"/assets/products/tourmaline-white/8579.jpg", chakra:["Root"], zodiac:["Capricorn"], properties:["Grounding","Protection","Emotional strength"], oneOfAKind:true, hasThumbnails:true, photos:["/assets/products/tourmaline-white/8575.jpg","/assets/products/tourmaline-white/8577.jpg","/assets/products/tourmaline-white/8578.jpg","/assets/products/tourmaline-white/8576.jpg","/assets/products/tourmaline-white/8580.jpg","/assets/products/tourmaline-white/8582.jpg","/assets/products/tourmaline-white/8583.jpg","/assets/products/tourmaline-white/8581.jpg"], categories:["statement-pieces/specimen","crystal-type/specimen/black-tourmaline","crystal-type/specimen/quartz","crystal-type/specimen/feldspar"], description:"Clear quartz points rise from a bed of creamy white feldspar, with black tourmaline (schorl) crystals scattered across its stepped faces. At 11.2 lb, this natural specimen makes a substantial display piece. Each side shows a different arrangement of glassy quartz, ridged feldspar and slender black crystals.\n\nCondition and care\nSome edges show wear, and loose crystals can shed during handling. Minor crystal loss is possible. Choose a sturdy, permanent display spot and handle the specimen as little as possible. The price reflects its condition.\n\nIn crystal traditions, black tourmaline is associated with grounding, protection and emotional strength. Clear quartz is traditionally paired with it to amplify those qualities." }
 ];
 
 /* ═══════════════════════════════════════════
    STATE
    ═══════════════════════════════════════════ */
+const exactPieces = new Set(PRODUCTS.filter(product => product.oneOfAKind).map(product => product.id));
+const cartStorageKey = 'ac_cart_'+(window.AUREATE_MODE || 'live');
+const THERAPY_PRODUCTS = [{"id":"therapy-cleansing-kit","name":"Cleanse & charge kit","price":8,"image":""}];
+const cartCatalog = [...PRODUCTS,...THERAPY_PRODUCTS];
 let cart = [];
+try { const stored=JSON.parse(sessionStorage.getItem(cartStorageKey)); if(Array.isArray(stored)) cart=stored.filter(i=>cartCatalog.some(p=>p.id===i.id)); } catch {}
+
 let displayedProducts = 20;
 let currentSort = 'newest';
 let filteredProducts = [...PRODUCTS];
@@ -1291,7 +1107,7 @@ function animateParticles() {
   });
   requestAnimationFrame(animateParticles);
 }
-animateParticles();
+// The storefront uses still product photography.
 
 /* ═══════════════════════════════════════════
    NAVIGATION
@@ -1345,7 +1161,8 @@ window.addEventListener('scroll', () => {
 function createProductCard(product) {
   const card = document.createElement('div');
   card.className = 'product-card';
-  card.onclick = () => openPDP(product.id);
+  const pieceUrl = exactPieces.has(product.id) && window.AUREATE_MODE !== 'test' ? '/pieces/'+encodeURIComponent(product.id)+'/' : '#piece/'+encodeURIComponent(product.id);
+  card.onclick = e => { if (!e.target.closest('a,button')) location.assign(pieceUrl); };
   const initial = product.name.charAt(0);
   const hue = (product.id * 37) % 360;
   const hasImage = product.image && product.image.length > 10;
@@ -1360,7 +1177,7 @@ function createProductCard(product) {
          </div>`}
     </div>
     <div class="product-info">
-      <div class="product-name">${product.name}</div>
+      <a class="product-name" href="${pieceUrl}">${product.name}</a>
       <div class="product-meta">
         <span class="product-price">$${product.price.toFixed(2)}</span>
       </div>
@@ -1368,14 +1185,6 @@ function createProductCard(product) {
     </div>
   `;
   return card;
-}
-
-function renderFeatured() {
-  document.getElementById('featured').hidden = PRODUCTS.length === 0;
-  const grid = document.getElementById('featuredGrid');
-  // No "popularity" data for one-of-a-kind pieces — show the newest 8 instead.
-  const featured = [...PRODUCTS].sort((a, b) => b.id - a.id).slice(0, 8);
-  featured.forEach(p => grid.appendChild(createProductCard(p)));
 }
 
 function renderShop() {
@@ -1386,7 +1195,7 @@ function renderShop() {
 
   const count = document.getElementById('shopCount');
   count.textContent = toShow.length
-    ? `Showing ${toShow.length} of ${filteredProducts.length} items`
+    ? (toShow.length < filteredProducts.length ? toShow.length + ' of ' + filteredProducts.length + ' pieces' : '')
     : (shopSearch.value.trim() ? 'No matching items. Try another search.' : 'No items listed here yet.');
 
   const btn = document.getElementById('loadMoreBtn');
@@ -1394,7 +1203,6 @@ function renderShop() {
 }
 
 const shopSearch = document.getElementById('shopSearch');
-const headerSearch = document.getElementById('headerSearch');
 const shopMenu = document.getElementById('shopMenu');
 const categoryLinks = new Map(Array.from(shopMenu.querySelectorAll('a[href^="#shop/"]'),
   link => [link.hash.slice(6), link]));
@@ -1417,7 +1225,7 @@ function filterProducts() {
     if (!words.length) return true;
 
     const fields = [product.name, product.description, ...(product.chakra || []),
-      ...(product.properties || []), ...categories];
+      ...(product.zodiac || []), ...(product.properties || []), ...categories];
     const base = normalizeSearch(fields.join(' '));
     const remaining = words.filter(word => !base.includes(word));
     if (!remaining.length) return true;
@@ -1435,6 +1243,11 @@ function shopHash(category, query) {
 }
 
 function loadShopLocation() {
+  if (location.hash.startsWith('#piece/')) {
+    const id=location.hash.slice(7);
+    if (PRODUCTS.some(p=>p.id===id)) { renderShop(); openPDP(id); return; }
+  }
+  if (document.getElementById('pdpOverlay').classList.contains('open')) closePDP();
   if (location.hash.split('?')[0] === '#shop/gift-cards') {
     location.replace(document.getElementById('giftCardsLink').href);
     return;
@@ -1443,9 +1256,9 @@ function loadShopLocation() {
   const category = path.slice(6);
   activeCategory = categoryLinks.has(category) ? category : '';
   shopSearch.value = new URLSearchParams(params).get('q') || '';
-  headerSearch.value = shopSearch.value;
+
   const title = document.getElementById('shopTitle');
-  title.textContent = activeCategory ? categoryLabel(activeCategory) : 'Explore Our Collection';
+  title.textContent = activeCategory ? categoryLabel(activeCategory) : 'Available pieces';
   for (const [key, link] of categoryLinks) {
     if (key === activeCategory) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -1477,14 +1290,8 @@ function loadShopLocation() {
   }
 }
 
-document.getElementById('inventorySearch').addEventListener('submit', event => {
-  event.preventDefault();
-  const hash = shopHash('', headerSearch.value.trim());
-  if (location.hash === hash) loadShopLocation();
-  else location.hash = hash;
-});
 shopSearch.addEventListener('input', () => {
-  headerSearch.value = shopSearch.value;
+
   history.replaceState(history.state, '', shopHash(activeCategory, shopSearch.value.trim()));
   filterProducts();
 });
@@ -1531,23 +1338,28 @@ function loadMore() {
 // {n, p, i} from VARIANTS (PDP add-to-cart). Items are uniquely keyed by
 // productId + variant name so the same product with different variants
 // can coexist in the cart as separate line items.
-function addToCart(productId, variant) {
-  const product = PRODUCTS.find(p => p.id === productId);
+function addToCart(productId, variant, therapyCard) {
+  const product = cartCatalog.find(p => p.id === productId);
   if (!product) return;
 
   const variantName = variant ? variant.n : '';
-  const cartKey = variant ? `${productId}_${variantName}` : `${productId}_`;
+  const baseKey = variant ? `${productId}_${variantName}` : `${productId}_`;
+  const cartKey = therapyCard ? baseKey + "_" + therapyCard.signature : baseKey;
   const price = (variant && typeof variant.p === 'number' && variant.p > 0)
     ? variant.p
     : product.price;
   const image = (variant && variant.i) ? variantImgUrl(variant.i) : product.image;
 
   const existing = cart.find(item => item.cartKey === cartKey);
+  const original=exactPieces.has(productId) && cart.find(i=>i.id===productId);
+  if(original && therapyCard){original.therapyCard=therapyCard;updateCartUI();return;}
+  if(original && !existing){showToast('This piece is already in your cart.');return;}
   if (existing) {
+    if (exactPieces.has(productId)) { showToast('This piece is already in your cart.'); return; }
     existing.qty++;
   } else {
     cart.push({
-      cartKey,
+      cartKey, therapyCard,
       id: product.id,
       name: product.name,
       price,
@@ -1569,17 +1381,20 @@ function removeFromCart(cartKey) {
 function updateQty(cartKey, delta) {
   const item = cart.find(i => i.cartKey === cartKey);
   if (!item) return;
+  if (exactPieces.has(item.id) && delta > 0) { showToast('Only one of this piece is available.'); return; }
   item.qty += delta;
   if (item.qty <= 0) { removeFromCart(cartKey); return; }
   updateCartUI();
 }
 
 function updateCartUI() {
+  sessionStorage.setItem(cartStorageKey,JSON.stringify(cart));
   const count = cart.reduce((sum, item) => sum + item.qty, 0);
   const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
   const countEl = document.getElementById('cartCount');
   countEl.textContent = count;
+  countEl.parentElement.setAttribute('aria-label', `Open cart, ${count} ${count === 1 ? 'item' : 'items'}`);
   countEl.classList.toggle('show', count > 0);
 
   const itemsEl = document.getElementById('cartItems');
@@ -1595,7 +1410,8 @@ function updateCartUI() {
 
   emptyEl.style.display = 'none';
   footerEl.style.display = 'block';
-  document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+  document.getElementById('cartSubtotal').textContent = `$${total.toFixed(2)}`;
+  document.getElementById('cartTotal').textContent = `$${(total + 10).toFixed(2)}`;
 
   // Re-render items
   itemsEl.querySelectorAll('.cart-item').forEach(el => el.remove());
@@ -1644,6 +1460,7 @@ async function checkout() {
   try {
     const items = cart.map(i => ({
       id: i.id,
+      therapyCard: i.therapyCard,
       variantName: i.variantName || '',
       qty: i.qty,
     }));
@@ -1696,277 +1513,6 @@ function handleCheckoutReturn() {
 
 /* ═══════════════════════════════════════════
    DREAM PACKAGE
-   ═══════════════════════════════════════════ */
-let dreamData = { text: '', emotion: '', symbols: [], seeking: '' };
-let currentDreamStep = 1;
-
-function selectDreamOption(el, field) {
-  el.parentElement.querySelectorAll('.dream-option').forEach(o => o.classList.remove('selected'));
-  el.classList.add('selected');
-  dreamData[field] = el.dataset.value;
-  // Enable next button
-  const nextBtn = document.querySelector(`#dreamStep${currentDreamStep} .dream-btn`);
-  if (nextBtn) nextBtn.disabled = false;
-}
-
-function toggleDreamOption(el, field) {
-  el.classList.toggle('selected');
-  const selected = el.parentElement.querySelectorAll('.selected');
-  dreamData[field] = Array.from(selected).map(o => o.dataset.value);
-}
-
-function dreamNext(step) {
-  if (step === 1 && !document.getElementById('dreamText').value.trim()) {
-    showToast('Please describe your dream first');
-    return;
-  }
-  if (step === 1) dreamData.text = document.getElementById('dreamText').value;
-
-  document.getElementById(`dreamStep${step}`).classList.remove('active');
-  document.getElementById(`dreamStep${step + 1}`).classList.add('active');
-  currentDreamStep = step + 1;
-  updateDreamProgress();
-}
-
-function dreamBack(step) {
-  document.getElementById(`dreamStep${step}`).classList.remove('active');
-  document.getElementById(`dreamStep${step - 1}`).classList.add('active');
-  currentDreamStep = step - 1;
-  updateDreamProgress();
-}
-
-function updateDreamProgress() {
-  document.querySelectorAll('.dream-progress-dot').forEach((dot, i) => {
-    dot.classList.remove('active', 'completed');
-    if (i + 1 === currentDreamStep) dot.classList.add('active');
-    else if (i + 1 < currentDreamStep) dot.classList.add('completed');
-  });
-}
-
-/* ═══════════════════════════════════════════
-   DREAM INTERPRETATION ENGINE
-   ═══════════════════════════════════════════ */
-const INTERPRETATIONS = {
-  peace: {
-    opening: "Your dream reveals a soul seeking stillness in the cosmic flow.",
-    message: "The tranquility that washed through your dreamscape is a mirror of the deep peace your spirit already carries within. The universe is gently reminding you that calm is not something you need to find — it already lives inside you, waiting to be acknowledged.",
-    crystals: ["selenite", "moonstone", "amethyst"],
-    frequencies: [432, 528]
-  },
-  fear: {
-    opening: "Your dream speaks of shadows that carry hidden wisdom.",
-    message: "The darkness you encountered is not your enemy — it is a guardian standing at the threshold of transformation. Fear in dreams often signals that you are on the verge of a profound breakthrough. What you fear is often what you most need to face to unlock your next level of growth.",
-    crystals: ["black-tourmaline", "obsidian", "smoky-quartz"],
-    frequencies: [396, 417]
-  },
-  wonder: {
-    opening: "Your dream shimmers with the magic of infinite possibility.",
-    message: "Wonder is the language of the soul recognizing its own vastness. Your dreamscape opened portals to dimensions where anything is possible — this is your higher self showing you the truth of your unlimited potential. The awe you felt is the vibration of alignment.",
-    crystals: ["labradorite", "fluorite", "moonstone"],
-    frequencies: [852, 963]
-  },
-  confusion: {
-    opening: "Your dream weaves a labyrinth of hidden meaning.",
-    message: "What appears as confusion is actually your subconscious processing a profound shift. Like a chrysalis dissolving before the butterfly emerges, your old patterns of thinking are breaking apart to make way for new understanding. Trust the process — clarity is on its way.",
-    crystals: ["clear-quartz", "fluorite", "lepidolite"],
-    frequencies: [741, 528]
-  },
-  joy: {
-    opening: "Your dream radiates with the golden light of pure bliss.",
-    message: "Joy in the dream realm is a direct transmission from your highest self. This dream is confirmation that you are moving in the right direction. Your soul is celebrating — honor this feeling and carry it with you into your waking hours as a compass pointing toward your true path.",
-    crystals: ["citrine", "carnelian", "rose-quartz"],
-    frequencies: [528, 639]
-  },
-  longing: {
-    opening: "Your dream echoes with the ancient call of the soul.",
-    message: "The longing you feel is sacred — it is the pull of your destiny reaching back through time to guide you forward. Something magnificent is calling to you from beyond the veil. This ache is not emptiness; it is the gravitational pull of the life your soul chose before you were born.",
-    crystals: ["moldavite", "labradorite", "amethyst"],
-    frequencies: [639, 852]
-  }
-};
-
-const CRYSTAL_MAP = {
-  "selenite": { match: [47, 8], name: "Selenite", why: "To cleanse your aura and amplify the peaceful vibrations from your dream" },
-  "moonstone": { match: [51, 75], name: "Moonstone", why: "To deepen your connection to lunar intuition and dream wisdom" },
-  "amethyst": { match: [24, 45, 14], name: "Amethyst", why: "To open your crown chakra and strengthen your spiritual connection" },
-  "black-tourmaline": { match: [35, 54], name: "Black Tourmaline", why: "To create a protective shield and transmute fearful energy into strength" },
-  "obsidian": { match: [11, 89], name: "Obsidian", why: "To ground your energy and reveal hidden truths your shadow holds" },
-  "smoky-quartz": { match: [40], name: "Smoky Quartz", why: "To dissolve negative energy and anchor you in calm, grounded power" },
-  "labradorite": { match: [10, 17, 21], name: "Labradorite", why: "To awaken your inner magic and strengthen your psychic perception" },
-  "fluorite": { match: [13, 62], name: "Fluorite", why: "To bring order to chaos and illuminate your path forward" },
-  "clear-quartz": { match: [15, 61], name: "Clear Quartz", why: "To amplify clarity and program with your highest intentions" },
-  "lepidolite": { match: [34], name: "Lepidolite", why: "To ease anxiety and open doorways to deeper understanding" },
-  "citrine": { match: [20], name: "Citrine", why: "To channel solar energy and manifest the abundance flowing toward you" },
-  "carnelian": { match: [38, 73], name: "Carnelian", why: "To ignite your creative fire and fuel passionate action" },
-  "rose-quartz": { match: [41, 58, 71], name: "Rose Quartz", why: "To open your heart to the love that permeates all of existence" },
-  "moldavite": { match: [3], name: "Moldavite", why: "To accelerate your spiritual evolution and answer the cosmic call" },
-};
-
-const FREQUENCY_DATA = {
-  396: { name: "396 Hz — Liberation", desc: "Releases fear, guilt, and subconscious blocks. Grounds you in safety." },
-  417: { name: "417 Hz — Undoing Situations", desc: "Facilitates change, clears destructive patterns, cleanses trauma." },
-  432: { name: "432 Hz — Cosmic Harmony", desc: "Aligns with the natural frequency of the universe. Deep peace and calm." },
-  528: { name: "528 Hz — Transformation & Miracles", desc: "The 'Love Frequency.' DNA repair, profound transformation, heart opening." },
-  639: { name: "639 Hz — Connection", desc: "Harmonizes relationships, deepens empathy, heals the heart space." },
-  741: { name: "741 Hz — Intuition & Awakening", desc: "Awakens intuition, cleanses cells, solves problems through inner knowing." },
-  852: { name: "852 Hz — Spiritual Order", desc: "Returns to spiritual order, awakens inner strength, sees through illusions." },
-  963: { name: "963 Hz — Divine Connection", desc: "The frequency of pineal gland activation. Direct connection to Source." }
-};
-
-function generateDreamResults() {
-  const emotion = dreamData.emotion || 'wonder';
-  const interp = INTERPRETATIONS[emotion];
-
-  // Symbol bonus text
-  let symbolText = '';
-  if (dreamData.symbols.length > 0) {
-    const symbolMeanings = {
-      water: 'The water in your dream symbolizes emotional depth and the flow of subconscious wisdom.',
-      flying: 'Flight represents your soul\'s desire for freedom and transcendence beyond earthly limitations.',
-      animals: 'Animal spirits appeared as guides — they carry messages from the natural world for you.',
-      crystals: 'Crystals appearing in your dream is a powerful sign — the mineral kingdom is calling to you directly.',
-      light: 'The light you witnessed is divine guidance illuminating your path forward.',
-      shadows: 'Shadows represent the unintegrated parts of yourself that hold immense untapped power.',
-      nature: 'Nature\'s presence connects you to the ancient healing energy of Mother Earth.',
-      stars: 'Stars in your dream link you to cosmic consciousness and your celestial origins.'
-    };
-    const sym = dreamData.symbols[0];
-    symbolText = symbolMeanings[sym] || '';
-  }
-
-  // Seeking bonus
-  const seekMeanings = {
-    healing: 'Your soul\'s call for healing is being answered — the crystals below will support your restoration.',
-    protection: 'A protective energy surrounds you. These crystals will fortify your spiritual armor.',
-    clarity: 'The fog is lifting. These crystals will sharpen your inner vision and illuminate truth.',
-    love: 'Love is the highest vibration. These crystals will attune your heart to its infinite capacity.',
-    abundance: 'The universe is conspiring in your favor. These crystals will align you with the flow of prosperity.',
-    transformation: 'You stand at the threshold of metamorphosis. These crystals will guide your evolution.'
-  };
-  const seekText = seekMeanings[dreamData.seeking] || '';
-
-  // Render interpretation
-  document.getElementById('dreamInterpretation').innerHTML = `
-    <h3>✦ Your Dream Interpretation ✦</h3>
-    <p class="dream-interpretation">${interp.opening}</p>
-    <p class="dream-interpretation" style="margin-top: 16px;">${interp.message}</p>
-    ${symbolText ? `<p class="dream-interpretation" style="margin-top: 16px;">${symbolText}</p>` : ''}
-    ${seekText ? `<p class="dream-interpretation" style="margin-top: 16px;">${seekText}</p>` : ''}
-  `;
-
-  // Render crystal recommendations
-  const crystalHtml = interp.crystals.map(key => {
-    const crystal = CRYSTAL_MAP[key];
-    if (!crystal) return '';
-    const product = PRODUCTS.find(p => p.id === crystal.match[0]);
-    if (!product) return '';
-    const hue = (product.id * 37) % 360;
-    return `
-      <div style="display:flex;gap:16px;align-items:center;padding:20px;margin-top:12px;background:rgba(155,125,212,0.04);border:1px solid rgba(155,125,212,0.12);border-radius:8px;">
-        ${product.image ? `<img src="${product.image}" alt="${crystal.name}" style="width:64px;height:64px;border-radius:8px;object-fit:cover;flex-shrink:0;">` : `<div style="width:64px;height:64px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, hsl(${hue},15%,10%), hsl(${hue},20%,14%));flex-shrink:0;">
-          <span style="font-size:24px;color:rgba(201,168,76,0.3);">${product.name.charAt(0)}</span>
-        </div>`}
-        <div style="flex:1;">
-          <div style="font-size:15px;color:#c4b8e0;margin-bottom:4px;">${crystal.name}</div>
-          <div style="font-size:12px;color:var(--text-dim);line-height:1.5;">${crystal.why}</div>
-          <div style="font-size:16px;color:var(--gold);margin-top:6px;">$${product.price.toFixed(2)}</div>
-        </div>
-        <button class="add-cart-btn" style="width:auto;white-space:nowrap;" onclick="addToCart('${product.id}')">Add to Cart</button>
-      </div>
-    `;
-  }).join('');
-
-  document.getElementById('addAllBtn').hidden = !crystalHtml;
-  document.getElementById('dreamCrystals').innerHTML = crystalHtml ? `
-    <h3 style="color:#c4b8e0;font-size:18px;font-weight:400;letter-spacing:3px;text-align:center;margin:32px 0 8px;">✦ Your Crystal Prescription ✦</h3>
-    <p style="text-align:center;font-size:12px;color:var(--text-dim);margin-bottom:16px;">Chosen by the stars for your unique energy signature</p>
-    ${crystalHtml}
-  ` : '';
-
-  // Render frequencies
-  const freqHtml = interp.frequencies.map(hz => {
-    const freq = FREQUENCY_DATA[hz];
-    return `
-      <div class="frequency-card">
-        <div class="freq-hz">${hz}<span style="font-size:12px;">Hz</span></div>
-        <div class="freq-info">
-          <div class="freq-name">${freq.name}</div>
-          <div class="freq-desc">${freq.desc}</div>
-        </div>
-        <button class="freq-play" onclick="playFrequency(${hz})" title="Play ${hz}Hz tone">▶</button>
-      </div>
-    `;
-  }).join('');
-  document.getElementById('dreamFrequencies').innerHTML = freqHtml;
-
-  // Show results
-  document.getElementById(`dreamStep${currentDreamStep}`).classList.remove('active');
-  document.getElementById('dreamStep5').classList.add('active');
-  currentDreamStep = 5;
-  updateDreamProgress();
-}
-
-function addAllDreamCrystals() {
-  const emotion = dreamData.emotion || 'wonder';
-  const crystalKeys = INTERPRETATIONS[emotion].crystals;
-  crystalKeys.forEach(key => {
-    const crystal = CRYSTAL_MAP[key];
-    if (crystal && crystal.match[0]) addToCart(crystal.match[0]);
-  });
-  showToast('All recommended crystals added to cart!');
-}
-
-function resetDream() {
-  dreamData = { text: '', emotion: '', symbols: [], seeking: '' };
-  currentDreamStep = 1;
-  document.querySelectorAll('.dream-step').forEach(s => s.classList.remove('active'));
-  document.getElementById('dreamStep1').classList.add('active');
-  document.getElementById('dreamText').value = '';
-  document.querySelectorAll('.dream-option').forEach(o => o.classList.remove('selected'));
-  document.querySelectorAll('.dream-btn').forEach(b => { if (b.id) b.disabled = false; });
-  document.getElementById('dreamNext2').disabled = true;
-  document.getElementById('dreamNext4').disabled = true;
-  updateDreamProgress();
-}
-
-/* ═══════════════════════════════════════════
-   FREQUENCY PLAYER (Web Audio API)
-   ═══════════════════════════════════════════ */
-let audioCtx = null;
-let currentOsc = null;
-
-function playFrequency(hz) {
-  if (currentOsc) { currentOsc.stop(); currentOsc = null; return; }
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = 'sine';
-  osc.frequency.value = hz;
-  gain.gain.value = 0.15;
-
-  // Fade in
-  gain.gain.setValueAtTime(0, audioCtx.currentTime);
-  gain.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 0.5);
-
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start();
-  currentOsc = osc;
-
-  // Auto-stop after 10 seconds
-  setTimeout(() => {
-    if (currentOsc === osc) {
-      gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 1);
-      setTimeout(() => { osc.stop(); currentOsc = null; }, 1000);
-    }
-  }, 10000);
-
-  showToast(`Playing ${hz}Hz — click again to stop`);
-}
-
-/* ═══════════════════════════════════════════
-   TOAST
    ═══════════════════════════════════════════ */
 let toastTimeout;
 function showToast(msg) {
@@ -2022,9 +1568,11 @@ function renderProductPhotos(product) {
       button.setAttribute('aria-label', label);
       button.onclick = () => showProductPhoto(src, product.name + ', ' + label);
       const image = document.createElement('img');
-      image.src = src;
+      image.loading = 'lazy';
+      image.src = product.hasThumbnails ? src.replace(/\/([^/]+)$/, '/thumbs/$1') : src;
       image.alt = '';
       button.appendChild(image);
+      if(src.includes('sumatran-blue-amber')) { const tag=document.createElement('span'); tag.textContent=src.includes('/uv-')?'Under UV':src.includes('in-hand')?'In hand':'Daylight'; button.append(tag); }
       thumbs.appendChild(button);
     });
   }
@@ -2035,11 +1583,15 @@ function openPDP(productId) {
   const product = PRODUCTS.find(p => p.id === productId);
   if (!product) return;
   currentPdpProduct = product;
+  document.getElementById('pieceHelp').href='mailto:aureatecrystals@gmail.com?subject='+encodeURIComponent('Question about '+product.name);
 
   document.getElementById('pdpName').textContent = product.name;
   document.getElementById('pdpPrice').textContent = '$' + product.price.toFixed(2);
   // Rating/sold removed — every piece is one-of-a-kind so the numbers were noise.
   document.getElementById('pdpDescription').textContent = product.description || '';
+  document.getElementById('pdpChakras').textContent = product.chakra.join(', ');
+  document.getElementById('pdpZodiac').textContent = product.zodiac.join(', ');
+  document.getElementById('pdpKeywords').textContent = product.properties.join(', ');
   renderProductPhotos(product);
 
   const variants = VARIANTS[product.id];
@@ -2112,6 +1664,7 @@ function selectVariant(el, variant) {
 }
 
 function closePDP() {
+  if(location.hash.startsWith('#piece/')) location.hash='shop';
   document.getElementById('pdpOverlay').classList.remove('open');
   document.body.style.overflow = '';
 }
@@ -2125,9 +1678,26 @@ function pdpAddToCart() {
    INIT
    ═══════════════════════════════════════════ */
 if (window.AUREATE_MODE === 'test') document.getElementById('giftCardsLink').href = '/gift-cards/?mode=test';
-renderFeatured();
 loadShopLocation();
+updateCartUI();
 handleCheckoutReturn();
+if(location.hash==='#cart') {
+  const additions=sessionStorage.getItem('ac_therapy_items');
+  sessionStorage.removeItem('ac_therapy_items');
+  if(additions){
+    try {
+      const items=JSON.parse(additions);
+      if(Array.isArray(items)) for(const item of items){
+        const variant=item.variant ? VARIANTS[item.id]?.find(v=>v.n===item.variant && v.a) : null;
+        if(!item.variant || variant) addToCart(item.id,variant,item.therapyCard);
+      }
+    } catch {}
+  }
+  const piece=sessionStorage.getItem('ac_add_piece');
+  sessionStorage.removeItem('ac_add_piece');
+  if(piece && exactPieces.has(piece)) addToCart(piece);
+  toggleCart();
+}
 </script>
 </body>
 </html>

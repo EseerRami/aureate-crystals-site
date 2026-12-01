@@ -4,13 +4,14 @@
   "private": true,
   "description": "Aureate Crystals storefront — static site + Netlify Functions for Stripe Checkout.",
   "scripts": {
-    "build": "node scripts/build-catalog.js && node scripts/build-box-dashboard.js",
+    "build": "node scripts/build-catalog.js && node scripts/build-navigation.js && node scripts/build-box-dashboard.js",
     "migrate": "node scripts/migrate-to-cms.js"
   },
   "dependencies": {
     "@netlify/blobs": "10.7.13",
-    "stripe": "^17.3.1",
-    "@supabase/supabase-js": "2.116.0"
+    "@supabase/supabase-js": "2.116.0",
+    "pdf-lib": "^1.17.1",
+    "stripe": "^17.3.1"
   },
   "devDependencies": {
     "esbuild": "0.27.4"

@@ -1,0 +1,46 @@
+{
+  "kit": {
+    "id": "therapy-cleansing-kit",
+    "name": "Cleanse & charge kit",
+    "price": 8,
+    "image": ""
+  },
+  "stones": [
+    {
+      "id": "black-tourmaline-quartz-on-feldspar",
+      "available": true,
+      "exact": true,
+      "productId": "black-tourmaline-quartz-on-feldspar",
+      "variantName": "",
+      "name": "Black Tourmaline (Schorl) with Quartz on Feldspar",
+      "price": 433,
+      "image": "/assets/products/tourmaline-white/8579.jpg",
+      "theme": "Grounding Protection Emotional strength Clear quartz points rise from a bed of creamy white feldspar, with black tourmaline (schorl) crystals scattered across its stepped faces. At 11.2 lb, this natural specimen makes a substantial display piece. Each side shows a different arrangement of glassy quartz, ridged feldspar and slender black crystals.\n\nCondition and care\nSome edges show wear, and loose crystals can shed during handling. Minor crystal loss is possible. Choose a sturdy, permanent displ",
+      "hz": 432
+    },
+    {
+      "id": "bumblebee-jasper-skull-with-headdress",
+      "available": true,
+      "exact": true,
+      "productId": "bumblebee-jasper-skull-with-headdress",
+      "variantName": "",
+      "name": "Bumblebee Jasper Skull with Headdress",
+      "price": 267,
+      "image": "/assets/products/bumblebee-jasper-skull/front.jpg",
+      "theme": "Courage Creativity Motivation This 2.7 lb skull is hand-carved from high-quality Indonesian Bumblebee Jasper. Golden-orange bands run through the gray and cream stone, crossing the brow and continuing around the back. Fine grooves define each feather of the headdress, and the polished face brings out the stone’s color and pattern. You’ll receive the exact carving pictured.",
+      "hz": 432
+    },
+    {
+      "id": "sumatran-blue-amber-feathered-headdress-skull-carving",
+      "available": true,
+      "exact": true,
+      "productId": "sumatran-blue-amber-feathered-headdress-skull-carving",
+      "variantName": "",
+      "name": "Sumatran Blue Amber – Feathered Headdress Skull Carving",
+      "price": 875,
+      "image": "/assets/products/sumatran-blue-amber/three-quarter.jpg",
+      "theme": "Warmth Vitality Confidence Layers of carved feathers sweep back from the brow of this polished Sumatran blue amber skull. In daylight, honey-gold streaks catch the light across the deep brown face. Under UV light, the carving glows blue, tracing the ridges of the headdress and the contours around the eyes. The gallery shows the same piece in both lighting conditions, with a hand-held view for scale.",
+      "hz": 432
+    }
+  ]
+}
