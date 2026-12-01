@@ -2,19 +2,23 @@
   "name": "Black Tourmaline (Schorl) with Quartz on Feldspar",
   "price": 433,
   "available": true,
-  "image": "/assets/products/IMG_8579.jpeg",
+  "oneOfAKind": true,
+  "chakra": ["root"],
+  "zodiac": ["Capricorn"],
+  "properties": ["Grounding", "Protection", "Emotional strength"],
+  "image": "/assets/products/tourmaline-white/8579.jpg",
   "photos": [
-    "/assets/products/IMG_8575.jpeg",
-    "/assets/products/IMG_8577.jpeg",
-    "/assets/products/IMG_8578.jpeg",
-    "/assets/products/IMG_8576.jpeg",
-    "/assets/products/IMG_8580.jpeg",
-    "/assets/products/IMG_8582.jpeg",
-    "/assets/products/IMG_8583.jpeg",
-    "/assets/products/IMG_8581.jpeg"
+    "/assets/products/tourmaline-white/8575.jpg",
+    "/assets/products/tourmaline-white/8577.jpg",
+    "/assets/products/tourmaline-white/8578.jpg",
+    "/assets/products/tourmaline-white/8576.jpg",
+    "/assets/products/tourmaline-white/8580.jpg",
+    "/assets/products/tourmaline-white/8582.jpg",
+    "/assets/products/tourmaline-white/8583.jpg",
+    "/assets/products/tourmaline-white/8581.jpg"
   ],
   "categories": [
-    "statement-pieces",
+    "statement-pieces/specimen",
     "crystal-type/specimen/black-tourmaline",
     "crystal-type/specimen/quartz",
     "crystal-type/specimen/feldspar"
