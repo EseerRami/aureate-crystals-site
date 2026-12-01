@@ -44,6 +44,27 @@ collections:
         default: true
         hint: 'Auto-flips to false after a Stripe sale. Toggle back on to re-list.'
 
+      - label: Intuitively chosen for Crystal Therapy
+        name: crystalTherapy
+        widget: boolean
+        required: false
+        default: false
+
+      - label: One-of-a-kind piece
+        name: oneOfAKind
+        widget: boolean
+        required: false
+        default: false
+        hint: 'Select for a single, individually photographed piece. The cart allows one of this item.'
+
+      - label: Meditation frequency (Hz)
+        name: therapyFrequency
+        widget: number
+        required: false
+        min: 20
+        max: 2000
+        hint: Optional. Crystal Therapy uses 432 Hz when left blank.
+
       - label: Price (USD)
         name: price
         widget: number
@@ -77,11 +98,15 @@ collections:
         options:
           - { label: Crystal Type, value: crystal-type }
           - { label: Crystal Type / Polished, value: crystal-type/polished }
+          - { label: Polished / Bumblebee Jasper, value: crystal-type/polished/bumblebee-jasper }
           - { label: Crystal Type / Specimen, value: crystal-type/specimen }
           - { label: Specimen / Black Tourmaline, value: crystal-type/specimen/black-tourmaline }
           - { label: Specimen / Quartz, value: crystal-type/specimen/quartz }
           - { label: Specimen / Feldspar, value: crystal-type/specimen/feldspar }
+          - { label: Polished / Sumatran Blue Amber, value: crystal-type/polished/sumatran-blue-amber }
           - { label: Statement Pieces, value: statement-pieces }
+          - { label: Statement Pieces / Polished, value: statement-pieces/polished }
+          - { label: Statement Pieces / Specimen, value: statement-pieces/specimen }
           - { label: Jewelry, value: jewelry }
           - { label: Jewelry / Wire Wrapped, value: jewelry/wire-wrapped }
           - { label: Jewelry / Pendants, value: jewelry/pendants }
@@ -95,7 +120,7 @@ collections:
         name: chakra
         widget: select
         multiple: true
-        required: false
+        min: 1
         options:
           - root
           - sacral
@@ -106,11 +131,19 @@ collections:
           - crown
           - all
 
-      - label: Properties / tags
+      - label: Zodiac signs
+        name: zodiac
+        widget: select
+        multiple: true
+        min: 1
+        options: [Aries, Taurus, Gemini, Cancer, Leo, Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius, Pisces]
+
+      - label: Metaphysical keywords
         name: properties
         widget: list
-        required: false
-        hint: 'Comma-separated tags like: meditation, peace, abundance'
+        min: 3
+        max: 3
+        hint: 'Enter three distinct, short keywords from crystal traditions.'
 
       - label: Variants (sizes / colors / styles)
         name: variants
