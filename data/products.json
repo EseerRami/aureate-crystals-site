@@ -1,8 +1,43 @@
 [
   {
+    "id": "sunset-labradorite-xl-statement-freeform",
+    "name": "Sunset Labradorite — XL Statement Freeform",
+    "price": 444,
+    "image": "/assets/products/sunset-labradorite-01.png",
+    "oneOfAKind": true
+  },
+  {
+    "id": "glacial-blue-chalcedony-diamond-apophyllite-xl",
+    "name": "Glacial Blue Chalcedony with Diamond Apophyllite — XL Collector’s Specimen",
+    "price": 425,
+    "image": "/assets/products/glacial-chalcedony-apophyllite-01.png",
+    "oneOfAKind": true
+  },
+  {
+    "id": "sumatran-blue-amber-feathered-headdress-skull-carving",
+    "name": "Sumatran Blue Amber – Feathered Headdress Skull Carving",
+    "price": 875,
+    "image": "/assets/products/sumatran-blue-amber/three-quarter.jpg",
+    "oneOfAKind": true
+  },
+  {
+    "id": "bumblebee-jasper-skull-with-headdress",
+    "name": "Bumblebee Jasper Skull with Headdress",
+    "price": 267,
+    "image": "/assets/products/bumblebee-jasper-skull/front.jpg",
+    "oneOfAKind": true
+  },
+  {
     "id": "black-tourmaline-quartz-on-feldspar",
     "name": "Black Tourmaline (Schorl) with Quartz on Feldspar",
     "price": 433,
-    "image": "/assets/products/IMG_8579.jpeg"
+    "image": "/assets/products/tourmaline-white/8579.jpg",
+    "oneOfAKind": true
+  },
+  {
+    "id": "therapy-cleansing-kit",
+    "name": "Cleanse & charge kit",
+    "price": 8,
+    "image": ""
   }
 ]
