@@ -11,9 +11,9 @@ export default async function handler(request) {
     try {
       const session = await stripe.checkout.sessions.create({
         mode:'payment',payment_method_types:['card'],
-        line_items:[{quantity:1,price_data:{currency:'usd',unit_amount:4999,product_data:{name:'Aureate Crystals Mystery Box · Grounding & New Beginnings'}}}],
+        line_items:[{quantity:1,price_data:{currency:'usd',unit_amount:7999,product_data:{name:'Aureate Crystals Mystery Box · Grounding & New Beginnings'}}}],
         shipping_address_collection:{allowed_countries:['US']},
-        shipping_options:[{shipping_rate_data:{display_name:'US shipping',type:'fixed_amount',fixed_amount:{amount:800,currency:'usd'}}}],
+        shipping_options:[{shipping_rate_data:{display_name:'US shipping',type:'fixed_amount',fixed_amount:{amount:1000,currency:'usd'}}}],
         success_url:origin.origin+'/mystery-boxes/?checkout=complete',cancel_url:origin.origin+'/mystery-boxes/'
       });
       return Response.redirect(session.url,303);

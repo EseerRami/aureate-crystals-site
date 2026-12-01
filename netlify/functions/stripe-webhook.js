@@ -1,3 +1,4 @@
+import {deliverCards} from '../lib/therapy-orders.mjs';
 /**
  * Netlify Function — POST /.netlify/functions/stripe-webhook
  *
@@ -151,6 +152,7 @@ export default async function handler(request) {
     try { await settleOrder(cardStore('live'), session); }
     catch { return new Response('Gift card settlement pending', { status: 500 }); }
   }
+  try { await deliverCards(session); } catch { return new Response("Therapy fulfillment pending",{status:500}); }
   const cart = decodeCart(session.metadata);
   if (!cart.length) {
     console.warn('[webhook] no cart manifest on session', session.id);
@@ -161,6 +163,7 @@ export default async function handler(request) {
   // the GitHub API. A handful of items per checkout is normal.
   for (const item of cart) {
     try {
+      if (item.id === 'therapy-cleansing-kit') continue;
       await markUnavailable(String(item.id), item.v || '');
     } catch (e) {
       console.error('[webhook] failed to mark item', item, e.message);
