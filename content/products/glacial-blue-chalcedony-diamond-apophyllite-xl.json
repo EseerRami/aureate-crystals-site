@@ -1,18 +1,21 @@
 {
   "name": "Glacial Blue Chalcedony with Diamond Apophyllite — XL Collector’s Specimen",
-  "price": 425,
   "available": true,
-  "image": "/assets/products/glacial-chalcedony-apophyllite-01.png",
+  "oneOfAKind": true,
+  "price": 425,
+  "image": "/.netlify/functions/product-editor?photo=4b65b7d9142d0fa6ccc059e9672616ce5511f7145c0ab37bc1fdcf3185e2e2ec",
   "photos": [
-    "/assets/products/glacial-chalcedony-apophyllite-02.png",
-    "/assets/products/glacial-chalcedony-apophyllite-03.png",
-    "/assets/products/glacial-chalcedony-apophyllite-04.png",
-    "/assets/products/glacial-chalcedony-apophyllite-05.png",
-    "/assets/products/glacial-chalcedony-apophyllite-06.png",
-    "/assets/products/glacial-chalcedony-apophyllite-07.png",
-    "/assets/products/glacial-chalcedony-apophyllite-08.png",
-    "/assets/products/glacial-chalcedony-apophyllite-09.png"
+    "/.netlify/functions/product-editor?photo=bccef208329b731ef43eb65e23fd42f87b235509978f000f336b985c1df22fa5",
+    "/.netlify/functions/product-editor?photo=e34bbac77a8fd6bdb74b256d520703e971416add0426d218f397b96daa277a5b",
+    "/.netlify/functions/product-editor?photo=f4c09a317143db3165a6130beda6e9923c3bb116179de2e7a0befb84989556fa",
+    "/.netlify/functions/product-editor?photo=6a1f3873e626f2ad2f31b0e64c8e944cf9331c7206a22bc7d57249d03900d02a",
+    "/.netlify/functions/product-editor?photo=e9a022ec078c8100753c2ab41ffa45deee73a3dd83fb4f48d3e69e9a077f03b1",
+    "/.netlify/functions/product-editor?photo=dc51347536a5bc9e5d47674157b14b97042c643fd391126b6b3d9cd58d48ed3b",
+    "/.netlify/functions/product-editor?photo=dd68c3e3d8708846d98c5621469613cbbfbf0789613d351083b100e3a95ea0e0",
+    "/.netlify/functions/product-editor?photo=8e00cb360192f68798313789dbda7fe5fde71ae3a08a86b58f85a8ff4e1ba546",
+    "/.netlify/functions/product-editor?photo=9e88332b5ab92ea96d0c49f2abe3fdf4007bf76031beef8eb6e5e0601b7fece1"
   ],
+  "description": "A substantial collector-quality Indian mineral specimen featuring pale icy-blue druzy chalcedony and numerous translucent diamond apophyllite formations. Its intricate three-dimensional structure, sparkling crystal surfaces, and multiple display angles make it a striking centerpiece for mineral collectors.\n\nOrigin: India\nApproximate weight: 5 lb 4.5 oz (84.5 oz)",
   "categories": [
     "statement-pieces/specimen"
   ],
@@ -31,9 +34,7 @@
     "Communication",
     "Clarity"
   ],
-  "origin": "India",
-  "weight": "Approximately 5 lb 4.5 oz (84.5 oz)",
-  "description": "A substantial collector-quality Indian mineral specimen featuring pale icy-blue druzy chalcedony and numerous translucent diamond apophyllite formations. Its intricate three-dimensional structure, sparkling crystal surfaces, and multiple display angles make it a striking centerpiece for mineral collectors.\n\nOrigin: India\nApproximate weight: 5 lb 4.5 oz (84.5 oz)",
   "created": "2026-12-01T04:33:00Z",
-  "oneOfAKind": true
+  "origin": "India",
+  "weight": "Approximately 5 lb 4.5 oz (84.5 oz)"
 }
