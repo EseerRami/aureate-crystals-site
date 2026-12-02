@@ -31,8 +31,10 @@ function keyFor(code) {
 
 async function purchase(store, stripe, context, body) {
   const cents = amountInCents(body.amount);
-  const email = String(body.email || '').trim();
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new GiftError('Enter an email address for your receipt.');
+  const email = validateEmail(body.email, 'Enter your email address.');
+  const rawRecipient = typeof body.recipientEmail === 'string' ? body.recipientEmail.trim() : body.recipientEmail;
+  const recipient = rawRecipient == null || rawRecipient === '' ? '' :
+    validateEmail(rawRecipient, 'Enter a valid recipient email address.');
   const code = 'AC-' + randomBytes(12).toString('hex').toUpperCase().match(/.{4}/g).join('-');
   const key = keyFor(code);
   const page = context.origin + '/gift-cards/' + (context.mode === 'test' ? '?mode=test' : '');
@@ -47,7 +49,24 @@ async function purchase(store, stripe, context, body) {
   });
   const saved = await store.setJSON(key, { purchase: session.id, spent: 0, hold: null }, { onlyIfNew: true });
   if (!saved.modified) throw new Error('Could not register gift card purchase');
+  if (context.mode === 'live') {
+    const copies = { buyer: email };
+    if (recipient && recipient.toLowerCase() !== email.toLowerCase()) copies.recipient = recipient;
+    for (const [role, to] of Object.entries(copies)) {
+      const result = await store.setJSON('delivery/' + session.id + '/' + role, { to, key }, { onlyIfNew: true });
+      if (!result.modified) throw new Error('Could not register gift card delivery');
+    }
+  }
   return { url: session.url };
+}
+
+function validateEmail(value, message) {
+  const email = typeof value === 'string' ? value.trim() : '';
+  // Each delivery goes to exactly one mailbox. Reject address lists and display names.
+  if (email.length > 254 || !/^[a-z0-9.!#$%&'*+/=?^_{}|~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email)) {
+    throw new GiftError(message);
+  }
+  return email;
 }
 
 function completedDebit(session, key, amount) {

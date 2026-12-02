@@ -110,12 +110,15 @@
   <div>
     <section id="purchase">
       <h1>Give a gift card</h1>
-      <p>Choose any amount from $10. After payment, share the code with your recipient. They can enter it in their cart and keep any remaining balance for another order.</p>
+      <p>Choose any amount from $10. After payment, you and your recipient will each get an email with the gift amount and the same code to use in the shop.</p>
       <form id="buy">
         <label for="amount">Gift amount (USD)</label>
         <input id="amount" type="number" inputmode="decimal" min="10" step="0.01" placeholder="10.00" required>
-        <label for="email">Your email for the receipt</label>
-        <input id="email" type="email" autocomplete="email" required maxlength="254">
+        <label for="email">Your email</label>
+        <input id="email" name="email" type="email" autocomplete="section-buyer email" required maxlength="254">
+        <label for="recipientEmail">Recipient’s email (optional)</label>
+        <input id="recipientEmail" name="recipientEmail" type="email" autocomplete="section-recipient email" maxlength="254" aria-describedby="recipientHint">
+        <small id="recipientHint">Leave blank to send the gift card only to yourself.</small>
         <button>Buy gift card</button>
         <p class="status" id="buyStatus" role="status"></p>
       </form>
@@ -142,6 +145,7 @@ const test = new URLSearchParams(location.search).get('mode') === 'test' || /^de
 const mode = test ? 'test' : 'live';
 const money = cents => (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 if (test) {
+  el('test').textContent = 'Test checkout · No real payment or email delivery';
   el('test').hidden = false; el('shop').href = '/testing/#shop'; el('home').href = '/testing/'; el('another').href += '?mode=test';
 }
 async function request(body) {
@@ -160,7 +164,7 @@ el('buy').onsubmit = async e => {
   const button = el('buy').querySelector('button');
   button.disabled = true; el('buyStatus').textContent = 'Opening checkout…';
   try {
-    const result = await request({ action: 'buy', amount: el('amount').value, email: el('email').value });
+    const result = await request({ action: 'buy', amount: el('amount').value, email: el('email').value, recipientEmail: el('recipientEmail').value });
     location.assign(result.url);
   } catch (err) { el('buyStatus').textContent = err.message; button.disabled = false; }
 };
@@ -178,7 +182,7 @@ if (/^AC(?:-[0-9A-F]{4}){6}$/.test(received)) {
   el('purchase').hidden = true; el('receipt').hidden = false;
   request({ action: 'balance', code: received }).then(data => {
     el('face').textContent = money(data.balance);
-    el('receiptStatus').textContent = balanceText(data) + ' Share this code with your recipient to use at checkout.';
+    el('receiptStatus').textContent = balanceText(data) + ' Enter this code in your cart. Any unused balance stays on the card.';
     el('issued').textContent = received; el('ready').hidden = false;
   }).catch(err => { el('receiptStatus').textContent = err.message + ' Refresh this page to check again.'; });
   el('copy').onclick = async () => {

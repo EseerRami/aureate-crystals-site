@@ -14,7 +14,12 @@ export default async function handler(request) {
     if (!context.key) throw new GiftError('Gift card payments are unavailable in this environment.', 503);
     const stripe = new Stripe(context.key, { apiVersion: '2024-11-20.acacia' });
     const store = cardStore(context.mode);
-    if (body.action === 'buy') return reply(200, await purchase(store, stripe, context, body));
+    if (body.action === 'buy') {
+      if (context.mode === 'live' && !process.env.RESEND_API_KEY) {
+        throw new GiftError('Gift card email delivery is temporarily unavailable. Please try again later.', 503);
+      }
+      return reply(200, await purchase(store, stripe, context, body));
+    }
     const { balance, reserved } = await inspect(store, stripe, keyFor(body.code));
     return reply(200, { balance, reserved });
   } catch (err) {
