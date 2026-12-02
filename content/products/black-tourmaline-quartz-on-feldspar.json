@@ -1,28 +1,37 @@
 {
   "name": "Black Tourmaline (Schorl) with Quartz on Feldspar",
-  "price": 433,
   "available": true,
   "oneOfAKind": true,
-  "chakra": ["root"],
-  "zodiac": ["Capricorn"],
-  "properties": ["Grounding", "Protection", "Emotional strength"],
-  "image": "/assets/products/tourmaline-white/8579.jpg",
+  "price": 433,
+  "image": "/.netlify/functions/product-editor?photo=86fef1f071fe3185dfff41e1583f5c2de3d40f4ba07eef100877b5b70d9ef526",
   "photos": [
-    "/assets/products/tourmaline-white/8575.jpg",
-    "/assets/products/tourmaline-white/8577.jpg",
-    "/assets/products/tourmaline-white/8578.jpg",
-    "/assets/products/tourmaline-white/8576.jpg",
-    "/assets/products/tourmaline-white/8580.jpg",
-    "/assets/products/tourmaline-white/8582.jpg",
-    "/assets/products/tourmaline-white/8583.jpg",
-    "/assets/products/tourmaline-white/8581.jpg"
+    "/.netlify/functions/product-editor?photo=c358796ed2f01cf0a6121a447b7e8469015fa158d1651d41c6c094b3aea17795",
+    "/.netlify/functions/product-editor?photo=041b3f44cb886db7060793c82c7a2172ead4064c30e3a181083994d4134aef48",
+    "/.netlify/functions/product-editor?photo=92f3a294eaa9c9d0fe7f16f35ec29595943844a05074a66ce7df4e1a3e9f5e56",
+    "/.netlify/functions/product-editor?photo=a69998df26e5dd0ac00168755ec7cdf901c3ef22ef9d0aef7b2198d1b0fd1f2a",
+    "/.netlify/functions/product-editor?photo=0b2c0ee977353c86e96b73566a020b3cbf8e08260dff8501ca757cac8583de85",
+    "/.netlify/functions/product-editor?photo=1d6ddc247e806471991442f6f80f8b82c07720528d592a869db59b850a615c16",
+    "/.netlify/functions/product-editor?photo=3c88f30ed3ceff3655bce4ab46d742ae05b9d91ee86eab24ec5ecd925348d836",
+    "/.netlify/functions/product-editor?photo=3338deea79e233d0348c47138afc44f044e6c2a58acc306ab0337864eec0ea66",
+    "/.netlify/functions/product-editor?photo=073710e005a02b3bf61ac5c3dccaadb57c0d72fd9bfb5f76b7db276411f64a5e"
   ],
+  "description": "Clear quartz points rise from a bed of creamy white feldspar, with black tourmaline (schorl) crystals scattered across its stepped faces. At 11.2 lb, this natural specimen makes a substantial display piece. Each side shows a different arrangement of glassy quartz, ridged feldspar and slender black crystals.\n\nCondition and care\nSome edges show wear, and loose crystals can shed during handling. Minor crystal loss is possible. Choose a sturdy, permanent display spot and handle the specimen as little as possible. The price reflects its condition.\n\nIn crystal traditions, black tourmaline is associated with grounding, protection and emotional strength. Clear quartz is traditionally paired with it to amplify those qualities.",
   "categories": [
     "statement-pieces/specimen",
     "crystal-type/specimen/black-tourmaline",
     "crystal-type/specimen/quartz",
     "crystal-type/specimen/feldspar"
   ],
-  "description": "Clear quartz points rise from a bed of creamy white feldspar, with black tourmaline (schorl) crystals scattered across its stepped faces. At 11.2 lb, this natural specimen makes a substantial display piece. Each side shows a different arrangement of glassy quartz, ridged feldspar and slender black crystals.\n\nCondition and care\nSome edges show wear, and loose crystals can shed during handling. Minor crystal loss is possible. Choose a sturdy, permanent display spot and handle the specimen as little as possible. The price reflects its condition.\n\nIn crystal traditions, black tourmaline is associated with grounding, protection and emotional strength. Clear quartz is traditionally paired with it to amplify those qualities.",
+  "chakra": [
+    "root"
+  ],
+  "zodiac": [
+    "Capricorn"
+  ],
+  "properties": [
+    "Grounding",
+    "Protection",
+    "Emotional strength"
+  ],
   "created": "2026-11-24T18:17:00Z"
 }
