@@ -1,12 +1,15 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { amountInCents, keyFor, purchase, inspect, redeem, settleOrder } = require('../netlify/lib/gift-cards');
+const { deliverGiftCopies, retryGiftCopies, sendGiftEmail } = require('../netlify/lib/gift-card-mail');
 
 function fixture() {
   const records = new Map();
   const sessions = new Map();
   const coupons = new Map();
   const store = {
+    async delete(key) { records.delete(key); },
+    async list({ prefix }) { return { blobs: [...records.keys()].filter(key => key.startsWith(prefix)).map(key => ({ key })) }; },
     async getWithMetadata(key) { return structuredClone(records.get(key) || null); },
     async setJSON(key, data, { onlyIfMatch, onlyIfNew }) {
       const prev = records.get(key);
@@ -103,4 +106,96 @@ test('sub-minimum split tender retains the extra cents as gift credit', async ()
   const checkout = f.finish((await f.order(1001,code)).url);
   assert.equal(checkout.amount_total,50);
   assert.equal((await f.get(code)).balance,49);
+});
+
+async function startGift(f, recipientEmail, mode = 'live') {
+  await purchase(f.store, f.stripe, { mode, origin: 'https://aureatecrystals.com' }, {
+    amount: '43.35', email: 'buyer@example.com', recipientEmail
+  });
+  const session = [...f.sessions.values()].at(-1);
+  session.livemode = mode === 'live';
+  return session;
+}
+
+test('delivery waits for payment, then makes private copies of one card without changing its value', async () => {
+  const f = fixture(), session = await startGift(f, ' friend@example.com ');
+  const sent = [];
+  const send = async message => sent.push(message);
+  await deliverGiftCopies(f.store, session, send);
+  assert.deepEqual(sent, []);
+  f.finish(session.url);
+  await retryGiftCopies(f.store, f.stripe, send);
+  // A repeated Stripe event and a later scheduled run must both be harmless.
+  await deliverGiftCopies(f.store, session, send);
+  await retryGiftCopies(f.store, f.stripe, send);
+  assert.deepEqual(sent.map(x => x.to).sort(), ['buyer@example.com', 'friend@example.com']);
+  for (const msg of sent) {
+    assert.equal(msg.code, session.success_url.split('#')[1]);
+    assert.equal(msg.amount, 4335);
+  }
+  assert.equal(session.payment_intent_data.receipt_email, 'buyer@example.com');
+  assert.equal(session.customer_email, 'buyer@example.com');
+});
+
+test('blank or matching recipient sends a single gift email; an invalid recipient never reaches checkout', async () => {
+  for (const value of [undefined, '', '  ', '  BUYER@example.COM  ']) {
+    const f = fixture(), session = await startGift(f, value), sent = [];
+    await deliverGiftCopies(f.store, f.finish(session.url), async msg => sent.push(msg.to));
+    assert.deepEqual(sent, ['buyer@example.com']);
+  }
+  for (const value of ['bad', 'a@b.com,c@d.com', 'a@b.com\r\nBcc: c@d.com', ['buyer@example.com']]) {
+    const f = fixture();
+    await assert.rejects(startGift(f, value), /recipient email/);
+    assert.equal(f.sessions.size, 0);
+  }
+});
+
+test('a failed copy can be retried without mailing the other person twice', async () => {
+  const f = fixture(), session = await startGift(f, 'friend@example.com');
+  const attempts = [];
+  const failBuyer = async msg => {
+    attempts.push(msg);
+    if (msg.role === 'buyer') throw Error('Temporary failure');
+  };
+  await assert.rejects(deliverGiftCopies(f.store, f.finish(session.url), failBuyer), /Temporary failure/);
+  await retryGiftCopies(f.store, f.stripe, async msg => attempts.push(msg));
+  const buyer = attempts.filter(msg => msg.role === 'buyer');
+  assert.equal(buyer.length, 2);
+  assert.equal(buyer[0].idempotencyKey, buyer[1].idempotencyKey);
+  assert.equal(attempts.filter(msg => msg.role === 'recipient').length, 1);
+});
+
+test('test cards, expired checkouts, legacy purchases and mismatched codes never send gift emails', async () => {
+  const f = fixture(), sent = [], send = async msg => sent.push(msg);
+  const testSession = await startGift(f, 'friend@example.com', 'test');
+  await deliverGiftCopies(f.store, f.finish(testSession.url), send);
+  const expired = await startGift(f, 'friend@example.com');
+  await f.stripe.checkout.sessions.expire(expired.id);
+  await retryGiftCopies(f.store, f.stripe, send);
+  assert.equal((await f.store.list({ prefix: 'delivery/' })).blobs.length, 0);
+  await deliverGiftCopies(f.store, { ...testSession, livemode: true }, send);
+  const wrong = await startGift(f, 'friend@example.com');
+  f.finish(wrong.url);
+  wrong.success_url = testSession.success_url;
+  await assert.rejects(deliverGiftCopies(f.store, wrong, send), /does not match/);
+  assert.deepEqual(sent, []);
+});
+
+test('the email service receives one address, the amount, code and redemption instructions', async t => {
+  const code = 'AC-ABCD-0000-ABCD-0000-ABCD-0000';
+  const mock = t.mock.method(globalThis, 'fetch', async () => Response.json({ id: 'email-id' }));
+  await sendGiftEmail({ to: 'friend@example.com', role: 'recipient', amount: 4335, code, idempotencyKey: 'session/recipient' });
+  const [url, options] = mock.mock.calls[0].arguments;
+  const payload = JSON.parse(options.body);
+  assert.equal(url, 'https://api.resend.com/emails');
+  assert.equal(options.headers['Idempotency-Key'], 'session/recipient');
+  assert.deepEqual(payload.to, ['friend@example.com']);
+  assert.match(payload.subject, /received/);
+  for (const content of [payload.text, payload.html]) {
+    assert.ok(content.includes(code) && content.includes('$43.35') && content.includes('https://aureatecrystals.com/#shop'));
+    assert.match(content, /enter the gift card code/);
+    assert.doesNotMatch(content, /buyer@example.com/);
+  }
+  mock.mock.mockImplementation(async () => new Response(null, { status: 429 }));
+  await assert.rejects(sendGiftEmail({ amount: 4335, code }), /HTTP 429/);
 });
