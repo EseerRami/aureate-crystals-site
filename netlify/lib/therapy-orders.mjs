@@ -53,7 +53,7 @@ export async function deliverCards(session,orders=store,send=fetch){
   if(!cards?.length)throw Error('Order cards unavailable');
   const response=await send('https://api.resend.com/emails',{method:'POST',headers:{
     Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'therapy-'+session.id
-  },body:JSON.stringify({from:process.env.GIFT_CARD_FROM_EMAIL||'Aureate Crystals <giftcards@gifts.aureatecrystals.com>',
+  },body:JSON.stringify({from:process.env.GIFT_CARD_FROM_EMAIL||process.env.ORDER_FROM_EMAIL||'Aureate Crystals <giftcards@gifts.aureatecrystals.com>',
     to:['aureatecrystals@gmail.com'],subject:'Crystal Therapy · affirmation cards for '+(session.customer_details?.name||session.id),
     text:['Order '+session.id,session.customer_details?.name||'',formatCards(cards)].filter(Boolean).join('\n\n')})});
   if(!response.ok)throw Error('Card email pending');

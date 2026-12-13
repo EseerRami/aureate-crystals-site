@@ -237,11 +237,9 @@ export async function createCheckout(request, {
   let cards;
   try { cards=selectedCards(items); } catch {return Response.json({error:"Please select your Crystal Therapy recommendation again."},{status:400});}
   let session;
-  const counted = Object.keys(countedUnits).length > 0;
-  if (counted) {
-    sessionParams.expires_at = Math.floor(Date.now() / 1000) + 32 * 60;
-    sessionParams.metadata.stock_hold = '1';
-  }
+  // Even a kit-only order needs a receipt. Empty unit maps never decrement stock.
+  sessionParams.expires_at = Math.floor(Date.now() / 1000) + 32 * 60;
+  sessionParams.metadata.stock_hold = '1';
   try {
     if(cards.length){
       const id=await saveCards(mode,cards);
@@ -255,12 +253,10 @@ export async function createCheckout(request, {
     session = body.giftCode
       ? await redeem(cardStore(mode), stripe, body.giftCode, sessionParams)
       : await stripe.checkout.sessions.create(sessionParams);
-    if (counted) {
-      await reserveStock(inventoryStore(mode), stripe, limits, countedUnits, session.id, Boolean(body.giftCode));
-    }
+    await reserveStock(inventoryStore(mode), stripe, limits, countedUnits, session.id, Boolean(body.giftCode));
     if(cards.length && session.id)await bindCards(mode,sessionParams.metadata.therapy_cards,session.id);
   } catch (err) {
-    if (counted && session?.id && !session.reused) {
+    if (session?.id && !session.reused) {
       // Never return a payable session that wasn't successfully reserved.
       try { await stripe.checkout.sessions.expire(session.id); }
       catch { /* A completed or already-expired session cannot be expired. */ }

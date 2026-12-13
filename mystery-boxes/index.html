@@ -114,6 +114,23 @@
   <footer><a href="mailto:aureatecrystals@gmail.com">Contact Aureate Crystals</a></footer>
   <script>
   const outcome = new URLSearchParams(location.search).get('checkout');
-  if (outcome === 'complete') document.getElementById('payment-status').textContent = 'Thank you for your order. Please check your email for your Stripe receipt.';
+  const statusLine = document.getElementById('payment-status');
+  const buy = document.querySelector('form[action="/.netlify/functions/mystery-box-checkout"] button');
+  async function refreshBoxes() {
+    if (document.hidden) return;
+    try {
+      const response = await fetch('/.netlify/functions/mystery-box-checkout', {cache:'no-store'});
+      if (!response.ok) return;
+      const {remaining} = await response.json();
+      if (!Number.isInteger(remaining)) return;
+      buy.disabled = remaining === 0;
+      buy.textContent = remaining ? 'Buy the mystery box' : 'Currently unavailable';
+      statusLine.textContent = (outcome === 'complete' ? 'Thank you! Look for your order confirmation by email. ' : '')
+        + (remaining ? remaining + ' of 10 available' : 'All boxes are sold or reserved.');
+    } catch { /* Checkout independently verifies availability. */ }
+  }
+  window.addEventListener('pageshow', refreshBoxes);
+  document.addEventListener('visibilitychange', refreshBoxes);
+  setInterval(refreshBoxes, 60000);
   </script>
 <script src="/assets/site-menu.js"></script></body></html>

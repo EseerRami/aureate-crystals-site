@@ -112,3 +112,13 @@ test('new published items and existing products share checkout and authoritative
   assert.equal((await offline.post([{ id: turtle }])).status, 503);
   assert.equal((await offline.post([{ id: listing.id }])).status, 503);
 });
+
+test('a standalone cleansing kit still registers a receipt without consuming a tracked item',async t=>{
+  const old=process.env.STRIPE_TEST_KEY;
+  process.env.STRIPE_TEST_KEY='sk_test_fixture';
+  t.after(()=>{if(old===undefined)delete process.env.STRIPE_TEST_KEY;else process.env.STRIPE_TEST_KEY=old});
+  const f=fixture([]);
+  assert.equal((await f.post([{id:'therapy-cleansing-kit',qty:1}])).status,200);
+  assert.equal(f.params.metadata.stock_hold,'1');
+  assert.equal((await (await f.get()).json()).stock[turtle],12);
+});
