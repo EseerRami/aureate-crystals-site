@@ -1321,14 +1321,16 @@ function init(){
   document.getElementById('openFacets').onclick=()=>{draw();panel.showModal();};
   document.getElementById('clearFacets').onclick=()=>{selected.clear();refresh();draw();};
   for(const id of ['closeFacets','viewFacets'])document.getElementById(id).onclick=()=>panel.close();
-  return {matches,updateTypeLinks,selectType(type){selected.clear();if(type)selected.add(type);refresh();}};
+  return {matches,updateTypeLinks,hasSelection:()=>selected.size>0,selectType(type){selected.clear();if(type)selected.add(type);refresh();}};
 }
 const matchesShopFacets=init();
 function filterProducts() {
   const words = normalizeSearch(shopSearch.value).split(/\s+/).filter(Boolean);
+  const homeGrid = !location.hash.startsWith('#shop') && !activeCategory && !words.length && !matchesShopFacets.hasSelection();
   filteredProducts = PRODUCTS.filter(product => {
     if (!matchesShopFacets.matches(product)) return false;
     const categories = product.categories || [];
+    if (homeGrid && categories.includes('imperfect')) return false;
     if (activeCategory && !categories.some(path => path === activeCategory || path.startsWith(activeCategory + '/'))) return false;
     if (!words.length) return true;
 
