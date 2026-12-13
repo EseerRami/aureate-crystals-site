@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Aureate Crystals — Catalog Audit</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0a0a; color: #e5e5e5; font-family: system-ui, -apple-system, sans-serif; padding: 24px; }
+  header { max-width: 1400px; margin: 0 auto 24px; }
+  h1 { font-size: 24px; color: #c9a84c; margin-bottom: 4px; }
+  .sub { color: #888; font-size: 14px; }
+  .grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+  .filter-bar { max-width: 1400px; margin: 0 auto 16px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  input[type="search"] { background: #111; border: 1px solid #333; color: #e5e5e5; padding: 8px 12px; border-radius: 4px; flex: 1; min-width: 240px; font-size: 14px; }
+  button { background: #1f1f1f; border: 1px solid #333; color: #e5e5e5; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+  button.active { background: #1d4ed8; border-color: #1d4ed8; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📋 Catalog Audit</h1>
+  <p class="sub">6 products · 6 available · 0 sold</p>
+  <p class="sub" style="margin-top:6px;font-size:13px;">Use this page to spot mismatched names / photos. Click any product to edit it in the CMS. Not visible to the public.</p>
+</header>
+<div class="filter-bar">
+  <input type="search" id="search" placeholder="Search by name or id…">
+  <button class="active" data-filter="all">All</button>
+  <button data-filter="available">Available</button>
+  <button data-filter="sold">Sold</button>
+  <button data-filter="variants">With variants</button>
+</div>
+<div class="grid" id="grid">
+
+    <div style="background:#111;border:1px solid #222;border-radius:8px;padding:16px;display:flex;flex-direction:column;">
+      <div style="display:flex;gap:12px;margin-bottom:8px;">
+        <img src="/.netlify/functions/product-editor?photo=86fef1f071fe3185dfff41e1583f5c2de3d40f4ba07eef100877b5b70d9ef526" alt="Black Tourmaline (Schorl) with Quartz on Feldspar" style="width:96px;height:96px;object-fit:cover;border-radius:4px;background:#222;flex-shrink:0;" loading="lazy">
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:start;margin-bottom:4px;">
+            <div style="font-size:14px;font-weight:600;color:#e5e5e5;line-height:1.3;">Black Tourmaline (Schorl) with Quartz on Feldspar</div>
+
+          </div>
+          <div style="font-size:18px;color:#c9a84c;font-weight:600;margin-bottom:6px;">$433.00</div>
+          <div style="font-size:11px;color:#666;font-family:monospace;">id: black-tourmaline-quartz-on-feldspar</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#666;margin-top:12px;font-style:italic;">No variants</div>
+      <a href="/admin/#/collections/products/entries/black-tourmaline-quartz-on-feldspar" target="_blank" style="margin-top:12px;display:block;text-align:center;background:#1d4ed8;color:#fff;padding:8px;border-radius:4px;font-size:12px;font-weight:600;text-decoration:none;letter-spacing:0.5px;">EDIT IN CMS →</a>
+    </div>
+
+    <div style="background:#111;border:1px solid #222;border-radius:8px;padding:16px;display:flex;flex-direction:column;">
+      <div style="display:flex;gap:12px;margin-bottom:8px;">
+        <img src="/assets/products/bumblebee-jasper-skull/front.jpg" alt="Bumblebee Jasper Skull with Headdress" style="width:96px;height:96px;object-fit:cover;border-radius:4px;background:#222;flex-shrink:0;" loading="lazy">
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:start;margin-bottom:4px;">
+            <div style="font-size:14px;font-weight:600;color:#e5e5e5;line-height:1.3;">Bumblebee Jasper Skull with Headdress</div>
+
+          </div>
+          <div style="font-size:18px;color:#c9a84c;font-weight:600;margin-bottom:6px;">$267.00</div>
+          <div style="font-size:11px;color:#666;font-family:monospace;">id: bumblebee-jasper-skull-with-headdress</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#666;margin-top:12px;font-style:italic;">No variants</div>
+      <a href="/admin/#/collections/products/entries/bumblebee-jasper-skull-with-headdress" target="_blank" style="margin-top:12px;display:block;text-align:center;background:#1d4ed8;color:#fff;padding:8px;border-radius:4px;font-size:12px;font-weight:600;text-decoration:none;letter-spacing:0.5px;">EDIT IN CMS →</a>
+    </div>
+
+    <div style="background:#111;border:1px solid #222;border-radius:8px;padding:16px;display:flex;flex-direction:column;">
+      <div style="display:flex;gap:12px;margin-bottom:8px;">
+        <img src="/.netlify/functions/product-editor?photo=4b65b7d9142d0fa6ccc059e9672616ce5511f7145c0ab37bc1fdcf3185e2e2ec" alt="Glacial Blue Chalcedony with Diamond Apophyllite — XL Collector’s Specimen" style="width:96px;height:96px;object-fit:cover;border-radius:4px;background:#222;flex-shrink:0;" loading="lazy">
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:start;margin-bottom:4px;">
+            <div style="font-size:14px;font-weight:600;color:#e5e5e5;line-height:1.3;">Glacial Blue Chalcedony with Diamond Apophyllite — XL Collector’s Specimen</div>
+
+          </div>
+          <div style="font-size:18px;color:#c9a84c;font-weight:600;margin-bottom:6px;">$425.00</div>
+          <div style="font-size:11px;color:#666;font-family:monospace;">id: glacial-blue-chalcedony-diamond-apophyllite-xl</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#666;margin-top:12px;font-style:italic;">No variants</div>
+      <a href="/admin/#/collections/products/entries/glacial-blue-chalcedony-diamond-apophyllite-xl" target="_blank" style="margin-top:12px;display:block;text-align:center;background:#1d4ed8;color:#fff;padding:8px;border-radius:4px;font-size:12px;font-weight:600;text-decoration:none;letter-spacing:0.5px;">EDIT IN CMS →</a>
+    </div>
+
+    <div style="background:#111;border:1px solid #222;border-radius:8px;padding:16px;display:flex;flex-direction:column;">
+      <div style="display:flex;gap:12px;margin-bottom:8px;">
+        <img src="/assets/products/pyrite-mini-turtle-01.png" alt="Polished Pyrite Mini Turtle" style="width:96px;height:96px;object-fit:cover;border-radius:4px;background:#222;flex-shrink:0;" loading="lazy">
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:start;margin-bottom:4px;">
+            <div style="font-size:14px;font-weight:600;color:#e5e5e5;line-height:1.3;">Polished Pyrite Mini Turtle</div>
+
+          </div>
+          <div style="font-size:18px;color:#c9a84c;font-weight:600;margin-bottom:6px;">$12.00</div>
+          <div style="font-size:11px;color:#666;font-family:monospace;">id: polished-pyrite-mini-turtle</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#666;margin-top:12px;font-style:italic;">No variants</div>
+      <a href="/admin/#/collections/products/entries/polished-pyrite-mini-turtle" target="_blank" style="margin-top:12px;display:block;text-align:center;background:#1d4ed8;color:#fff;padding:8px;border-radius:4px;font-size:12px;font-weight:600;text-decoration:none;letter-spacing:0.5px;">EDIT IN CMS →</a>
+    </div>
+
+    <div style="background:#111;border:1px solid #222;border-radius:8px;padding:16px;display:flex;flex-direction:column;">
+      <div style="display:flex;gap:12px;margin-bottom:8px;">
+        <img src="/assets/products/sumatran-blue-amber/three-quarter.jpg" alt="Sumatran Blue Amber – Feathered Headdress Skull Carving" style="width:96px;height:96px;object-fit:cover;border-radius:4px;background:#222;flex-shrink:0;" loading="lazy">
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:start;margin-bottom:4px;">
+            <div style="font-size:14px;font-weight:600;color:#e5e5e5;line-height:1.3;">Sumatran Blue Amber – Feathered Headdress Skull Carving</div>
+
+          </div>
+          <div style="font-size:18px;color:#c9a84c;font-weight:600;margin-bottom:6px;">$875.00</div>
+          <div style="font-size:11px;color:#666;font-family:monospace;">id: sumatran-blue-amber-feathered-headdress-skull-carving</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#666;margin-top:12px;font-style:italic;">No variants</div>
+      <a href="/admin/#/collections/products/entries/sumatran-blue-amber-feathered-headdress-skull-carving" target="_blank" style="margin-top:12px;display:block;text-align:center;background:#1d4ed8;color:#fff;padding:8px;border-radius:4px;font-size:12px;font-weight:600;text-decoration:none;letter-spacing:0.5px;">EDIT IN CMS →</a>
+    </div>
+
+    <div style="background:#111;border:1px solid #222;border-radius:8px;padding:16px;display:flex;flex-direction:column;">
+      <div style="display:flex;gap:12px;margin-bottom:8px;">
+        <img src="/assets/products/sunset-labradorite-01.png" alt="Sunset Labradorite — XL Statement Freeform" style="width:96px;height:96px;object-fit:cover;border-radius:4px;background:#222;flex-shrink:0;" loading="lazy">
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:start;margin-bottom:4px;">
+            <div style="font-size:14px;font-weight:600;color:#e5e5e5;line-height:1.3;">Sunset Labradorite — XL Statement Freeform</div>
+
+          </div>
+          <div style="font-size:18px;color:#c9a84c;font-weight:600;margin-bottom:6px;">$444.00</div>
+          <div style="font-size:11px;color:#666;font-family:monospace;">id: sunset-labradorite-xl-statement-freeform</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#666;margin-top:12px;font-style:italic;">No variants</div>
+      <a href="/admin/#/collections/products/entries/sunset-labradorite-xl-statement-freeform" target="_blank" style="margin-top:12px;display:block;text-align:center;background:#1d4ed8;color:#fff;padding:8px;border-radius:4px;font-size:12px;font-weight:600;text-decoration:none;letter-spacing:0.5px;">EDIT IN CMS →</a>
+    </div>
+</div>
+<script>
+  const grid = document.getElementById('grid');
+  const cards = Array.from(grid.children);
+  const data = cards.map(c => {
+    const name = c.querySelector('div > div > div > div')?.textContent?.toLowerCase() || '';
+    const id = c.querySelector('[style*="monospace"]')?.textContent?.toLowerCase() || '';
+    const isSold = c.style.opacity === '0.65';
+    const hasVariants = !!c.querySelector('[style*="grayscale"], [style*="display:flex;flex-wrap:wrap"] > div');
+    return { el: c, search: name + ' ' + id, isSold, hasVariants };
+  });
+  let currentFilter = 'all';
+  function apply() {
+    const q = document.getElementById('search').value.toLowerCase().trim();
+    for (const d of data) {
+      let show = !q || d.search.includes(q);
+      if (currentFilter === 'available' && d.isSold) show = false;
+      if (currentFilter === 'sold' && !d.isSold) show = false;
+      if (currentFilter === 'variants' && !d.hasVariants) show = false;
+      d.el.style.display = show ? '' : 'none';
+    }
+  }
+  document.getElementById('search').addEventListener('input', apply);
+  document.querySelectorAll('[data-filter]').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      currentFilter = b.dataset.filter;
+      apply();
+    });
+  });
+</script>
+</body>
+</html>

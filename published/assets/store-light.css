@@ -1,0 +1,3 @@
+:root{--bg:#faf6ed;--bg-card:#fffdf8;--bg-elevated:#efe7d7;--gold:#755322;--gold-dark:#634518;--text:#302b24;--text-muted:#5c554a;--text-dim:#675f54;--border:#ded6c9;--gold-border:#d4c8b6}
+body,::-webkit-scrollbar-track{background:var(--bg);color:var(--text)}.nav,.nav.scrolled,.nav-links.open,.shop-dropdown,footer{background:var(--bg-card)}.btn-primary,.checkout-btn,.pdp-add-btn{color:white}.hero{background:linear-gradient(160deg,var(--bg-card),var(--bg-elevated),var(--bg))}.hero h1,.hero-title{color:var(--text)}.nav-links a:focus-visible,button:focus-visible{outline:2px solid var(--gold)}
+.section-title{color:var(--text)}.hero-ctas a[href="/dream/"]{background:var(--gold);color:white}.pdp-close{background:var(--bg-card);color:var(--text)}

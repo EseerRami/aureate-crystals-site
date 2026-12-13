@@ -1,0 +1,50 @@
+[
+  {
+    "id": "polished-pyrite-mini-turtle",
+    "name": "Polished Pyrite Mini Turtle",
+    "price": 12,
+    "image": "/assets/products/pyrite-mini-turtle-01.png",
+    "stock": 12
+  },
+  {
+    "id": "sunset-labradorite-xl-statement-freeform",
+    "name": "Sunset Labradorite — XL Statement Freeform",
+    "price": 444,
+    "image": "/assets/products/sunset-labradorite-01.png",
+    "oneOfAKind": true
+  },
+  {
+    "id": "glacial-blue-chalcedony-diamond-apophyllite-xl",
+    "name": "Glacial Blue Chalcedony with Diamond Apophyllite — XL Collector’s Specimen",
+    "price": 425,
+    "image": "/.netlify/functions/product-editor?photo=4b65b7d9142d0fa6ccc059e9672616ce5511f7145c0ab37bc1fdcf3185e2e2ec",
+    "oneOfAKind": true
+  },
+  {
+    "id": "sumatran-blue-amber-feathered-headdress-skull-carving",
+    "name": "Sumatran Blue Amber – Feathered Headdress Skull Carving",
+    "price": 875,
+    "image": "/assets/products/sumatran-blue-amber/three-quarter.jpg",
+    "oneOfAKind": true
+  },
+  {
+    "id": "bumblebee-jasper-skull-with-headdress",
+    "name": "Bumblebee Jasper Skull with Headdress",
+    "price": 267,
+    "image": "/assets/products/bumblebee-jasper-skull/front.jpg",
+    "oneOfAKind": true
+  },
+  {
+    "id": "black-tourmaline-quartz-on-feldspar",
+    "name": "Black Tourmaline (Schorl) with Quartz on Feldspar",
+    "price": 433,
+    "image": "/.netlify/functions/product-editor?photo=86fef1f071fe3185dfff41e1583f5c2de3d40f4ba07eef100877b5b70d9ef526",
+    "oneOfAKind": true
+  },
+  {
+    "id": "therapy-cleansing-kit",
+    "name": "Cleanse & charge kit",
+    "price": 8,
+    "image": ""
+  }
+]

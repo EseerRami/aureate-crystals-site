@@ -1,0 +1,17 @@
+# Aureate Crystals
+
+> Aureate Crystals is an online crystal shop offering individual mineral specimens, polished palm stones, carved crystals, jewelry, and statement pieces. Product pages show photos, prices in USD, and available variations. Some listings describe traditional chakra, zodiac, and spiritual associations.
+
+## Shop
+
+- [Browse the shop](https://aureatecrystals.com/): Browse by crystal type or collection.
+- [Rose Quartz Palm](https://aureatecrystals.com/pieces/rose-quartz-palm/): Choose a lettered palm stone and see its individual price and photos.
+- [Polished Pyrite Mini Turtle](https://aureatecrystals.com/pieces/polished-pyrite-mini-turtle/): A small polished pyrite carving.
+- [Sunset Labradorite XL Statement Freeform](https://aureatecrystals.com/pieces/sunset-labradorite-xl-statement-freeform/): A polished display piece.
+- [Glacial Blue Chalcedony with Diamond Apophyllite](https://aureatecrystals.com/pieces/glacial-blue-chalcedony-diamond-apophyllite-xl/): An Indian collector specimen.
+- [About Aureate Crystals](https://aureatecrystals.com/about/)
+
+## Catalog
+
+- [Shop and product sitemap](https://aureatecrystals.com/sitemap.xml)
+- [Inventory loader listings](https://aureatecrystals.com/.netlify/functions/published-catalog?format=sitemap): Current public product links, updated as listings are published.

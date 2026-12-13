@@ -1,0 +1,157 @@
+{
+  "kit": {
+    "id": "therapy-cleansing-kit",
+    "name": "Cleanse & charge kit",
+    "price": 8,
+    "image": ""
+  },
+  "stones": [
+    {
+      "id": "black-tourmaline-quartz-on-feldspar",
+      "available": true,
+      "exact": true,
+      "zodiac": [
+        "Capricorn"
+      ],
+      "chakra": [
+        "Root"
+      ],
+      "properties": [
+        "Grounding",
+        "Protection",
+        "Emotional strength"
+      ],
+      "productId": "black-tourmaline-quartz-on-feldspar",
+      "variantName": "",
+      "name": "Black Tourmaline (Schorl) with Quartz on Feldspar",
+      "price": 433,
+      "image": "/.netlify/functions/product-editor?photo=86fef1f071fe3185dfff41e1583f5c2de3d40f4ba07eef100877b5b70d9ef526",
+      "theme": "Grounding Protection Emotional strength Clear quartz points rise from a bed of creamy white feldspar, with black tourmaline (schorl) crystals scattered across its stepped faces. At 11.2 lb, this natural specimen makes a substantial display piece. Each side shows a different arrangement of glassy quartz, ridged feldspar and slender black crystals.\n\nCondition and care\nSome edges show wear, and loose crystals can shed during handling. Minor crystal loss is possible. Choose a sturdy, permanent displ",
+      "hz": null
+    },
+    {
+      "id": "bumblebee-jasper-skull-with-headdress",
+      "available": true,
+      "exact": true,
+      "zodiac": [
+        "Taurus",
+        "Leo"
+      ],
+      "chakra": [
+        "Sacral",
+        "Solar Plexus"
+      ],
+      "properties": [
+        "Courage",
+        "Creativity",
+        "Motivation"
+      ],
+      "productId": "bumblebee-jasper-skull-with-headdress",
+      "variantName": "",
+      "name": "Bumblebee Jasper Skull with Headdress",
+      "price": 267,
+      "image": "/assets/products/bumblebee-jasper-skull/front.jpg",
+      "theme": "Courage Creativity Motivation This 2.7 lb skull is hand-carved from high-quality Indonesian Bumblebee Jasper. Golden-orange bands run through the gray and cream stone, crossing the brow and continuing around the back. Fine grooves define each feather of the headdress, and the polished face brings out the stone’s color and pattern. You’ll receive the exact carving pictured.",
+      "hz": null
+    },
+    {
+      "id": "glacial-blue-chalcedony-diamond-apophyllite-xl",
+      "available": true,
+      "exact": true,
+      "zodiac": [
+        "Cancer",
+        "Gemini",
+        "Libra"
+      ],
+      "chakra": [
+        "Throat",
+        "Third Eye",
+        "Crown"
+      ],
+      "properties": [
+        "Calm",
+        "Communication",
+        "Clarity"
+      ],
+      "productId": "glacial-blue-chalcedony-diamond-apophyllite-xl",
+      "variantName": "",
+      "name": "Glacial Blue Chalcedony with Diamond Apophyllite — XL Collector’s Specimen",
+      "price": 425,
+      "image": "/.netlify/functions/product-editor?photo=4b65b7d9142d0fa6ccc059e9672616ce5511f7145c0ab37bc1fdcf3185e2e2ec",
+      "theme": "Calm Communication Clarity A substantial collector-quality Indian mineral specimen featuring pale icy-blue druzy chalcedony and numerous translucent diamond apophyllite formations. Its intricate three-dimensional structure, sparkling crystal surfaces, and multiple display angles make it a striking centerpiece for mineral collectors.\n\nOrigin: India\nApproximate weight: 5 lb 4.5 oz (84.5 oz)",
+      "hz": null
+    },
+    {
+      "id": "polished-pyrite-mini-turtle",
+      "available": true,
+      "exact": true,
+      "zodiac": [
+        "Leo"
+      ],
+      "chakra": [
+        "Solar Plexus"
+      ],
+      "properties": [
+        "Abundance",
+        "Confidence",
+        "Protection"
+      ],
+      "productId": "polished-pyrite-mini-turtle",
+      "variantName": "",
+      "name": "Polished Pyrite Mini Turtle",
+      "price": 12,
+      "image": "/assets/products/pyrite-mini-turtle-01.png",
+      "theme": "Abundance Confidence Protection Fine grooves divide the rounded shell of this mini pyrite turtle into small sections that catch the light. Its polished surface brings out the stone’s metallic luster.\n\nYou’ll receive one turtle for $12. Natural markings and carving details vary slightly from piece to piece.",
+      "hz": null
+    },
+    {
+      "id": "sumatran-blue-amber-feathered-headdress-skull-carving",
+      "available": true,
+      "exact": true,
+      "zodiac": [
+        "Leo"
+      ],
+      "chakra": [
+        "Solar Plexus"
+      ],
+      "properties": [
+        "Warmth",
+        "Vitality",
+        "Confidence"
+      ],
+      "productId": "sumatran-blue-amber-feathered-headdress-skull-carving",
+      "variantName": "",
+      "name": "Sumatran Blue Amber – Feathered Headdress Skull Carving",
+      "price": 875,
+      "image": "/assets/products/sumatran-blue-amber/three-quarter.jpg",
+      "theme": "Warmth Vitality Confidence Layers of carved feathers sweep back from the brow of this polished Sumatran blue amber skull. In daylight, honey-gold streaks catch the light across the deep brown face. Under UV light, the carving glows blue, tracing the ridges of the headdress and the contours around the eyes. The gallery shows the same piece in both lighting conditions, with a hand-held view for scale.",
+      "hz": null
+    },
+    {
+      "id": "sunset-labradorite-xl-statement-freeform",
+      "available": true,
+      "exact": true,
+      "zodiac": [
+        "Leo",
+        "Scorpio",
+        "Sagittarius"
+      ],
+      "chakra": [
+        "Third Eye",
+        "Crown"
+      ],
+      "properties": [
+        "Transformation",
+        "Intuition",
+        "Protection"
+      ],
+      "productId": "sunset-labradorite-xl-statement-freeform",
+      "variantName": "",
+      "name": "Sunset Labradorite — XL Statement Freeform",
+      "price": 444,
+      "image": "/assets/products/sunset-labradorite-01.png",
+      "theme": "Transformation Intuition Protection A magnificent polished sunset labradorite statement piece featuring warm golden, orange, copper, and rosy iridescent flashes across a natural smoky-gray matrix. Fine white veining, dark mineral inclusions, and a sculptural freeform shape give this substantial specimen exceptional display appeal.\n\nWeight: Over 10 lb",
+      "hz": null
+    }
+  ]
+}

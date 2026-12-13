@@ -1,0 +1,167 @@
+# Decap CMS configuration for Aureate Crystals.
+# Wife edits products through this admin UI; changes commit straight to the
+# repo via Netlify Git Gateway. Netlify rebuilds and deploys automatically.
+
+backend:
+  name: git-gateway
+  branch: master
+
+# Wife's image uploads land here; site references them at /assets/products/*.
+media_folder: assets/products
+public_folder: /assets/products
+
+# No editorial workflow — Save = publish. Simpler for a 1-person team.
+publish_mode: simple
+
+# Friendly site URL shown in the admin header.
+site_url: /
+display_url: /
+
+collections:
+  - name: products
+    label: Crystals
+    label_singular: Crystal
+    folder: content/products
+    create: true
+    delete: true
+    extension: json
+    format: json
+    # Filename auto-derived from product name (e.g. "Rose Quartz Heart" →
+    # rose-quartz-heart.json). No manual ID picking — collisions impossible.
+    slug: '{{slug}}'
+    editor:
+      preview: false
+    identifier_field: name
+    summary: '{{fields.name}} — ${{fields.price}}'
+    sortable_fields: [name, price, created]
+    fields:
+      - label: Name
+        name: name
+        widget: string
+        hint: 'The filename and URL-friendly id are auto-generated from this name.'
+
+      - label: Available for purchase
+        name: available
+        widget: hidden
+        default: true
+        hint: 'Switch off to remove this listing from the shop.'
+
+      - label: Total units supplied
+        name: stock
+        widget: number
+        value_type: int
+        required: false
+        min: 0
+        step: 1
+        hint: 'Enter the starting quantity. When restocking, add new units to this total. Checkout deducts sales and holds automatically. Leave blank for products without quantity tracking.'
+
+      - label: Intuitively chosen for Crystal Therapy
+        name: crystalTherapy
+        widget: boolean
+        required: false
+        default: false
+
+      - label: One-of-a-kind piece
+        name: oneOfAKind
+        widget: boolean
+        required: false
+        default: false
+        hint: 'Select for a single, individually photographed piece. The cart allows one of this item.'
+
+      - label: Meditation frequency (Hz)
+        name: therapyFrequency
+        widget: number
+        required: false
+        min: 20
+        max: 2000
+        hint: Optional. Crystal Therapy uses 432 Hz when left blank.
+
+      - label: Price (USD)
+        name: price
+        widget: number
+        value_type: float
+        min: 0
+        step: 0.01
+
+      - { name: image, widget: hidden, required: false }
+      - { name: photos, widget: hidden, required: false }
+      - { label: Main listing photos, name: mainPhotoSelection, widget: main-gallery, required: false }
+
+      - label: Description
+        name: description
+        widget: text
+        required: false
+
+      - label: Shop categories
+        name: categories
+        widget: select
+        multiple: true
+        required: false
+        hint: 'Choose every category that applies. Subcategories also appear in their parent categories.'
+        options:
+          - { label: Crystal Type, value: crystal-type }
+          - { label: Crystal Type / Polished, value: crystal-type/polished }
+          - { label: Polished / Bumblebee Jasper, value: crystal-type/polished/bumblebee-jasper }
+          - { label: Polished / Pyrite, value: crystal-type/polished/pyrite }
+          - { label: Crystal Type / Specimen, value: crystal-type/specimen }
+          - { label: Specimen / Black Tourmaline, value: crystal-type/specimen/black-tourmaline }
+          - { label: Specimen / Quartz, value: crystal-type/specimen/quartz }
+          - { label: Specimen / Feldspar, value: crystal-type/specimen/feldspar }
+          - { label: Polished / Sumatran Blue Amber, value: crystal-type/polished/sumatran-blue-amber }
+          - { label: Statement Pieces, value: statement-pieces }
+          - { label: Statement Pieces / Polished, value: statement-pieces/polished }
+          - { label: Statement Pieces / Specimen, value: statement-pieces/specimen }
+          - { label: Jewelry, value: jewelry }
+          - { label: Jewelry / Wire Wrapped, value: jewelry/wire-wrapped }
+          - { label: Jewelry / Pendants, value: jewelry/pendants }
+          - { label: Jewelry / Rings, value: jewelry/rings }
+          - { label: Jewelry / Bracelets, value: jewelry/bracelets }
+          - { label: Cleansing, value: cleansing }
+          - { label: Sale, value: sale }
+          - { label: Wholesale, value: wholesale }
+
+      - label: Chakras
+        name: chakra
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - root
+          - sacral
+          - solar-plexus
+          - heart
+          - throat
+          - third-eye
+          - crown
+          - all
+
+      - label: Zodiac signs
+        name: zodiac
+        widget: select
+        multiple: true
+        min: 1
+        options: [Aries, Taurus, Gemini, Cancer, Leo, Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius, Pisces]
+
+      - label: Metaphysical keywords
+        name: properties
+        widget: list
+        min: 3
+        max: 3
+        hint: 'Enter three distinct, short keywords from crystal traditions.'
+
+      - label: Variants (sizes / colors / styles)
+        name: variants
+        widget: list
+        required: false
+        summary: '{{fields.name}} — ${{fields.price}}'
+        fields:
+          - { label: Variant name, name: name, widget: string }
+          - { label: Price (USD), name: price, widget: number, value_type: float, min: 0, step: 0.01 }
+          - { label: Available, name: available, widget: boolean, default: true }
+          - { label: Image, name: image, widget: image, required: false }
+
+      # Hidden — auto-set to creation timestamp; used to sort newest-first.
+      - label: Created
+        name: created
+        widget: hidden
+        default: '{{now}}'

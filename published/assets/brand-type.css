@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light;
+  --title-font: Radley, Georgia, serif;
+  --reading-font: "DM Sans", Arial, sans-serif;
+  --porcelain: #faf6ed;
+  --porcelain-card: #fffdf8;
+  --warm-ink: #302b24;
+  --antique-gold: #755322;
+}
+body, input, textarea, select, button, .actions a, .eyebrow, .price span { font-family: var(--reading-font); }
+h1, h2, h3, dt, .brand, .design span, .card span, .card strong, .price,
+.hero-title, .product-name, .pdp-title, .guide blockquote { font-family: var(--title-font); }
+.hero-title, .section-title, .brand { letter-spacing: .015em; }
+.hero-tagline, .hero-badge, .section-badge { letter-spacing: .08em; }
+body.shop-service { background: var(--porcelain); color: var(--warm-ink); --gold:var(--antique-gold); --muted:#5b5144; --line:#d7cbb8; }
+.shop-service .design, .shop-service .card { background:#efe5d2; color:var(--warm-ink); border-color:#b59c70; box-shadow:none; }
+.shop-service .price, .shop-service .status { color:var(--warm-ink); }
+.shop-service input { background:var(--porcelain-card); color:var(--warm-ink); }
+.shop-service button { background:var(--antique-gold); color:white; }
+.shop-service header, .shop-service .secondary { border-color:var(--line); }
+.shop-service :focus-visible { outline-color:var(--antique-gold); }
+.nav-logo span, .pdp-name, .cart-item-name { font-family: var(--title-font); }
+.nav-logo span { letter-spacing: .04em; }
+.btn-primary, .checkout-btn, .pdp-add-btn { color: white; }

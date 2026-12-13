@@ -1,0 +1,30 @@
+{
+  "categories": [
+    {"value":"crystal-type","label":"Crystals"},
+    {"value":"crystal-type/polished","label":"Crystals / Polished"},
+    {"value":"crystal-type/polished/bumblebee-jasper","label":"Crystals / Polished / Bumblebee Jasper"},
+    {"value":"crystal-type/polished/pyrite","label":"Crystals / Polished / Pyrite"},
+    {"value":"crystal-type/polished/sumatran-blue-amber","label":"Crystals / Polished / Sumatran Blue Amber"},
+    {"value":"crystal-type/specimen","label":"Crystals / Specimen"},
+    {"value":"crystal-type/specimen/black-tourmaline","label":"Crystals / Specimen / Black Tourmaline"},
+    {"value":"crystal-type/specimen/quartz","label":"Crystals / Specimen / Quartz"},
+    {"value":"crystal-type/specimen/feldspar","label":"Crystals / Specimen / Feldspar"},
+    {"value":"statement-pieces","label":"Statement Pieces"},
+    {"value":"statement-pieces/polished","label":"Statement Pieces / Polished"},
+    {"value":"statement-pieces/specimen","label":"Statement Pieces / Specimen"},
+    {"value":"jewelry","label":"Jewelry"},
+    {"value":"jewelry/wire-wrapped","label":"Jewelry / Wire Wrapped"},
+    {"value":"jewelry/pendants","label":"Jewelry / Pendants"},
+    {"value":"jewelry/rings","label":"Jewelry / Rings"},
+    {"value":"jewelry/bracelets","label":"Jewelry / Bracelets"},
+    {"value":"cleansing","label":"Cleansing"},
+    {"value":"home-decor","label":"Home Decor"},
+    {"value":"accessories","label":"Accessories"},
+    {"value":"mystery-boxes","label":"Mystery Boxes"},
+    {"value":"sale","label":"Sale"},
+    {"value":"wholesale","label":"Wholesale"}
+  ],
+  "collections": ["statement-pieces","jewelry","home-decor","accessories","cleansing","mystery-boxes"],
+  "chakras": ["root","sacral","solar-plexus","heart","throat","third-eye","crown","all"],
+  "zodiac": ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"]
+}
