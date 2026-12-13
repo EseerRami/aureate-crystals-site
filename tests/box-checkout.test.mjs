@@ -59,3 +59,14 @@ test('preview isolates test credentials and live checkout rejects another seller
   assert.equal((await call('POST',true)).status,303);
   assert.equal(created.length,1);
 });
+
+test('canonical host without a build context uses live stock, previews stay isolated',async()=>{
+  for(const [host,context,expected] of [['aureatecrystals.com',undefined,'live'],['www.aureatecrystals.com',undefined,'live'],['aureatecrystals.com','deploy-preview','test'],['other.netlify.app',undefined,'test']]){
+    const response=await boxCheckout(new Request('https://'+host+'/'),{
+      env:{CONTEXT:context,STRIPE_SECRET_KEY:'sk_live_fixture',STRIPE_TEST_KEY:'sk_test_fixture'},
+      ledger(mode){assert.equal(mode,expected);return {getWithMetadata:async()=>null}},
+      client(key){assert.equal(key,'sk_'+expected+'_fixture');return {}}
+    });
+    assert.deepEqual(await response.json(),{remaining:10,mode:expected});
+  }
+});

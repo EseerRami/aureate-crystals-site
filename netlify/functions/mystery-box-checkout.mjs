@@ -16,7 +16,9 @@ export async function boxCheckout(request, {
   const url = new URL(request.url);
   const fail = (message,status) => new Response(message, {status, headers});
   if (!['GET','POST'].includes(request.method)) return fail('Method not allowed',405);
-  const live = hosts.has(url.hostname) && env.CONTEXT === 'production';
+  // CONTEXT may be absent in deployed Functions. Only canonical store hosts
+  // can use live payments, and explicit non-production contexts stay in test.
+  const live = hosts.has(url.hostname) && (!env.CONTEXT || env.CONTEXT === 'production');
   const mode = live ? 'live' : 'test';
   const key = live ? env.STRIPE_SECRET_KEY : env.STRIPE_TEST_KEY;
   if (!key || !key.startsWith('sk_'+mode+'_') && !key.startsWith('rk_'+mode+'_')) return fail('Checkout is unavailable.',503);
@@ -25,7 +27,7 @@ export async function boxCheckout(request, {
     stripe = client(key);
     const store = ledger(mode);
     const remaining = (await readStock(store,stripe,limits))[sku];
-    if (request.method === 'GET') return Response.json({remaining},{headers});
+    if (request.method === 'GET') return Response.json({remaining,mode},{headers});
     if (!remaining) throw new StockError();
     // Use the same seller as the crystal cart. Never redirect to a legacy payment link.
     if (live && (await stripe.accounts.retrieve()).id !== 'acct_1TP2cd2X1245o9GQ') throw Error('Seller mismatch');
