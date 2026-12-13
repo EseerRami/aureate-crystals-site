@@ -5,3 +5,20 @@
 #result .actions{margin-top:1rem}legend{font-weight:600}#status:empty{display:none}
 @media print{#nav,#consult,#selection fieldset,.choice,#price,#add,#result .actions,#result article button{display:none}main{padding:0}article{break-inside:avoid}}
 .birthday div{display:flex;gap:.65rem}.birthday select{min-width:0}.birthday output{font-weight:600}
+
+#browse,#care{margin-top:3rem}.filters,#matches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1rem}.filters select{display:block;width:100%;padding:.65rem;font:inherit}#matches a{display:grid;gap:.5rem;padding:1rem;background:#fffaf2;color:inherit;border:1px solid #ded4c4;border-radius:8px;text-decoration:none}#matches img{width:100%;height:120px;object-fit:contain}#matches small{line-height:1.5}
+
+.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters select{width:100%;min-width:0}.filters label:last-child{grid-column:1/-1}@media(min-width:650px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.filters label:last-child{grid-column:auto}}
+
+#matches a{align-content:start;min-width:0}#matches dl{display:grid;gap:.35rem;margin:0;font-size:.9rem;line-height:1.45;overflow-wrap:break-word}#matches dt,#matches dd{display:inline;margin:0}#matches dt{font-weight:600;margin-right:.3em}
+
+#piece-picker{box-sizing:border-box;width:min(94vw,34rem);max-height:90dvh;overflow:auto;border:1px solid #cbbca5;border-radius:14px;padding:1.25rem;background:#fffaf2;color:#342e25}
+#piece-picker::backdrop{background:#30271cb3}
+#piece-picker h2{margin:1rem 0}#piece-picker label{display:block;font-weight:700}
+#picker-letter,.pick-piece{box-sizing:border-box;width:100%;min-height:48px;padding:.75rem;border:2px solid #785826;border-radius:8px;background:white;color:#493315;font-family:inherit;font-size:1.05rem;font-weight:600}
+#picker-photos{display:flex;gap:.5rem;overflow:auto;scroll-snap-type:x mandatory;margin:.75rem 0}#picker-photos img{width:100%;max-height:40dvh;object-fit:contain;flex:none;scroll-snap-align:start}
+#picker-use{width:100%}
+
+.browse-piece{display:flex;flex-direction:column;gap:.4rem}.browse-piece>a{flex:1}.browse-piece button{min-height:44px}.choice[hidden]{display:none}
+
+.pair-offer{clear:both;margin:1.25rem 0;padding:1rem;border:1px solid #d5c5ae;border-radius:.65rem;background:#fffaf2}.pair-offer h4,.pair-offer p{margin:0 0 .55rem}.pair-offer button{width:100%;min-height:48px}

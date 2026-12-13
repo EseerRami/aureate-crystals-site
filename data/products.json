@@ -1,5 +1,12 @@
 [
   {
+    "id": "polished-pyrite-mini-turtle",
+    "name": "Polished Pyrite Mini Turtle",
+    "price": 12,
+    "image": "/assets/products/pyrite-mini-turtle-01.png",
+    "stock": 12
+  },
+  {
     "id": "sunset-labradorite-xl-statement-freeform",
     "name": "Sunset Labradorite — XL Statement Freeform",
     "price": 444,
@@ -10,7 +17,7 @@
     "id": "glacial-blue-chalcedony-diamond-apophyllite-xl",
     "name": "Glacial Blue Chalcedony with Diamond Apophyllite — XL Collector’s Specimen",
     "price": 425,
-    "image": "/assets/products/glacial-chalcedony-apophyllite-01.png",
+    "image": "/.netlify/functions/product-editor?photo=4b65b7d9142d0fa6ccc059e9672616ce5511f7145c0ab37bc1fdcf3185e2e2ec",
     "oneOfAKind": true
   },
   {
@@ -31,7 +38,7 @@
     "id": "black-tourmaline-quartz-on-feldspar",
     "name": "Black Tourmaline (Schorl) with Quartz on Feldspar",
     "price": 433,
-    "image": "/assets/products/tourmaline-white/8579.jpg",
+    "image": "/.netlify/functions/product-editor?photo=86fef1f071fe3185dfff41e1583f5c2de3d40f4ba07eef100877b5b70d9ef526",
     "oneOfAKind": true
   },
   {

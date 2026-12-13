@@ -505,6 +505,8 @@ body {
   display: flex; flex-direction: column;
 }
 .cart-panel.open { right: 0; }
+#cartPendingPiece { padding: 1rem 0; font-size: .9rem; }
+#cancelPendingPiece { font: inherit; background: none; color: var(--gold); border: 0; text-decoration: underline; cursor: pointer; }
 .cart-header {
   display: flex; justify-content: space-between; align-items: center;
   padding: 24px; border-bottom: 1px solid var(--border);
@@ -546,6 +548,10 @@ body {
   display: flex; align-items: center; justify-content: center;
 }
 .qty-val { font-size: 13px; color: var(--text); min-width: 20px; text-align: center; }
+.qty-btn:disabled, .pdp-add-cart:disabled, .add-cart-btn:disabled { opacity: .5; cursor: default; }
+#pdpQuantityLabel { display: flex; align-items: center; gap: .75rem; margin: .75rem 0; }
+#pdpQuantityLabel[hidden] { display: none; }
+#pdpQuantity { width: 5rem; padding: .45rem; font: inherit; }
 .cart-item-remove {
   background: none; border: none; color: var(--text-dim);
   font-size: 18px; cursor: pointer; transition: color 0.3s;
@@ -790,6 +796,9 @@ footer a {
   box-shadow: 0 8px 30px rgba(0,0,0,0.4);
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
+.feature-copy .therapy-cta {display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;margin-top:.75rem;padding:.55rem 1.2rem;border-radius:.45rem;background:#725323;color:white;font:600 1rem/1.4 system-ui,sans-serif;text-decoration:none}
+.feature-copy .therapy-cta:hover {background:#58401d}
+.feature-copy .therapy-cta:focus-visible {outline:2px solid #58401d;outline-offset:3px}
 </style>
 <!-- Netlify Identity widget — handles admin login redirects from /admin/ -->
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
@@ -807,7 +816,18 @@ footer a {
 </script>
 <script>if (['#dream','#about'].includes(location.hash) || new URLSearchParams(location.search).has('dream_order')) location.replace((location.hash === '#about' ? '/about/' : '/dream/') + location.search);</script><link rel="stylesheet" href="/assets/store-light.css">
 <link rel="stylesheet" href="/assets/brand-type.css">
-<link rel="stylesheet" href="/assets/storefront.css"><link rel="stylesheet" href="/assets/site-shell.css"></head>
+<link rel="stylesheet" href="/assets/storefront.css"><link rel="stylesheet" href="/assets/site-shell.css"><style>
+#shop .shop-controls{display:grid;grid-template-columns:auto minmax(130px,1fr) auto;gap:8px;align-items:stretch}
+#shop .shop-controls input{width:100%;min-width:0}
+#openFacets,.facet-action{font:inherit;padding:10px 16px;border:1px solid #a38e6d;border-radius:4px;background:#faf7ef;color:#392f21;cursor:pointer}
+#facets{box-sizing:border-box;position:fixed;inset:0 auto 0 0;margin:0;width:min(390px,100%);max-width:100%;height:100dvh;max-height:100%;border:0;padding:0;background:#fbf8f1;color:#302a23;text-align:left}
+#facets[open]{display:flex;flex-direction:column}#facets::backdrop{background:#211c1766}
+#facets header,#facets footer{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid #d8cdb9}
+#facets header h2{font:32px Georgia,serif;margin:0}#facets footer{margin-top:auto;border-top:1px solid #d8cdb9;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+#facetBody{padding:0 22px;overflow:auto;flex:1}#facetBody details{border-bottom:1px solid #d8cdb9;padding:12px 0}#facetBody summary{cursor:pointer;font-weight:600;padding:6px 0}#facetBody label{display:flex;align-items:center;gap:10px;min-height:40px}#facetBody input{accent-color:#77572f}#facetBody input[type=number]{width:7em;padding:8px}
+#facets footer button:last-child{background:#483820;color:white}#facetChips{display:flex;flex-wrap:wrap;gap:6px;max-width:1200px;margin:0 auto}#facetChips button{border:1px solid #cbbca3;border-radius:20px;background:#f6f0e5;color:#453725;padding:6px 12px;cursor:pointer}
+@media(max-width:600px){#shop .shop-controls{grid-template-columns:1fr 1fr}#shopSearch{grid-column:1/-1;grid-row:1}.shop-sort{width:100%}}
+</style><script src="/assets/bundle-pricing.js"></script></head>
 <body>
 
 <!-- TEST MODE BANNER (shown only on /testing/) -->
@@ -830,10 +850,16 @@ footer a {
   document.addEventListener('DOMContentLoaded', function() {
     if (window.AUREATE_MODE === 'test') {
       var b = document.getElementById('ac-test-banner');
-      if (b) b.style.display = 'block';
-      var nav = document.getElementById('nav');
-      if (nav) nav.style.top = '36px';
-      document.body.style.paddingTop = '36px';
+      if (b) {
+        b.style.display = 'block';
+        function fitTestBanner() {
+          var height = b.offsetHeight + 'px';
+          document.body.style.paddingTop = height;
+          for (const id of ['nav', 'cartPanel', 'pdpOverlay']) document.getElementById(id).style.top = height;
+        }
+        fitTestBanner();
+        if (window.ResizeObserver) new ResizeObserver(fitTestBanner).observe(b);
+      }
     }
     if (window.AUREATE_MAINTENANCE) {
       var m = document.getElementById('ac-maintenance');
@@ -853,46 +879,61 @@ footer a {
     <span>Aureate Crystals</span>
   </a>
 <div class="nav-links" id="navLinks">
-    <a href="#home">Home</a>
-    <details class="shop-menu" id="shopMenu">
-      <summary>Shop</summary>
-      <div class="shop-menu-list">
-        <a href="#shop">Shop all</a>
-        <details>
-          <summary>Crystal Type</summary>
-          <a href="#shop/crystal-type" data-label="Crystal Type">All Crystal Types</a>
-          <details>
-            <summary>Polished</summary>
-            <a href="#shop/crystal-type/polished" data-label="Polished">All Polished</a>
-            <a href="#shop/crystal-type/polished/bumblebee-jasper">Bumblebee Jasper</a>
-            <a href="#shop/crystal-type/polished/sumatran-blue-amber">Sumatran Blue Amber</a>
-          </details>
-          <details>
-            <summary>Specimen</summary>
-            <a href="#shop/crystal-type/specimen" data-label="Specimen">All Specimens</a>
-            <a href="#shop/crystal-type/specimen/black-tourmaline">Black Tourmaline</a>
-            <a href="#shop/crystal-type/specimen/quartz">Quartz</a>
-            <a href="#shop/crystal-type/specimen/feldspar">Feldspar</a>
-          </details>
-        </details>
-        <details>
-          <summary>Statement Pieces</summary>
-          <a href="#shop/statement-pieces" data-label="Statement Pieces">All Statement Pieces</a>
-          <a href="#shop/statement-pieces/polished" data-label="Polished Statement Pieces">Polished</a>
-          <a href="#shop/statement-pieces/specimen" data-label="Statement Specimens">Specimen</a>
-        </details>
-        <details>
-          <summary>Jewelry</summary>
-          <a href="#shop/jewelry" data-label="Jewelry">All Jewelry</a>
-          <a href="#shop/jewelry/wire-wrapped">Wire Wrapped</a>
-          <a href="#shop/jewelry/pendants">Pendants</a>
-          <a href="#shop/jewelry/rings">Rings</a>
-          <a href="#shop/jewelry/bracelets">Bracelets</a>
-        </details>
-        <a href="#shop/cleansing">Cleansing</a>
-        <a href="/mystery-boxes/">Mystery Box</a>
-      </div>
-    </details>
+    <a href="#shop">Shop all pieces</a>
+    <details><summary>Shop by crystal type</summary><div class="shop-menu-list" id="navCrystalTypes"><a href="#shop?type=Agate">Agate</a>
+<a href="#shop?type=Amber">Amber</a>
+<a href="#shop?type=Apatite">Apatite</a>
+<a href="#shop?type=Apophyllite">Apophyllite</a>
+<a href="#shop?type=Aura%20Quartz">Aura Quartz</a>
+<a href="#shop?type=Banded%20Carnelian%20Agate">Banded Carnelian Agate</a>
+<a href="#shop?type=Black%20Tourmaline">Black Tourmaline</a>
+<a href="#shop?type=Blue%20Apatite">Blue Apatite</a>
+<a href="#shop?type=Blue%20Chalcedony">Blue Chalcedony</a>
+<a href="#shop?type=Bumblebee%20Jasper">Bumblebee Jasper</a>
+<a href="#shop?type=Carnelian">Carnelian</a>
+<a href="#shop?type=Chalcedony">Chalcedony</a>
+<a href="#shop?type=Diamond%20Apophyllite">Diamond Apophyllite</a>
+<a href="#shop?type=Feldspar">Feldspar</a>
+<a href="#shop?type=Fluorite">Fluorite</a>
+<a href="#shop?type=Golden%20Healer">Golden Healer</a>
+<a href="#shop?type=Green%20Fluorite">Green Fluorite</a>
+<a href="#shop?type=Jasper">Jasper</a>
+<a href="#shop?type=Labradorite">Labradorite</a>
+<a href="#shop?type=Leopard%20Skin%20Jasper">Leopard Skin Jasper</a>
+<a href="#shop?type=Moss%20Agate">Moss Agate</a>
+<a href="#shop?type=Pyrite">Pyrite</a>
+<a href="#shop?type=Quartz">Quartz</a>
+<a href="#shop?type=Rose%20Quartz">Rose Quartz</a>
+<a href="#shop?type=Schorl">Schorl</a>
+<a href="#shop?type=Selenite">Selenite</a>
+<a href="#shop?type=Smoky%20Quartz">Smoky Quartz</a>
+<a href="#shop?type=Soapstone">Soapstone</a>
+<a href="#shop?type=Sumatran%20Blue%20Amber">Sumatran Blue Amber</a>
+<a href="#shop?type=Sunset%20Labradorite">Sunset Labradorite</a>
+<a href="#shop?type=Swasi%20Agate">Swasi Agate</a>
+<a href="#shop?type=Tourmaline">Tourmaline</a></div></details>
+    <details class="shop-menu" id="shopMenu"><summary>Collections</summary><div class="shop-menu-list">
+    <a href="#shop/statement-pieces">Statement pieces</a>
+<a href="#shop/jewelry">Jewelry</a>
+<a href="#shop/home-decor">Home Decor</a>
+<a href="#shop/accessories">Accessories</a>
+<a href="#shop/cleansing">Cleansing</a>
+<a href="#shop/mystery-boxes">Mystery boxes</a>
+    <a href="/mystery-boxes/">Build a mystery box</a><div hidden><a href="#shop/crystal-type" data-label="Crystals">All Crystals</a>
+<a href="#shop/crystal-type/polished" data-label="Polished">All Polished</a>
+<a href="#shop/crystal-type/polished/bumblebee-jasper">Bumblebee Jasper</a>
+<a href="#shop/crystal-type/polished/pyrite">Pyrite</a>
+<a href="#shop/crystal-type/polished/sumatran-blue-amber">Sumatran Blue Amber</a>
+<a href="#shop/crystal-type/specimen" data-label="Specimen">All Specimens</a>
+<a href="#shop/crystal-type/specimen/black-tourmaline">Black Tourmaline</a>
+<a href="#shop/crystal-type/specimen/quartz">Quartz</a>
+<a href="#shop/crystal-type/specimen/feldspar">Feldspar</a>
+<a href="#shop/statement-pieces/polished" data-label="Polished Statement Pieces">Polished</a>
+<a href="#shop/statement-pieces/specimen" data-label="Statement Specimens">Specimen</a>
+<a href="#shop/jewelry/wire-wrapped">Wire Wrapped</a>
+<a href="#shop/jewelry/pendants">Pendants</a>
+<a href="#shop/jewelry/rings">Rings</a>
+<a href="#shop/jewelry/bracelets">Bracelets</a></div></div></details>
     <a id="giftCardsLink" href="/gift-cards/">Gift Cards</a>
     <a href="/crystal-therapy/">Crystal therapy</a>
     <a href="/about/">About</a>
@@ -911,7 +952,7 @@ footer a {
   </button>
 </nav>
 
-<section class="object-feature" id="home"><video controls muted playsinline preload="none" poster="/assets/products/sumatran-blue-amber/three-quarter.jpg" aria-label="Collection film featuring amber in daylight and UV, jasper, and tourmaline"><source src="/assets/collection-film.mp4" type="video/mp4"></video><div class="feature-copy"><h1>The collection</h1><p>Sumatran blue amber, Indonesian jasper, and black tourmaline.</p></div></section>
+<section class="object-feature" id="home"><video controls muted playsinline preload="none" poster="/assets/products/sumatran-blue-amber/three-quarter.jpg" aria-label="Collection film featuring amber in daylight and UV, jasper, and tourmaline"><source src="/assets/collection-film.mp4" type="video/mp4"></video><div class="feature-copy"><h1>The collection</h1><p>Sumatran blue amber, Indonesian jasper, and black tourmaline.</p><a class="therapy-cta" href="/crystal-therapy/">Try Crystal Therapy</a></div></section>
 <!-- SHOP -->
 <section class="section" id="shop">
   <div class="reveal">
@@ -919,17 +960,18 @@ footer a {
     <nav class="shop-trail" id="shopTrail" aria-label="Shop categories" hidden></nav>
     <h2 class="section-title" id="shopTitle" tabindex="-1">Available pieces</h2>
   </div>
-  <div class="shop-controls reveal">
+  <div class="shop-controls reveal"><button id="openFacets" type="button" aria-haspopup="dialog">Crystal type</button>
     <input type="search" class="shop-search" id="shopSearch" aria-label="Search this collection" placeholder="Search this collection" enterkeyhint="search">
     <select class="shop-sort" aria-label="Sort pieces" onchange="sortProducts(this,this.value)"><option value="newest">Newest first</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select>
   </div>
+  <dialog id="facets" aria-labelledby="facetHeading"><header><h2 id="facetHeading">Crystal type</h2><button type="button" id="closeFacets" class="facet-action" aria-label="Close filters">Close</button></header><div id="facetBody"></div><footer><button type="button" id="clearFacets" class="facet-action">Clear filters</button><button type="button" id="viewFacets" class="facet-action">View pieces</button></footer></dialog><div id="facetChips" aria-label="Active filters"></div>
   <div class="shop-count reveal" id="shopCount" role="status"></div>
   <div class="shop-grid reveal" id="shopGrid"></div>
   <button class="load-more-btn reveal" id="loadMoreBtn" onclick="loadMore()">Load More Crystals</button>
 </section>
 
 <!-- FOOTER -->
-<footer class="shop-footer">Aureate Crystals</footer>
+<footer class="shop-footer">Aureate Crystals<button type="button" id="newsletter-open" hidden>Join the newsletter</button></footer><script src="/assets/site-menu.js" data-footer-only></script>
 
 <!-- CART OVERLAY -->
 <div class="cart-overlay" id="cartOverlay" onclick="toggleCart(event)"></div>
@@ -939,12 +981,13 @@ footer a {
     <button class="cart-close" onclick="toggleCart(event)">×</button>
   </div>
   <div class="cart-items" id="cartItems">
+    <div id="cartPendingPiece" hidden><span role="status"></span> <button type="button" id="cancelPendingPiece">Cancel addition</button></div>
     <div class="cart-empty" id="cartEmpty">Your cart is empty</div>
   </div>
   <div class="cart-footer" id="cartFooter" style="display:none;">
     <label for="cartGiftCode">Gift card code (optional)</label>
     <input class="shop-search" id="cartGiftCode" type="text" placeholder="Enter gift card code" autocomplete="off" spellcheck="false" maxlength="48" style="width:100%;margin:6px 0 12px">
-    <div>Subtotal <span id="cartSubtotal"></span></div>
+    <div>Subtotal <span id="cartSubtotal"></span></div><div id="bundle-saving" hidden>Palo Santo kit savings (5%) <span></span></div>
     <div>Flat-rate shipping <span>$10.00</span></div>
     <div class="cart-total">
       <span class="cart-total-label">Total</span>
@@ -976,7 +1019,8 @@ footer a {
         <div class="pdp-variants-label" id="pdpVariantsLabel">Select Style</div>
         <div class="pdp-selected-name" id="pdpSelectedName"></div>
         <div class="pdp-variants" id="pdpVariants"></div>
-        <div class="pdp-no-variants" id="pdpNoVariants" style="display:none;">This crystal is one-of-a-kind</div>
+        <div class="pdp-no-variants" id="pdpNoVariants" style="display:none;"></div>
+        <label id="pdpQuantityLabel" hidden>Quantity <input id="pdpQuantity" type="number" inputmode="numeric" min="1" step="1" value="1" required></label>
         <button class="pdp-add-cart" id="pdpAddCart" onclick="pdpAddToCart()">Add to Cart ✦</button>
       </div>
     </div>
@@ -986,6 +1030,7 @@ footer a {
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
+<script src="/assets/stock.js"></script>
 <script>
 /* ═══════════════════════════════════════════
    PRODUCT DATA (Scraped from TikTok)
@@ -1038,23 +1083,31 @@ const IMG_CODES = [
   '5:5d05f2a716a647b39f5d16dc962b9e1b','5:b3fc5110f6a942d38f2f30c382f6d5c9','5:7de1f5664e8b488680e48c0180e85342'
 ];
 
-const PRODUCTS = [
-  { id:"sunset-labradorite-xl-statement-freeform", name:"Sunset Labradorite — XL Statement Freeform", price:444, image:"/assets/products/sunset-labradorite-01.png", chakra:["Third Eye","Crown"], zodiac:["Leo","Scorpio","Sagittarius"], properties:["Transformation","Intuition","Protection"], oneOfAKind:true, hasThumbnails:true, photos:["/assets/products/sunset-labradorite-02.png","/assets/products/sunset-labradorite-03.png","/assets/products/sunset-labradorite-04.png","/assets/products/sunset-labradorite-05.png","/assets/products/sunset-labradorite-06.png","/assets/products/sunset-labradorite-07.png","/assets/products/sunset-labradorite-08.png","/assets/products/sunset-labradorite-09.png","/assets/products/sunset-labradorite-10.png"], categories:["statement-pieces/polished"], description:"A magnificent polished sunset labradorite statement piece featuring warm golden, orange, copper, and rosy iridescent flashes across a natural smoky-gray matrix. Fine white veining, dark mineral inclusions, and a sculptural freeform shape give this substantial specimen exceptional display appeal.\n\nWeight: Over 10 lb" },
-  { id:"glacial-blue-chalcedony-diamond-apophyllite-xl", name:"Glacial Blue Chalcedony with Diamond Apophyllite — XL Collector’s Specimen", price:425, image:"/assets/products/glacial-chalcedony-apophyllite-01.png", chakra:["Throat","Third Eye","Crown"], zodiac:["Cancer","Gemini","Libra"], properties:["Calm","Communication","Clarity"], oneOfAKind:true, hasThumbnails:true, photos:["/assets/products/glacial-chalcedony-apophyllite-02.png","/assets/products/glacial-chalcedony-apophyllite-03.png","/assets/products/glacial-chalcedony-apophyllite-04.png","/assets/products/glacial-chalcedony-apophyllite-05.png","/assets/products/glacial-chalcedony-apophyllite-06.png","/assets/products/glacial-chalcedony-apophyllite-07.png","/assets/products/glacial-chalcedony-apophyllite-08.png","/assets/products/glacial-chalcedony-apophyllite-09.png"], categories:["statement-pieces/specimen"], description:"A substantial collector-quality Indian mineral specimen featuring pale icy-blue druzy chalcedony and numerous translucent diamond apophyllite formations. Its intricate three-dimensional structure, sparkling crystal surfaces, and multiple display angles make it a striking centerpiece for mineral collectors.\n\nOrigin: India\nApproximate weight: 5 lb 4.5 oz (84.5 oz)" },
-  { id:"sumatran-blue-amber-feathered-headdress-skull-carving", name:"Sumatran Blue Amber – Feathered Headdress Skull Carving", price:875, image:"/assets/products/sumatran-blue-amber/three-quarter.jpg", chakra:["Solar Plexus"], zodiac:["Leo"], properties:["Warmth","Vitality","Confidence"], oneOfAKind:true, hasThumbnails:true, photos:["/assets/products/sumatran-blue-amber/front.jpg","/assets/products/sumatran-blue-amber/front-lit.jpg","/assets/products/sumatran-blue-amber/left.jpg","/assets/products/sumatran-blue-amber/back-in-hand.jpg","/assets/products/sumatran-blue-amber/right.jpg","/assets/products/sumatran-blue-amber/three-quarter-detail.jpg","/assets/products/sumatran-blue-amber/uv-three-quarter.jpg","/assets/products/sumatran-blue-amber/uv-left.jpg","/assets/products/sumatran-blue-amber/uv-back.jpg","/assets/products/sumatran-blue-amber/uv-right.jpg","/assets/products/sumatran-blue-amber/uv-front.jpg","/assets/products/sumatran-blue-amber/uv-front-wide.jpg"], categories:["statement-pieces/polished","crystal-type/polished/sumatran-blue-amber"], description:"Layers of carved feathers sweep back from the brow of this polished Sumatran blue amber skull. In daylight, honey-gold streaks catch the light across the deep brown face. Under UV light, the carving glows blue, tracing the ridges of the headdress and the contours around the eyes. The gallery shows the same piece in both lighting conditions, with a hand-held view for scale." },
-  { id:"bumblebee-jasper-skull-with-headdress", name:"Bumblebee Jasper Skull with Headdress", price:267, image:"/assets/products/bumblebee-jasper-skull/front.jpg", chakra:["Sacral","Solar Plexus"], zodiac:["Taurus","Leo"], properties:["Courage","Creativity","Motivation"], oneOfAKind:true, hasThumbnails:true, photos:["/assets/products/bumblebee-jasper-skull/three-quarter.jpg","/assets/products/bumblebee-jasper-skull/side.jpg","/assets/products/bumblebee-jasper-skull/opposite-side.jpg","/assets/products/bumblebee-jasper-skull/back.jpg","/assets/products/bumblebee-jasper-skull/front-detail.jpg"], categories:["crystal-type/polished/bumblebee-jasper"], description:"This 2.7 lb skull is hand-carved from high-quality Indonesian Bumblebee Jasper. Golden-orange bands run through the gray and cream stone, crossing the brow and continuing around the back. Fine grooves define each feather of the headdress, and the polished face brings out the stone’s color and pattern. You’ll receive the exact carving pictured." },
-  { id:"black-tourmaline-quartz-on-feldspar", name:"Black Tourmaline (Schorl) with Quartz on Feldspar", price:433, image:"/assets/products/tourmaline-white/8579.jpg", chakra:["Root"], zodiac:["Capricorn"], properties:["Grounding","Protection","Emotional strength"], oneOfAKind:true, hasThumbnails:true, photos:["/assets/products/tourmaline-white/8575.jpg","/assets/products/tourmaline-white/8577.jpg","/assets/products/tourmaline-white/8578.jpg","/assets/products/tourmaline-white/8576.jpg","/assets/products/tourmaline-white/8580.jpg","/assets/products/tourmaline-white/8582.jpg","/assets/products/tourmaline-white/8583.jpg","/assets/products/tourmaline-white/8581.jpg"], categories:["statement-pieces/specimen","crystal-type/specimen/black-tourmaline","crystal-type/specimen/quartz","crystal-type/specimen/feldspar"], description:"Clear quartz points rise from a bed of creamy white feldspar, with black tourmaline (schorl) crystals scattered across its stepped faces. At 11.2 lb, this natural specimen makes a substantial display piece. Each side shows a different arrangement of glassy quartz, ridged feldspar and slender black crystals.\n\nCondition and care\nSome edges show wear, and loose crystals can shed during handling. Minor crystal loss is possible. Choose a sturdy, permanent display spot and handle the specimen as little as possible. The price reflects its condition.\n\nIn crystal traditions, black tourmaline is associated with grounding, protection and emotional strength. Clear quartz is traditionally paired with it to amplify those qualities." }
+const bundledProducts = [
+  { id:"polished-pyrite-mini-turtle", name:"Polished Pyrite Mini Turtle", price:12, image:"/assets/products/pyrite-mini-turtle-01.png", chakra:["Solar Plexus"], zodiac:["Leo"], properties:["Abundance","Confidence","Protection"], created:"2026-12-01T16:08:23Z", stock:12, hasThumbnails:true, photos:["/assets/products/pyrite-mini-turtle-02.png","/assets/products/pyrite-mini-turtle-03.png","/assets/products/pyrite-mini-turtle-04.png"], categories:["crystal-type/polished/pyrite"], description:"Fine grooves divide the rounded shell of this mini pyrite turtle into small sections that catch the light. Its polished surface brings out the stone’s metallic luster.\n\nYou’ll receive one turtle for $12. Natural markings and carving details vary slightly from piece to piece." },
+  { id:"sunset-labradorite-xl-statement-freeform", name:"Sunset Labradorite — XL Statement Freeform", price:444, image:"/assets/products/sunset-labradorite-01.png", chakra:["Third Eye","Crown"], zodiac:["Leo","Scorpio","Sagittarius"], properties:["Transformation","Intuition","Protection"], oneOfAKind:true, created:"2026-12-01T04:34:00Z", hasThumbnails:true, photos:["/assets/products/sunset-labradorite-02.png","/assets/products/sunset-labradorite-03.png","/assets/products/sunset-labradorite-04.png","/assets/products/sunset-labradorite-05.png","/assets/products/sunset-labradorite-06.png","/assets/products/sunset-labradorite-07.png","/assets/products/sunset-labradorite-08.png","/assets/products/sunset-labradorite-09.png","/assets/products/sunset-labradorite-10.png"], categories:["statement-pieces/polished"], description:"A magnificent polished sunset labradorite statement piece featuring warm golden, orange, copper, and rosy iridescent flashes across a natural smoky-gray matrix. Fine white veining, dark mineral inclusions, and a sculptural freeform shape give this substantial specimen exceptional display appeal.\n\nWeight: Over 10 lb" },
+  { id:"glacial-blue-chalcedony-diamond-apophyllite-xl", name:"Glacial Blue Chalcedony with Diamond Apophyllite — XL Collector’s Specimen", price:425, image:"/.netlify/functions/product-editor?photo=4b65b7d9142d0fa6ccc059e9672616ce5511f7145c0ab37bc1fdcf3185e2e2ec", chakra:["Throat","Third Eye","Crown"], zodiac:["Cancer","Gemini","Libra"], properties:["Calm","Communication","Clarity"], oneOfAKind:true, created:"2026-12-01T04:33:00Z", photos:["/.netlify/functions/product-editor?photo=bccef208329b731ef43eb65e23fd42f87b235509978f000f336b985c1df22fa5","/.netlify/functions/product-editor?photo=e34bbac77a8fd6bdb74b256d520703e971416add0426d218f397b96daa277a5b","/.netlify/functions/product-editor?photo=f4c09a317143db3165a6130beda6e9923c3bb116179de2e7a0befb84989556fa","/.netlify/functions/product-editor?photo=6a1f3873e626f2ad2f31b0e64c8e944cf9331c7206a22bc7d57249d03900d02a","/.netlify/functions/product-editor?photo=e9a022ec078c8100753c2ab41ffa45deee73a3dd83fb4f48d3e69e9a077f03b1","/.netlify/functions/product-editor?photo=dc51347536a5bc9e5d47674157b14b97042c643fd391126b6b3d9cd58d48ed3b","/.netlify/functions/product-editor?photo=dd68c3e3d8708846d98c5621469613cbbfbf0789613d351083b100e3a95ea0e0","/.netlify/functions/product-editor?photo=8e00cb360192f68798313789dbda7fe5fde71ae3a08a86b58f85a8ff4e1ba546","/.netlify/functions/product-editor?photo=9e88332b5ab92ea96d0c49f2abe3fdf4007bf76031beef8eb6e5e0601b7fece1"], categories:["statement-pieces/specimen"], description:"A substantial collector-quality Indian mineral specimen featuring pale icy-blue druzy chalcedony and numerous translucent diamond apophyllite formations. Its intricate three-dimensional structure, sparkling crystal surfaces, and multiple display angles make it a striking centerpiece for mineral collectors.\n\nOrigin: India\nApproximate weight: 5 lb 4.5 oz (84.5 oz)" },
+  { id:"sumatran-blue-amber-feathered-headdress-skull-carving", name:"Sumatran Blue Amber – Feathered Headdress Skull Carving", price:875, image:"/assets/products/sumatran-blue-amber/three-quarter.jpg", chakra:["Solar Plexus"], zodiac:["Leo"], properties:["Warmth","Vitality","Confidence"], oneOfAKind:true, created:"2026-11-29T19:20:00Z", hasThumbnails:true, photos:["/assets/products/sumatran-blue-amber/front.jpg","/assets/products/sumatran-blue-amber/front-lit.jpg","/assets/products/sumatran-blue-amber/left.jpg","/assets/products/sumatran-blue-amber/back-in-hand.jpg","/assets/products/sumatran-blue-amber/right.jpg","/assets/products/sumatran-blue-amber/three-quarter-detail.jpg","/assets/products/sumatran-blue-amber/uv-three-quarter.jpg","/assets/products/sumatran-blue-amber/uv-left.jpg","/assets/products/sumatran-blue-amber/uv-back.jpg","/assets/products/sumatran-blue-amber/uv-right.jpg","/assets/products/sumatran-blue-amber/uv-front.jpg","/assets/products/sumatran-blue-amber/uv-front-wide.jpg"], categories:["statement-pieces/polished","crystal-type/polished/sumatran-blue-amber"], description:"Layers of carved feathers sweep back from the brow of this polished Sumatran blue amber skull. In daylight, honey-gold streaks catch the light across the deep brown face. Under UV light, the carving glows blue, tracing the ridges of the headdress and the contours around the eyes. The gallery shows the same piece in both lighting conditions, with a hand-held view for scale." },
+  { id:"bumblebee-jasper-skull-with-headdress", name:"Bumblebee Jasper Skull with Headdress", price:267, image:"/assets/products/bumblebee-jasper-skull/front.jpg", chakra:["Sacral","Solar Plexus"], zodiac:["Taurus","Leo"], properties:["Courage","Creativity","Motivation"], oneOfAKind:true, created:"2026-11-29T17:35:47Z", hasThumbnails:true, photos:["/assets/products/bumblebee-jasper-skull/three-quarter.jpg","/assets/products/bumblebee-jasper-skull/side.jpg","/assets/products/bumblebee-jasper-skull/opposite-side.jpg","/assets/products/bumblebee-jasper-skull/back.jpg","/assets/products/bumblebee-jasper-skull/front-detail.jpg"], categories:["crystal-type/polished/bumblebee-jasper"], description:"This 2.7 lb skull is hand-carved from high-quality Indonesian Bumblebee Jasper. Golden-orange bands run through the gray and cream stone, crossing the brow and continuing around the back. Fine grooves define each feather of the headdress, and the polished face brings out the stone’s color and pattern. You’ll receive the exact carving pictured." },
+  { id:"black-tourmaline-quartz-on-feldspar", name:"Black Tourmaline (Schorl) with Quartz on Feldspar", price:433, image:"/.netlify/functions/product-editor?photo=86fef1f071fe3185dfff41e1583f5c2de3d40f4ba07eef100877b5b70d9ef526", chakra:["Root"], zodiac:["Capricorn"], properties:["Grounding","Protection","Emotional strength"], oneOfAKind:true, created:"2026-11-24T18:17:00Z", photos:["/.netlify/functions/product-editor?photo=c358796ed2f01cf0a6121a447b7e8469015fa158d1651d41c6c094b3aea17795","/.netlify/functions/product-editor?photo=041b3f44cb886db7060793c82c7a2172ead4064c30e3a181083994d4134aef48","/.netlify/functions/product-editor?photo=92f3a294eaa9c9d0fe7f16f35ec29595943844a05074a66ce7df4e1a3e9f5e56","/.netlify/functions/product-editor?photo=a69998df26e5dd0ac00168755ec7cdf901c3ef22ef9d0aef7b2198d1b0fd1f2a","/.netlify/functions/product-editor?photo=0b2c0ee977353c86e96b73566a020b3cbf8e08260dff8501ca757cac8583de85","/.netlify/functions/product-editor?photo=1d6ddc247e806471991442f6f80f8b82c07720528d592a869db59b850a615c16","/.netlify/functions/product-editor?photo=3c88f30ed3ceff3655bce4ab46d742ae05b9d91ee86eab24ec5ecd925348d836","/.netlify/functions/product-editor?photo=3338deea79e233d0348c47138afc44f044e6c2a58acc306ab0337864eec0ea66","/.netlify/functions/product-editor?photo=073710e005a02b3bf61ac5c3dccaadb57c0d72fd9bfb5f76b7db276411f64a5e"], categories:["statement-pieces/specimen","crystal-type/specimen/black-tourmaline","crystal-type/specimen/quartz","crystal-type/specimen/feldspar"], description:"Clear quartz points rise from a bed of creamy white feldspar, with black tourmaline (schorl) crystals scattered across its stepped faces. At 11.2 lb, this natural specimen makes a substantial display piece. Each side shows a different arrangement of glassy quartz, ridged feldspar and slender black crystals.\n\nCondition and care\nSome edges show wear, and loose crystals can shed during handling. Minor crystal loss is possible. Choose a sturdy, permanent display spot and handle the specimen as little as possible. The price reflects its condition.\n\nIn crystal traditions, black tourmaline is associated with grounding, protection and emotional strength. Clear quartz is traditionally paired with it to amplify those qualities." }
 ];
 
 /* ═══════════════════════════════════════════
    STATE
    ═══════════════════════════════════════════ */
+const PRODUCTS = [];
 const exactPieces = new Set(PRODUCTS.filter(product => product.oneOfAKind).map(product => product.id));
 const cartStorageKey = 'ac_cart_'+(window.AUREATE_MODE || 'live');
 const THERAPY_PRODUCTS = [{"id":"therapy-cleansing-kit","name":"Cleanse & charge kit","price":8,"image":""}];
 const cartCatalog = [...PRODUCTS,...THERAPY_PRODUCTS];
+
+const bundledIds = new Set(cartCatalog.map(product => product.id));
+let publishedCatalogRead = false;
+let publishedCatalogFailed = false;
+let liveStock = null;
+let stockRead = false;
+let checkoutPending = false;
 let cart = [];
-try { const stored=JSON.parse(sessionStorage.getItem(cartStorageKey)); if(Array.isArray(stored)) cart=stored.filter(i=>cartCatalog.some(p=>p.id===i.id)); } catch {}
 
 let displayedProducts = 20;
 let currentSort = 'newest';
@@ -1158,18 +1211,26 @@ window.addEventListener('scroll', () => {
 /* ═══════════════════════════════════════════
    PRODUCT RENDERING
    ═══════════════════════════════════════════ */
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+}
+
 function createProductCard(product) {
   const card = document.createElement('div');
   card.className = 'product-card';
-  const pieceUrl = exactPieces.has(product.id) && window.AUREATE_MODE !== 'test' ? '/pieces/'+encodeURIComponent(product.id)+'/' : '#piece/'+encodeURIComponent(product.id);
+  const tracked = Number.isInteger(product.stock);
+  const stock = tracked ? availableAureateUnits(liveStock, product.id) : null;
+  const stockLabel = stock === null ? (stockRead ? 'Availability unavailable' : 'Checking availability…') : stock === 0 ? 'Sold out' : stock + ' available';
+  const hasPiecePage = exactPieces.has(product.id) || (Number.isInteger(product.stock) && !VARIANTS[product.id]?.length);
+  const pieceUrl = product.variations ? '/pieces/'+encodeURIComponent(product.id)+'/'+(window.AUREATE_MODE==='test'?'?mode=test':'') : hasPiecePage && window.AUREATE_MODE !== 'test' ? '/pieces/'+encodeURIComponent(product.id)+'/' : '#piece/'+encodeURIComponent(product.id);
   card.onclick = e => { if (!e.target.closest('a,button')) location.assign(pieceUrl); };
-  const initial = product.name.charAt(0);
+  const initial = escapeHtml(product.name.charAt(0));
   const hue = (product.id * 37) % 360;
   const hasImage = product.image && product.image.length > 10;
   card.innerHTML = `
     <div class="product-image-wrap">
       ${hasImage
-        ? `<img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        ? `<img class="product-image" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
            <div class="product-image" style="width:100%;aspect-ratio:1;display:none;align-items:center;justify-content:center;background:linear-gradient(135deg, hsl(${hue},20%,12%), hsl(${hue},25%,18%));"><span style="font-size:48px;color:rgba(201,168,76,0.3);font-family:Georgia,serif;">${initial}</span></div>`
         : `<div class="product-image" style="width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, hsl(${hue},20%,12%), hsl(${hue},25%,18%));position:relative;overflow:hidden;">
            <div style="position:absolute;width:60%;height:60%;border-radius:50%;background:radial-gradient(circle,hsla(${hue},30%,25%,0.4),transparent);filter:blur(20px);"></div>
@@ -1177,19 +1238,22 @@ function createProductCard(product) {
          </div>`}
     </div>
     <div class="product-info">
-      <a class="product-name" href="${pieceUrl}">${product.name}</a>
+      <a class="product-name" href="${escapeHtml(pieceUrl)}">${escapeHtml(product.name)}</a>
       <div class="product-meta">
-        <span class="product-price">$${product.price.toFixed(2)}</span>
+        <span class="product-price">${product.variations ? 'From ' : ''}$${product.price.toFixed(2)}</span>
       </div>
-      <button class="add-cart-btn" onclick="event.stopPropagation(); addToCart('${product.id}')">Add to Cart</button>
+      ${tracked ? '<span class="product-stock">' + stockLabel + '</span>' : ''}
+      <button class="add-cart-btn" ${tracked && !stock ? 'disabled' : ''}>${tracked && stock === 0 ? 'Sold out' : product.variations ? 'Choose a piece' : 'Add to Cart'}</button>
     </div>
   `;
+  card.querySelector('.add-cart-btn').onclick = () => product.variations ? location.assign(pieceUrl) : addToCart(product.id);
   return card;
 }
 
 function renderShop() {
   const grid = document.getElementById('shopGrid');
   grid.innerHTML = '';
+  document.getElementById('viewFacets').textContent='View '+filteredProducts.length+(filteredProducts.length===1?' piece':' pieces');
   const toShow = filteredProducts.slice(0, displayedProducts);
   toShow.forEach(p => grid.appendChild(createProductCard(p)));
 
@@ -1217,9 +1281,56 @@ function normalizeSearch(text) {
   return text.toLowerCase().replace(/[-_/]/g, ' ').replace(/(\d)\s+(mm|cm)\b/g, '$1$2').trim();
 }
 
+function init(){
+  const panel=document.getElementById('facets'),body=document.getElementById('facetBody'),chips=document.getElementById('facetChips');
+  const mineral='Agate|Amber|Amethyst|Apatite|Apophyllite|Aura Quartz|Banded Carnelian Agate|Black Tourmaline|Blue Apatite|Blue Chalcedony|Bumblebee Jasper|Carnelian|Chalcedony|Citrine|Diamond Apophyllite|Feldspar|Fluorite|Golden Healer|Green Fluorite|Jasper|Labradorite|Leopard Skin Jasper|Moonstone|Moss Agate|Obsidian|Onyx|Pyrite|Quartz|Rose Quartz|Schorl|Selenite|Smoky Quartz|Soapstone|Sumatran Blue Amber|Sunset Labradorite|Swasi Agate|Tourmaline';
+  const selected=new Set();
+  function crystalTypes(product){
+    const name=product.name.replace(/smokey/ig,'Smoky');
+    return mineral.split('|').filter(type=>new RegExp('\\b'+type+'s?\\b','i').test(name));
+  }
+  function updateTypeLinks(){
+    const menu=document.getElementById('navCrystalTypes');
+    const names=[...new Set(PRODUCTS.flatMap(crystalTypes))].sort();
+    menu.replaceChildren(...names.map(name=>{const link=document.createElement('a');link.href='#shop?type='+encodeURIComponent(name);link.textContent=name;return link;}));
+  }
+  function matches(product){
+    return !selected.size || crystalTypes(product).some(type=>selected.has(type));
+  }
+  function refresh(){
+    filterProducts();
+    chips.replaceChildren();
+    function chip(label,remove){const b=document.createElement('button');b.textContent=label+' ×';b.setAttribute('aria-label','Remove '+label);b.onclick=()=>{remove();refresh();};chips.append(b);}
+    for(const type of selected)chip(type,()=>selected.delete(type));
+    document.getElementById('openFacets').textContent=chips.childElementCount?'Crystal type ('+chips.childElementCount+')':'Crystal type';
+  }
+  function draw(){
+    body.replaceChildren();
+    const collection=PRODUCTS.filter(p=>!activeCategory||(p.categories||[]).some(c=>c===activeCategory||c.startsWith(activeCategory+'/')));
+    const types=new Set([...collection.flatMap(crystalTypes),...selected]);
+    for(const type of [...types].sort()){
+      const label=document.createElement('label');
+      const input=document.createElement('input');
+      input.type='checkbox';
+      input.checked=selected.has(type);
+      input.onchange=()=>{
+        if(input.checked)selected.add(type);else selected.delete(type);
+        refresh();
+      };
+      label.append(input,type);
+      body.append(label);
+    }
+  }
+  document.getElementById('openFacets').onclick=()=>{draw();panel.showModal();};
+  document.getElementById('clearFacets').onclick=()=>{selected.clear();refresh();draw();};
+  for(const id of ['closeFacets','viewFacets'])document.getElementById(id).onclick=()=>panel.close();
+  return {matches,updateTypeLinks,selectType(type){selected.clear();if(type)selected.add(type);refresh();}};
+}
+const matchesShopFacets=init();
 function filterProducts() {
   const words = normalizeSearch(shopSearch.value).split(/\s+/).filter(Boolean);
   filteredProducts = PRODUCTS.filter(product => {
+    if (!matchesShopFacets.matches(product)) return false;
     const categories = product.categories || [];
     if (activeCategory && !categories.some(path => path === activeCategory || path.startsWith(activeCategory + '/'))) return false;
     if (!words.length) return true;
@@ -1255,7 +1366,8 @@ function loadShopLocation() {
   const [path, params] = location.hash.split('?');
   const category = path.slice(6);
   activeCategory = categoryLinks.has(category) ? category : '';
-  shopSearch.value = new URLSearchParams(params).get('q') || '';
+  const filters=new URLSearchParams(params);shopSearch.value=filters.get('q') || '';
+  matchesShopFacets.selectType(filters.get('type'));
 
   const title = document.getElementById('shopTitle');
   title.textContent = activeCategory ? categoryLabel(activeCategory) : 'Available pieces';
@@ -1338,10 +1450,53 @@ function loadMore() {
 // {n, p, i} from VARIANTS (PDP add-to-cart). Items are uniquely keyed by
 // productId + variant name so the same product with different variants
 // can coexist in the cart as separate line items.
-function addToCart(productId, variant, therapyCard) {
-  const product = cartCatalog.find(p => p.id === productId);
-  if (!product) return;
+function stockLimit(product) {
+  const stock = Number.isInteger(product.stock) ? product.stock : Infinity;
+  return product.oneOfAKind ? Math.min(stock, 1) : stock;
+}
 
+function remainingForCart(product, letter) {
+  if (product.variations && letter) {
+    const used = cart.filter(item => item.id === product.id && item.variantName === letter).reduce((sum,item)=>sum+item.qty,0);
+    return (availableAureateUnits(liveStock,product.id+':'+letter) ?? 0)-used;
+  }
+  const used = cart.reduce((sum, item) => sum + (item.id === product.id ? item.qty : 0), 0);
+  const liveLimit = Number.isInteger(product.stock) ? (availableAureateUnits(liveStock, product.id) ?? 0) : Infinity;
+  return Math.min(stockLimit(product), liveLimit) - used;
+}
+
+function restoreCart(items) {
+  if (!Array.isArray(items)) return [];
+  const result = [];
+  const quantities = new Map();
+  for (const item of items) {
+    if (!item || typeof item.id !== 'string' || !Number.isSafeInteger(item.qty) || item.qty < 1) continue;
+    const product = cartCatalog.find(p => p.id === item.id);
+    const used = quantities.get(item.id) || 0;
+    const qty = Math.min(item.qty, product?.oneOfAKind ? 1 - used : 99);
+    if (qty < 1) continue;
+    const variantName = typeof item.variantName === 'string' ? item.variantName : '';
+    const letter = product?.variations?.find(v => v.label === variantName);
+    const variant = letter ? {i:letter.image,p:letter.price ?? product.price} : variantName && Object.hasOwn(VARIANTS, item.id) ? VARIANTS[item.id].find(v => v.n === variantName) : null;
+    // Keep pending and withdrawn lines removable while catalog data loads.
+    result.push({
+      ...item, qty, variantName, cartKey: String(item.cartKey || item.id + '_' + variantName),
+      name: product?.name || String(item.name || item.id),
+      price: variant?.p || product?.price || (Number.isFinite(item.price) ? item.price : 0),
+      image: variant?.i ? variantImgUrl(variant.i) : product?.image || '',
+    });
+    quantities.set(item.id, used + qty);
+  }
+  return result;
+}
+
+function addToCart(productId, variant, therapyCard, quantity = 1) {
+  const product = cartCatalog.find(p => p.id === productId);
+  if (!product || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 99) return;
+
+  if (product.variations && !product.variations.some(v=>v.label===variant?.n)) {
+    location.assign('/pieces/'+encodeURIComponent(product.id)+'/'+(window.AUREATE_MODE==='test'?'?mode=test':'')); return;
+  }
   const variantName = variant ? variant.n : '';
   const baseKey = variant ? `${productId}_${variantName}` : `${productId}_`;
   const cartKey = therapyCard ? baseKey + "_" + therapyCard.signature : baseKey;
@@ -1353,10 +1508,12 @@ function addToCart(productId, variant, therapyCard) {
   const existing = cart.find(item => item.cartKey === cartKey);
   const original=exactPieces.has(productId) && cart.find(i=>i.id===productId);
   if(original && therapyCard){original.therapyCard=therapyCard;updateCartUI();return;}
-  if(original && !existing){showToast('This piece is already in your cart.');return;}
+  if (quantity > remainingForCart(product,variantName) || (existing?.qty || 0) + quantity > 99) {
+    showToast(original ? 'This piece is already in your cart.' : 'That quantity is unavailable.');
+    return;
+  }
   if (existing) {
-    if (exactPieces.has(productId)) { showToast('This piece is already in your cart.'); return; }
-    existing.qty++;
+    existing.qty += quantity;
   } else {
     cart.push({
       cartKey, therapyCard,
@@ -1365,7 +1522,7 @@ function addToCart(productId, variant, therapyCard) {
       price,
       image,
       variantName,
-      qty: 1,
+      qty: quantity,
     });
   }
   updateCartUI();
@@ -1381,7 +1538,8 @@ function removeFromCart(cartKey) {
 function updateQty(cartKey, delta) {
   const item = cart.find(i => i.cartKey === cartKey);
   if (!item) return;
-  if (exactPieces.has(item.id) && delta > 0) { showToast('Only one of this piece is available.'); return; }
+  const product = cartCatalog.find(p => p.id === item.id);
+  if (delta > 0 && (!product || delta > remainingForCart(product,item.variantName) || item.qty + delta > 99)) return;
   item.qty += delta;
   if (item.qty <= 0) { removeFromCart(cartKey); return; }
   updateCartUI();
@@ -1389,8 +1547,14 @@ function updateQty(cartKey, delta) {
 
 function updateCartUI() {
   sessionStorage.setItem(cartStorageKey,JSON.stringify(cart));
+  if (currentPdpProduct) refreshPdpQuantity();
   const count = cart.reduce((sum, item) => sum + item.qty, 0);
-  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const subtotal=cart.reduce((sum,item)=>sum + Math.round(item.price*100)*item.qty,0);
+  const {savings}=crystalBundlePricing(cart.map(item=>({...item,cents:Math.round(item.price*100)})));
+  const total=(subtotal-savings)/100;
+  const savingRow=document.getElementById('bundle-saving');
+  savingRow.hidden=!savings;
+  savingRow.querySelector('span').textContent='−$'+(savings/100).toFixed(2);
 
   const countEl = document.getElementById('cartCount');
   countEl.textContent = count;
@@ -1400,9 +1564,14 @@ function updateCartUI() {
   const itemsEl = document.getElementById('cartItems');
   const emptyEl = document.getElementById('cartEmpty');
   const footerEl = document.getElementById('cartFooter');
+  const pendingPiece = location.hash === '#cart' && sessionStorage.getItem('ac_add_piece');
+  const pendingEl = document.getElementById('cartPendingPiece');
+  pendingEl.hidden = !pendingPiece;
+  if (pendingPiece) pendingEl.querySelector('span').textContent = publishedCatalogFailed || (stockRead && !liveStock)
+    ? 'We couldn’t check availability. Your piece is still pending.' : 'Checking availability for your piece.';
 
   if (cart.length === 0) {
-    emptyEl.style.display = 'block';
+    emptyEl.style.display = pendingPiece ? 'none' : 'block';
     footerEl.style.display = 'none';
     itemsEl.querySelectorAll('.cart-item').forEach(el => el.remove());
     return;
@@ -1410,32 +1579,51 @@ function updateCartUI() {
 
   emptyEl.style.display = 'none';
   footerEl.style.display = 'block';
-  document.getElementById('cartSubtotal').textContent = `$${total.toFixed(2)}`;
+  document.getElementById('cartSubtotal').textContent = '$'+(subtotal/100).toFixed(2);
   document.getElementById('cartTotal').textContent = `$${(total + 10).toFixed(2)}`;
 
   // Re-render items
   itemsEl.querySelectorAll('.cart-item').forEach(el => el.remove());
+  let canCheckout = !pendingPiece;
   cart.forEach(item => {
+    const product = cartCatalog.find(p => p.id === item.id);
+    const remaining = product ? remainingForCart(product,item.variantName) : 0;
+    const tracked = Number.isInteger(product?.stock);
+    const available = tracked ? availableAureateUnits(liveStock, product.variations ? product.id+':'+item.variantName : product.id) : null;
+    let stockMessage = '';
+    if (!product) {
+      if (publishedCatalogFailed) stockMessage = 'Listing availability is temporarily unavailable. Try again or remove it to check out.';
+      else stockMessage = publishedCatalogRead ? 'This listing is unavailable. Remove it to check out.' : 'Checking listing availability.';
+    }
+    else if (tracked && available === null) stockMessage = 'Checking availability before checkout';
+    else if (tracked && remaining < 0) stockMessage = available === 0 ? 'Sold out. Remove this item to check out.' : available + ' available. Reduce the quantity to check out.';
+    if (stockMessage) canCheckout = false;
     const hue = (item.id * 37) % 360;
     const div = document.createElement('div');
     div.className = 'cart-item';
-    const variantLabel = item.variantName ? `<div class="cart-item-variant">Style: ${item.variantName}</div>` : '';
+    const variantLabel = item.variantName ? `<div class="cart-item-variant">Style: ${escapeHtml(item.variantName)}</div>` : '';
     div.innerHTML = `
-      ${item.image ? `<img class="cart-item-img" src="${item.image}" alt="${item.name}">` : `<div class="cart-item-img" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, hsl(${hue},15%,10%), hsl(${hue},20%,14%));font-size:18px;color:rgba(201,168,76,0.3);">${item.name.charAt(0)}</div>`}
+      ${item.image ? `<img class="cart-item-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">` : `<div class="cart-item-img" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, hsl(${hue},15%,10%), hsl(${hue},20%,14%));font-size:18px;color:rgba(201,168,76,0.3);">${escapeHtml(item.name.charAt(0))}</div>`}
       <div class="cart-item-info">
-        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-name">${escapeHtml(item.name)}</div>
         ${variantLabel}
+        ${stockMessage ? '<div class="cart-item-stock">' + stockMessage + '</div>' : ''}
         <div class="cart-item-price">$${item.price.toFixed(2)}</div>
         <div class="cart-item-qty">
-          <button class="qty-btn" onclick="updateQty('${item.cartKey}', -1)">−</button>
+          <button class="qty-btn" aria-label="Decrease quantity">-</button>
           <span class="qty-val">${item.qty}</span>
-          <button class="qty-btn" onclick="updateQty('${item.cartKey}', 1)">+</button>
+          <button class="qty-btn" aria-label="Increase quantity" ${item.qty >= 99 || remaining < 1 ? 'disabled' : ''}>+</button>
         </div>
       </div>
-      <button class="cart-item-remove" onclick="removeFromCart('${item.cartKey}')">×</button>
+      <button class="cart-item-remove" aria-label="Remove item">×</button>
     `;
+    const [decrease, increase] = div.querySelectorAll('.qty-btn');
+    decrease.onclick = () => updateQty(item.cartKey, -1);
+    increase.onclick = () => updateQty(item.cartKey, 1);
+    div.querySelector('.cart-item-remove').onclick = () => removeFromCart(item.cartKey);
     itemsEl.appendChild(div);
   });
+  document.querySelector('.checkout-btn').disabled = checkoutPending || !canCheckout;
 }
 
 function toggleCart(e) {
@@ -1454,6 +1642,8 @@ async function checkout() {
     return;
   }
   const btn = document.querySelector('.checkout-btn');
+  if (checkoutPending || btn?.disabled) return;
+  checkoutPending = true;
   const originalText = btn ? btn.textContent : '';
   if (btn) { btn.disabled = true; btn.textContent = 'Redirecting to Stripe...'; }
 
@@ -1481,7 +1671,9 @@ async function checkout() {
   } catch (err) {
     console.error(err);
     showToast(err.message || 'Checkout failed — try again');
-    if (btn) { btn.disabled = false; btn.textContent = originalText; }
+    checkoutPending = false;
+    if (btn) btn.textContent = originalText;
+    updateCartUI();
   }
 }
 
@@ -1500,7 +1692,7 @@ function handleCheckoutReturn() {
     try {
       const saved = JSON.parse(localStorage.getItem('ac_cart_pending') || '[]');
       if (Array.isArray(saved) && saved.length) {
-        cart = saved.filter(item => item && catalogOrder.has(item.id));
+        cart = restoreCart(saved);
         updateCartUI();
       }
     } catch {}
@@ -1582,6 +1774,9 @@ function renderProductPhotos(product) {
 function openPDP(productId) {
   const product = PRODUCTS.find(p => p.id === productId);
   if (!product) return;
+  if(product.variations) {
+    location.assign('/pieces/'+encodeURIComponent(product.id)+'/'+(window.AUREATE_MODE==='test'?'?mode=test':'')); return;
+  }
   currentPdpProduct = product;
   document.getElementById('pieceHelp').href='mailto:aureatecrystals@gmail.com?subject='+encodeURIComponent('Question about '+product.name);
 
@@ -1602,6 +1797,7 @@ function openPDP(productId) {
 
   variantsEl.innerHTML = '';
   currentPdpVariant = null;
+  document.getElementById('pdpQuantity').value = '1';
 
   if (variants && variants.length > 1) {
     labelEl.style.display = 'block';
@@ -1621,8 +1817,8 @@ function openPDP(productId) {
         if (!firstAvailableEl) firstAvailableEl = div;
       }
       div.innerHTML = `
-        <img src="${variantImgUrl(v.i)}" alt="${v.n}" loading="lazy" onerror="this.style.background='var(--bg-elevated)'">
-        <div class="pdp-variant-name">${v.n}</div>
+        <img src="${escapeHtml(variantImgUrl(v.i))}" alt="${escapeHtml(v.n)}" loading="lazy" onerror="this.style.background='var(--bg-elevated)'">
+        <div class="pdp-variant-name">${escapeHtml(v.n)}</div>
       `;
       variantsEl.appendChild(div);
     });
@@ -1636,15 +1832,14 @@ function openPDP(productId) {
       document.getElementById('pdpPrice').textContent = '$' + product.price.toFixed(2);
     }
   } else {
-    // No variants OR exactly one variant — both render as a single
-    // one-of-a-kind piece (the most common case for natural crystals).
     labelEl.style.display = 'none';
-    noVarEl.style.display = 'block';
-    noVarEl.textContent = 'One-of-a-kind piece';
+    noVarEl.textContent = product.oneOfAKind ? 'One-of-a-kind piece' : '';
+    noVarEl.style.display = noVarEl.textContent ? 'block' : 'none';
     variantsEl.style.display = 'none';
     selectedEl.innerHTML = '';
   }
 
+  refreshPdpQuantity();
   document.getElementById('pdpOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -1654,7 +1849,7 @@ function selectVariant(el, variant) {
   el.classList.add('selected');
   currentPdpVariant = variant;
   showProductPhoto(variantImgUrl(variant.i) || currentPdpProduct.image, currentPdpProduct.name + ', ' + variant.n);
-  document.getElementById('pdpSelectedName').innerHTML = `Style: <span>${variant.n}</span>`;
+  document.getElementById('pdpSelectedName').innerHTML = `Style: <span>${escapeHtml(variant.n)}</span>`;
   // Show the currently-selected variant's price. Fall back to the
   // product's base price if the scraper didn't capture a variant price.
   const price = (typeof variant.p === 'number' && variant.p > 0)
@@ -1669,35 +1864,233 @@ function closePDP() {
   document.body.style.overflow = '';
 }
 
+function refreshPdpQuantity() {
+  const product = currentPdpProduct;
+  const tracked = Number.isInteger(product.stock);
+  const available = tracked ? availableAureateUnits(liveStock, product.id) : null;
+  const qty = document.getElementById('pdpQuantity');
+  const remaining = Math.min(99, remainingForCart(product));
+  document.getElementById('pdpQuantityLabel').hidden = !tracked || product.oneOfAKind || remaining < 1;
+  qty.max = String(Math.max(0, remaining));
+  if (qty.valueAsNumber > remaining && remaining > 0) qty.value = String(remaining);
+  const buy = document.getElementById('pdpAddCart');
+  buy.disabled = remaining < 1;
+  buy.textContent = tracked && available === null ? 'Add to Cart' : available === 0 ? 'Sold out' : buy.disabled ? 'All available units in cart' : 'Add to Cart';
+  if (tracked) {
+    const status = document.getElementById('pdpNoVariants');
+    status.textContent = available === null ? (stockRead ? 'Availability temporarily unavailable' : 'Checking availability…') : available === 0 ? 'Sold out' : available + ' available';
+    status.style.display = 'block';
+  }
+}
+
 function pdpAddToCart() {
   if (!currentPdpProduct) return;
-  addToCart(currentPdpProduct.id, currentPdpVariant);
+  const qty = document.getElementById('pdpQuantity');
+  const selectQuantity = !document.getElementById('pdpQuantityLabel').hidden;
+  if (selectQuantity && !qty.reportValidity()) return;
+  addToCart(currentPdpProduct.id, currentPdpVariant, null, selectQuantity ? qty.valueAsNumber : 1);
 }
 
 /* ═══════════════════════════════════════════
    INIT
    ═══════════════════════════════════════════ */
 if (window.AUREATE_MODE === 'test') document.getElementById('giftCardsLink').href = '/gift-cards/?mode=test';
+try { cart = restoreCart(JSON.parse(sessionStorage.getItem(cartStorageKey))); } catch {}
 loadShopLocation();
 updateCartUI();
 handleCheckoutReturn();
-if(location.hash==='#cart') {
-  const additions=sessionStorage.getItem('ac_therapy_items');
-  sessionStorage.removeItem('ac_therapy_items');
-  if(additions){
-    try {
-      const items=JSON.parse(additions);
-      if(Array.isArray(items)) for(const item of items){
-        const variant=item.variant ? VARIANTS[item.id]?.find(v=>v.n===item.variant && v.a) : null;
-        if(!item.variant || variant) addToCart(item.id,variant,item.therapyCard);
-      }
-    } catch {}
+let watchingStock = false;
+function watchCatalogStock() {
+  if (watchingStock || !PRODUCTS.some(product => Number.isInteger(product.stock))) return;
+  watchingStock = true;
+  watchAureateStock(window.AUREATE_MODE || 'live', stock => {
+    const changed = !stockRead || JSON.stringify(stock) !== JSON.stringify(liveStock);
+    liveStock = stock;
+    stockRead = true;
+    if (changed) {
+      renderShop();
+      updateCartUI();
+    }
+    applyPendingPiece();
+  });
+}
+
+function applyPendingPiece() {
+  if (location.hash !== '#cart') return;
+  const pendingTherapy=sessionStorage.getItem('ac_therapy_items');
+  if(pendingTherapy && publishedCatalogRead && liveStock){
+    let items;
+    try{items=JSON.parse(pendingTherapy)}catch{items=[]}
+    sessionStorage.removeItem('ac_therapy_items');
+    for(const item of Array.isArray(items)?items:[]){
+      const product=cartCatalog.find(p=>p.id===item.id);
+      const letter=product?.variations?.find(v=>v.label===item.variant);
+      const variant=letter?{n:letter.label,i:letter.image,p:letter.price??product.price}:VARIANTS[item.id]?.find(v=>v.n===item.variant && v.a);
+      if(product && (!item.variant||variant))addToCart(product.id,variant,item.therapyCard);
+      else showToast('This piece is unavailable.');
+    }
   }
-  const piece=sessionStorage.getItem('ac_add_piece');
+  const piece = sessionStorage.getItem('ac_add_piece');
+  if (!piece) return;
+  let request = { id: piece, quantity: 1 };
+  if (piece.startsWith('{')) {
+    try { request = JSON.parse(piece); } catch { request = {}; }
+  }
+  const product = PRODUCTS.find(p => p.id === request?.id);
+  if (!product && !publishedCatalogRead) return;
+  if (product && Number.isInteger(product.stock) && availableAureateUnits(liveStock, product.id) === null) return;
   sessionStorage.removeItem('ac_add_piece');
-  if(piece && exactPieces.has(piece)) addToCart(piece);
+  const letter = product?.variations?.find(v => v.label === request.variantName);
+  if (product && (!product.variations || letter) && Number.isSafeInteger(request.quantity)) addToCart(product.id, letter ? {n:letter.label,i:letter.image,p:letter.price ?? product.price} : null, null, request.quantity);
+  else showToast('This listing is unavailable.');
+  updateCartUI();
+}
+document.getElementById('cancelPendingPiece').onclick = () => {
+  sessionStorage.removeItem('ac_add_piece');
+  updateCartUI();
+};
+
+let catalogPending = false;
+let catalogUpdated = 0;
+let lastPublishedCatalog = '';
+async function refreshPublishedCatalog() {
+  if (catalogPending || Date.now() - catalogUpdated < 10000) return;
+  catalogPending = true;
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch('/.netlify/functions/published-catalog', { cache: 'no-store', signal: controller.signal });
+    if (!response.ok) throw new Error('Published inventory unavailable');
+    const { products } = await response.json();
+    if (!Array.isArray(products)) throw new Error('Invalid published inventory');
+    const snapshot = JSON.stringify(products);
+    if (lastPublishedCatalog === snapshot && !publishedCatalogFailed) return;
+    publishedCatalogFailed = false;
+    const ids = new Set(bundledIds);
+    const catalog = [];
+    for (const product of products) {
+      if (!product || ids.has(product.id)) continue;
+      ids.add(product.id);
+      const original = bundledProducts.find(p=>p.id===product.id);
+      catalog.push(original?.oneOfAKind ? {...original,stock:1} : original || product);
+    }
+    catalog.sort((a,b) => (Date.parse(b.created) || 0) - (Date.parse(a.created) || 0));
+    PRODUCTS.splice(0, PRODUCTS.length, ...catalog);
+    cartCatalog.splice(0, cartCatalog.length, ...catalog, ...THERAPY_PRODUCTS);
+    catalogOrder.clear();
+    exactPieces.clear();
+    catalog.forEach((product, index) => {
+      catalogOrder.set(product.id, index);
+      if (product.oneOfAKind) exactPieces.add(product.id);
+    });
+    matchesShopFacets.updateTypeLinks();
+    publishedCatalogRead = true;
+    lastPublishedCatalog = snapshot;
+    cart = restoreCart(cart);
+    if (location.hash.startsWith('#piece/')) loadShopLocation();
+    else filterProducts();
+    updateCartUI();
+    watchCatalogStock();
+    applyPendingPiece();
+  } catch {
+    // Keep bundled products and the customer's saved lines during a Studio outage.
+    publishedCatalogFailed = true;
+    updateCartUI();
+  }
+  finally {
+    window.clearTimeout(timeout);
+    catalogUpdated = Date.now();
+    catalogPending = false;
+  }
+}
+watchCatalogStock();
+refreshPublishedCatalog();
+window.addEventListener('pageshow', refreshPublishedCatalog);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshPublishedCatalog(); });
+window.setInterval(() => { if (!document.hidden) refreshPublishedCatalog(); }, 60000);
+if(location.hash==='#cart') {
+  applyPendingPiece();
   toggleCart();
 }
 </script>
+<style>
+#newsletter-signup {width:min(98vw,76dvh,540px);min-width:min(98vw,320px);max-width:98vw;max-height:96dvh;overflow:auto;padding:0;border:0;background:transparent;color:#63421c;margin:auto}
+#newsletter-signup::backdrop {background:rgba(35,25,17,.52)}
+.circle-art {position:relative;width:100%;aspect-ratio:1122/1402;background:url('/assets/crystal-circle.png') center/100% 100% no-repeat;container-type:inline-size}
+.circle-reader {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* A feathered sample of each row's own paper covers its printed placeholder. */
+.circle-art::before,.circle-art::after {content:"";position:absolute;pointer-events:none;left:25%;width:15%;height:4.7%;background-image:url('/assets/crystal-circle.png');background-size:100cqw auto;background-repeat:no-repeat;mask-image:linear-gradient(to right,transparent,#000 10%,#000 88%,transparent)}
+.circle-art::before {top:58.5%;background-position:-41cqw -73.1cqw}
+.circle-art::after {top:66.3%;background-position:-41cqw -82.85cqw}
+#newsletter-signup input.circle-field {position:absolute;z-index:1;box-sizing:border-box;left:17.7%;width:64.6%;height:6.1%;padding:0 2% 0 9.3%;border:0;border-radius:2.7cqw;background:transparent;color:#684821;caret-color:#855f26;font:normal max(16px,3.4cqw)/normal Georgia,serif;appearance:none}
+#newsletter-signup .circle-field::placeholder {color:#8c7762;opacity:1}
+#newsletter-name {top:57.8%} #newsletter-email {top:65.65%}
+#newsletter-signup .circle-field:focus-visible {outline:2px solid #986d2b;outline-offset:-1px}
+#newsletter-signup #newsletter-status.circle-success {z-index:2}
+.circle-hit {position:absolute;cursor:pointer;background:transparent;border:0;padding:0;color:transparent}
+#newsletter-submit {left:22%;width:56%;top:74.3%;height:7.4%}
+#newsletter-close {left:78.2%;top:13.6%;width:11%;min-width:44px;height:8%;min-height:44px}
+#newsletter-signup button:focus-visible {outline:2px solid #885c17;outline-offset:2px}
+#newsletter-status {position:absolute;z-index:1;left:17%;right:17%;top:56%;margin:0;background:#fff7e9;border:1px solid #ab7f37;border-radius:12px;padding:1em;text-align:center;font: max(15px,3.5cqw)/1.35 Georgia,serif}
+#newsletter-status:not([hidden]):has(+button):not(.circle-success) {top:81.8%;padding:.3em}
+#newsletter-status.circle-success {top:57%;height:25%;align-content:center;box-sizing:border-box}
+#newsletter-open {font:inherit;margin-left:1em;background:transparent;border:0;text-decoration:underline;color:#6d4d23;cursor:pointer}
+</style>
+<dialog id="newsletter-signup" aria-labelledby="newsletter-heading" aria-describedby="newsletter-invite">
+  <div class="circle-art">
+    <h2 class="circle-reader" id="newsletter-heading" tabindex="-1" autofocus>Join Our Crystal Circle</h2>
+    <p class="circle-reader" id="newsletter-invite">Sign up for exclusive drops, crystal news, special offers, and a little everyday magic.</p>
+    <form name="aureate-newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="aureate-newsletter">
+      <div hidden><label>Leave this blank<input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
+      <label class="circle-reader" for="newsletter-name">Name</label>
+      <input class="circle-field" id="newsletter-name" name="name" placeholder="Name" autocomplete="name" maxlength="100" required>
+      <label class="circle-reader" for="newsletter-email">Email address</label>
+      <input class="circle-field" id="newsletter-email" name="email" type="email" placeholder="Email" autocomplete="email" maxlength="254" required>
+      <button class="circle-hit" id="newsletter-submit" type="submit" aria-label="Subscribe"></button>
+    </form>
+    <p role="status" id="newsletter-status" hidden></p>
+    <button class="circle-hit" type="button" id="newsletter-close" aria-label="Close and continue shopping"></button>
+  </div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('newsletter-signup');
+  if (typeof dialog.showModal !== 'function') return;
+  const form = dialog.querySelector('form');
+  const status = document.getElementById('newsletter-status');
+  const submit = document.getElementById('newsletter-submit');
+  const open = document.getElementById('newsletter-open');
+  const key = 'aureate-newsletter';
+  function stored(storage, suffix) { try { return window[storage].getItem(key+suffix); } catch { return null; } }
+  function remember(storage, suffix) { try { window[storage].setItem(key+suffix,'1'); } catch {} }
+  open.hidden = false;
+  if (new URLSearchParams(location.search).get('newsletter') === '1') dialog.showModal();
+  open.onclick = () => dialog.showModal();
+  document.getElementById('newsletter-close').onclick = () => dialog.close();
+  dialog.addEventListener('close', () => remember('sessionStorage','-dismissed'));
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    submit.disabled = true;
+    status.hidden = false;
+    status.textContent = 'Subscribing…';
+    try {
+      const response = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(form))});
+      if (!response.ok) throw Error();
+      remember('localStorage','-subscribed');
+      form.reset();
+      form.hidden = true;
+      status.classList.add('circle-success');
+      status.textContent = 'Thank you for subscribing to the Aureate Crystals newsletter.';
+      document.getElementById('newsletter-close').focus();
+    } catch {
+      status.textContent = 'We couldn’t save your signup. Please try again.';
+    } finally { submit.disabled = false; }
+  });
+  if ((!location.hash || ['#shop','#home'].includes(location.hash)) && !location.search && !window.AUREATE_MAINTENANCE && !stored('sessionStorage','-dismissed') && !stored('localStorage','-subscribed')) dialog.showModal();
+})();
+</script>
+
 </body>
 </html>

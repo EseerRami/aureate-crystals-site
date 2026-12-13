@@ -1,0 +1,638 @@
+{
+  "deploy": "6b1e1ee36c4d81601f444b5c",
+  "publicSHA1": {
+    "/assets/products/bumblebee-jasper-skull/thumbs/back.jpg": "6f397b1eacfcd4b8b29a9a7ae34a5e039e79a88f",
+    "/assets/products/tourmaline-white/8580.jpg": "6e03f3aeef6dfcfe9f5a96f1447a990e24f5589c",
+    "/assets/products/glacial-chalcedony-apophyllite-08.png": "bcb5d766693dbfb298f8e017c8635c0258cb2e91",
+    "/assets/storefront.css": "cbaea9e0a9ffa9b146dbdd7fcde46d8f8c0d10d7",
+    "/assets/dream/clear-quartz-raw.jpg": "45e25ba66ed9723340946c382d2cc4b9facc693a",
+    "/assets/products/bumblebee-jasper-skull/front-detail.jpg": "3944d754caf57939ab59c3d7a628c43859fecd18",
+    "/assets/products/sumatran-blue-amber/uv-front.jpg": "0172af306130efacda6556f787c2e6f44b929168",
+    "/assets/products/tourmaline-white/8578.jpg": "751eeeaac2fd65ade2d913e9b8c2f07e936c8dfb",
+    "/assets/products/bumblebee-jasper-skull/back.jpg": "bc439145a0108fdc5a2d80c7dbbf67c4f5259e46",
+    "/assets/stock.js": "16ad7c8d19bc196a9e9c6b6ca3e57316dfeabc8f",
+    "/assets/piece.css": "6178835ffbc26a94812c5f3bc821d9781893f1ff",
+    "/admin/index.html": "54a80a0d1e1f2d7d4a9975778dc78e023f217a1e",
+    "/crystal-therapy/consult.js": "f58a5218819d44dc4297ae3b0897aa35fb0db7de",
+    "/assets/products/sumatran-blue-amber/front-lit.jpg": "48bf1d9bfab2ff5a95320936f0a8dac8a772c54d",
+    "/assets/brand-type.css": "20d2952be93343adc7a404d59e3cc2ef06cb3f3e",
+    "/assets/products/img_0751.jpeg": "21e771c9b24bf4c7eacea76cfaaabf45744b1683",
+    "/assets/products/glacial-chalcedony-apophyllite-02.png": "2f3d77cac92717a295cfef7ec70f5a7905dbc286",
+    "/assets/products/thumbs/glacial-chalcedony-apophyllite-02.png": "de836b65564ff4b2782c5edc9dc86d78ac2424bd",
+    "/assets/products/sumatran-blue-amber/thumbs/front-lit.jpg": "f80bcf4c87e954835d7535e2d37b9c00e80502b3",
+    "/assets/products/sunset-labradorite-08.png": "ffdd6352f25c3ed939f0d79e2a1c62f516c45510",
+    "/assets/products/img_8575.jpeg": "f963dccfdae35bfd4c441957fbe0f2100d16406e",
+    "/assets/products/img_8581.jpeg": "3f511a72ad1286c18e9b508ed48738a05f08ea64",
+    "/assets/products/bumblebee-jasper-skull/three-quarter.jpg": "f4eb31834b56ada542f2986a63e9c8cdbd60a466",
+    "/assets/products/tourmaline-white/8577.jpg": "2b8b710a0744350c8875913be22f678accd09bfd",
+    "/assets/products/thumbs/sunset-labradorite-08.png": "38d977079c8479dfce125a046f797cb0bbd5cb84",
+    "/assets/piece.js": "bce9f930e2d4792bd5b8270acb0982bbcdcc89dc",
+    "/assets/products/thumbs/glacial-chalcedony-apophyllite-01.png": "65077249b8ca086efbe9dc5d245098356dcfd36f",
+    "/assets/products/bumblebee-jasper-skull/front.jpg": "b6f6f53a3e46e5b3600d992b3d21c78d49ec14e8",
+    "/assets/products/glacial-chalcedony-apophyllite-04.png": "52dd08929e90c46a3f630a7789984ab7eab7409d",
+    "/assets/products/pyrite-mini-turtle-04.png": "520e89a8909b377ec828f0eeabbe196e12558cec",
+    "/assets/products/sumatran-blue-amber/thumbs/uv-back.jpg": "3e9e8816bb40a26596316ea1abe26ea297c8443e",
+    "/assets/products/thumbs/sunset-labradorite-02.png": "b609d65e350f276fbaf219a565d603857ad24cec",
+    "/crystal-therapy/zodiac.mjs": "20fba9a980e3338f9c93629793a9cb1ce8db4223",
+    "/assets/products/thumbs/sunset-labradorite-07.png": "720b23018b579ee4180372373e384a9dd798afa7",
+    "/assets/favicon.png": "4138279c7e99117a7eeb58cf3b404664e3d319fa",
+    "/assets/products/thumbs/sunset-labradorite-10.png": "7e368891ef9fe16a34b60c46428e8bb6affcbf9d",
+    "/netlify.toml": "847e36e011eb9b2ba4caf7d11154a4dbb1e16be6",
+    "/assets/products/tourmaline-white/thumbs/8575.jpg": "7dceeaeb3410c88a46c136bf71e6b0348882bea3",
+    "/assets/products/thumbs/glacial-chalcedony-apophyllite-05.png": "04cdeab7b067257b75ee5c40c43e50a3c70a8ceb",
+    "/admin/inventory/options.json": "8dacd6a12f5378d18542758ffedbeb0eeaeaf0d8",
+    "/assets/products/tourmaline-white/thumbs/8580.jpg": "40c3ad04710556bfec8f1a854c1a513290ecdce2",
+    "/assets/products/thumbs/pyrite-mini-turtle-03.png": "6837fd1ad6f7e4c98ff66c4d0a2c846ecc2ec428",
+    "/assets/journal.css": "d11f16e1dfbcbfda998d060d5eacde9ecd9d2dfa",
+    "/assets/products/sumatran-blue-amber/three-quarter.jpg": "0b39035151a0df901bef8f4f39c0657a8218c9b7",
+    "/crystal-therapy/index.html": "62b9acb758111cb41fea9817dcd774673ad9e561",
+    "/assets/products/sumatran-blue-amber/three-quarter-detail.jpg": "150910472d2c6d6e55d0c8cd6b9c13fe9f6fa299",
+    "/assets/products/processed-eefe4e1c-afb3-4921-ae8e-e9bd0decfc84.jpeg": "cc1b3c701019c62d32b0af6dc76c104f2f1417cc",
+    "/assets/site-shell.css": "4b2e45d6d728d3d0edafd97a749f9f650c57f70a",
+    "/assets/products/tourmaline-white/8583.jpg": "e6cd42389c79c60bb73a95249983a1f2c1b04f7c",
+    "/assets/products/thumbs/sunset-labradorite-03.png": "4899c9a390509bc9e4ba154f0bb2c63b3940ddf7",
+    "/assets/products/thumbs/pyrite-mini-turtle-02.png": "1320a696549ef4b75b80e3092da869de1a2db14b",
+    "/assets/products/glacial-chalcedony-apophyllite-01.png": "4fbaa8501ea4cab33f55e74053f8a4e0557c446e",
+    "/assets/products/thumbs/sunset-labradorite-01.png": "72a416467096dd1391e33110431c55830e604e4c",
+    "/assets/products/tourmaline-white/thumbs/8577.jpg": "ac00e1781f098efed98f0146037c80dcbacd2dc5",
+    "/assets/dream/flourite.jpg": "2f555b7338fcad51cf03d86e09e1bda5615ca636",
+    "/assets/products/sumatran-blue-amber/uv-back.jpg": "2e682001f4bb430be3f1c08c345b8758d1f6a546",
+    "/assets/products/img_8583.jpeg": "02729271bc4a55e5040ec45aa0fc013ebb0c2d65",
+    "/assets/products/tourmaline-white/8576.jpg": "cd09487cee67d815b494e10dfa8e32480e55526f",
+    "/assets/products/tourmaline-white/thumbs/8578.jpg": "2940e293da63b33b590430e27562d62626bc5d34",
+    "/assets/products/sumatran-blue-amber/thumbs/uv-three-quarter.jpg": "b852593df450ff60af7189be3c6e6e9ec965aedf",
+    "/assets/products/thumbs/sunset-labradorite-04.png": "54845d406449670220aabe3ef3d31fb6fac5197b",
+    "/index.html": "7b76f4d4978859527e39bd59b22b9da543131b59",
+    "/assets/products/glacial-chalcedony-apophyllite-09.png": "eab3a4435d3afac31967d3e8f0b10214abad3e12",
+    "/assets/products/thumbs/glacial-chalcedony-apophyllite-07.png": "f380c7559caaa4642e4efa6352360116d72f8a4b",
+    "/assets/products/img_8579.jpeg": "a2da7520f714edefbf9be0f01a7944c3c3dcf9c8",
+    "/assets/logo.png": "cb76b53143fc7c30b10ff85d607de94d51916cad",
+    "/assets/products/sunset-labradorite-03.png": "da62a93672a07ddce7df92241600fb998e14a1e5",
+    "/assets/products/tourmaline-white/thumbs/8576.jpg": "c1bd6cb9c7fa58aa0cfa7fe953c26849caa7ef52",
+    "/assets/products/tourmaline-white/thumbs/8582.jpg": "8bbe6d481b9015218ce441c4dec171902995f6aa",
+    "/assets/products/tourmaline-white/thumbs/8579.jpg": "55d0f275ba8fd544f94243938877c3514863571a",
+    "/admin/config.yml": "4ae128de83593c6bb848634eb0aec5b538859ea6",
+    "/assets/products/sumatran-blue-amber/thumbs/right.jpg": "263d2017feed304c8d1e78ea9e2d0027f54f8e60",
+    "/assets/products/thumbs/glacial-chalcedony-apophyllite-06.png": "5f952698368f728ffcd1ae27237feb367232f6be",
+    "/assets/products/sumatran-blue-amber/back-in-hand.jpg": "a2a802e2151c975ce07f50cf24136ed6c7dd74d4",
+    "/assets/products/bumblebee-jasper-skull/thumbs/three-quarter.jpg": "a7b3829010fc45979641274276a48a042a134603",
+    "/data/products.json": "12e917c8334cb0238d2e7c676217fa9ab7e63fd2",
+    "/assets/products/sunset-labradorite-01.png": "f91aa3692e21749db4a319566d94372f5061f4bd",
+    "/assets/products/sumatran-blue-amber/uv-front-wide.jpg": "96cb07cf427818f5921facb631cd493acc106602",
+    "/box-dashboard/index.html": "13b163e40bb8fe2b2cce595e7bcc1cf7aaee6a85",
+    "/assets/products/sumatran-blue-amber/thumbs/uv-front.jpg": "b4a82c6ac6ccdd8986bd14581d39e18357141885",
+    "/assets/products/img_8582.jpeg": "6105fa5cf34f029e9acfdd559d817abafa0ae925",
+    "/assets/products/thumbs/pyrite-mini-turtle-04.png": "ddaa3f68bbe2d2f2358387bcf2cb2e2a932b8abe",
+    "/assets/products/sumatran-blue-amber/uv-right.jpg": "577097d3ee70a681af661c3e90d3c2fbac52c991",
+    "/admin/inventory/inventory.css": "227eea53fb8869235ff329ca40d7d6a62acb767b",
+    "/assets/products/thumbs/glacial-chalcedony-apophyllite-04.png": "9b4b6c29e2c0d85490adecdf55ac2edc5a69279d",
+    "/crystal-therapy/catalog.json": "657aadd78e6c3fa7ef21a157df9a3b1cd89e1a99",
+    "/dream/index.html": "c3c54cd94e6144424470e2149dd99195a6505dbf",
+    "/assets/products/sumatran-blue-amber/front.jpg": "954ade1435472d6fe139de850aaf8977fd5a71db",
+    "/mystery-boxes/index.html": "6bc1062d653557e011698a9be081ea121811a05f",
+    "/assets/products/sunset-labradorite-06.png": "725df4904babadb219aa47f7e782352699b85a2a",
+    "/assets/products/thumbs/glacial-chalcedony-apophyllite-03.png": "6943006cdb4caf74335400e72e50ce353f9a16c0",
+    "/mystery-boxes/guide/index.html": "12b67fa3e063d90d341715a7f4f2e1f8b66dbb25",
+    "/assets/products/sumatran-blue-amber/right.jpg": "55a65e615476f61dfbccd41f2add9019bbc997ab",
+    "/assets/products/sunset-labradorite-09.png": "ef2c3ddbb0d8760468dd52c62d6afa58ed7ef951",
+    "/assets/products/bumblebee-jasper-skull/thumbs/side.jpg": "e4ceb06b266293372e6f3598cf08ce2ed0ed72a6",
+    "/assets/store-light.css": "672286e448782ea67c16e32610ebfc32644dc572",
+    "/assets/products/pyrite-mini-turtle-03.png": "36a1ad0e40a21b4ff31860addb3bf6826cb69885",
+    "/assets/products/thumbs/sunset-labradorite-09.png": "64950526a7fef97453e963700d76e50eef223b66",
+    "/assets/products/bumblebee-jasper-skull/thumbs/opposite-side.jpg": "42672e12f26008cef5358ad3cb1ead5c45fbf8e6",
+    "/crystal-therapy/therapy.css": "d6c4ff89c4603da109f2d85fe139ad0911389418",
+    "/assets/products/sumatran-blue-amber/thumbs/uv-right.jpg": "c7482d26e3e20c0ee204aa29fcec45be8c1d6754",
+    "/assets/products/bumblebee-jasper-skull/opposite-side.jpg": "888a79c6d563c3bd068b0a636355050ad1f1a3d9",
+    "/assets/products/sumatran-blue-amber/thumbs/uv-front-wide.jpg": "13a4d6aeb228da2f88facfe8a0ec8e735221779c",
+    "/assets/products/thumbs/glacial-chalcedony-apophyllite-09.png": "6da6426579b8fe475fb7cdbd04c279c01e908f08",
+    "/assets/dream/rose-quartz.jpg": "636d19009c8597d9922e546970ce80117255e6e4",
+    "/assets/products/bumblebee-jasper-skull/thumbs/front-detail.jpg": "3524bed41b8714b426d0904112f2b2efb90818d2",
+    "/assets/products/sumatran-blue-amber/thumbs/front.jpg": "bd0e59fe9da27c319eebf7195d678af27188c1a4",
+    "/assets/products/img_8577.jpeg": "2a2747f7cd225cd9a795bb427e87159e3f577bec",
+    "/assets/products/sumatran-blue-amber/thumbs/three-quarter-detail.jpg": "3c09fda23ccbbd8e8d336d830dc09bde5e72341c",
+    "/assets/products/bumblebee-jasper-skull/side.jpg": "bcd16335353e48b6b75cbbee678194fd51ea5e48",
+    "/assets/products/thumbs/pyrite-mini-turtle-01.png": "4a43d87ecc89b0afdbe938658b7de1896dfa2b6d",
+    "/assets/products/glacial-chalcedony-apophyllite-05.png": "f19355b115ddda8ec34c4ef31ccf43789578d579",
+    "/assets/collection-film.mp4": "b21172a3519034f2ed7f0da804a2e1ad170b9698",
+    "/assets/products/tourmaline-white/8582.jpg": "0030b201daa157e961bef0d372772fe2da107be8",
+    "/assets/products/tourmaline-white/8579.jpg": "67f88ab22b7c03583f73857da5e9fa272b970dd0",
+    "/assets/products/tourmaline-white/thumbs/8581.jpg": "b465e39511924f65e5294f51704eafd6f8cbc90e",
+    "/admin/inventory/index.html": "7078ec2627ca024dbc208ade174885efeeace659",
+    "/assets/products/glacial-chalcedony-apophyllite-06.png": "a5ce59719a352e38e7c6b69e7774e5d14f5c37cc",
+    "/assets/products/sumatran-blue-amber/left.jpg": "4ab4ea3d00f7232933eb2840d86eb8058f6128d6",
+    "/assets/products/thumbs/sunset-labradorite-05.png": "b6b7eb28a7692a8ee450bbb8c9602eef5f352dee",
+    "/assets/products/sumatran-blue-amber/thumbs/three-quarter.jpg": "9c6ecbcdae637ee15e76dbae19dd9705573680b1",
+    "/assets/dream/labradorite.jpg": "bf2da801284052e4ec399b41066b3bd690db6198",
+    "/assets/site-menu.js": "a19909b76f2173d227236f012e7bb54f06bc28c0",
+    "/assets/products/sumatran-blue-amber/uv-left.jpg": "5ee0c0b98bb6afb7d2d21e95677e812dbff66e3c",
+    "/assets/products/glacial-chalcedony-apophyllite-03.png": "7f073df93553840119d9c2f655c38cae022b2274",
+    "/testing/index.html": "b2499ec7d5b24bcaf9520c94759b5465400ecb09",
+    "/assets/products/glacial-chalcedony-apophyllite-07.png": "4c49adbb47769bb873a99e26751b4a9e412cd90d",
+    "/assets/products/sumatran-blue-amber/thumbs/back-in-hand.jpg": "2b1adb4b7b79ad88c51f0b8739aade005e40165a",
+    "/assets/dream/smokey-quartz-tower.jpg": "506e13fac57ea331b3f6dbc80cc9192abafd2f68",
+    "/assets/products/tourmaline-white/8581.jpg": "7991374af17b14c928edd68bbed26fc24ad12f1e",
+    "/data/variant-prices.clean.json": "daaf27ac9b656dec84e47110f6e9c6b3bacf9cdd",
+    "/gift-cards/index.html": "6ac2f1aba975764fb281c95b2dcd213bc00ff959",
+    "/assets/products/bumblebee-jasper-skull/thumbs/front.jpg": "8585351e2e03ca455708c6104560f72a73c73b77",
+    "/box-dashboard/dashboard.bundle.js": "cdeaefe109c056048ed17fa84f838563f688bd74",
+    "/assets/products/img_8576.jpeg": "817205ea7ef5620d8c8b1f0b2ee04625a6a71ad4",
+    "/assets/products/thumbs/glacial-chalcedony-apophyllite-08.png": "b5e3c2e38f229aac4b58d1c1cc55f3148e1a12a3",
+    "/assets/products/pyrite-mini-turtle-01.png": "2f96651bf231fd96088403a92c6a42033307a882",
+    "/assets/products/sumatran-blue-amber/thumbs/uv-left.jpg": "c77e66cb5d02c1f908ed47783697c45928ad0c1d",
+    "/assets/products/sunset-labradorite-02.png": "e80417dcfffc002b077a51983a74c39e0a82c3e3",
+    "/assets/products/thumbs/sunset-labradorite-06.png": "86d27d9788ddd7e2ab4eba54f704a388976b5025",
+    "/box-dashboard/admin.css": "344ceab5509275b95ac5a6de33cda9e0e630ebd7",
+    "/assets/products/sunset-labradorite-05.png": "1667198181fdcc906bb47d213cbba01cb87789c8",
+    "/about/index.html": "a110b1693e8e2f4315ded490a97add695d6c56c3",
+    "/assets/products/pyrite-mini-turtle-02.png": "3f2c3d98c2cca0ed9651aa72fae1bb0d2370a1df",
+    "/assets/products/sunset-labradorite-04.png": "120d0a88f2a51be37021b0d60529c7b501423af5",
+    "/assets/products/sunset-labradorite-10.png": "535bd6c811d2d5dfe70910954266608102c6e9a3",
+    "/dream/reading.js": "a9ba6dd283f273640bb2a70d06f732ed749f4f51",
+    "/assets/products/tourmaline-white/thumbs/8583.jpg": "d7c604a85321d0ec0096a6bf8181073776ca3b65",
+    "/assets/products/sunset-labradorite-07.png": "a5c3751b1ae6ccd9afcc54b9f8151d4e1a4d589a",
+    "/assets/products/img_8580.jpeg": "dcf6c83fed8c2606c23e1733e8f08b2219f6feb2",
+    "/mystery-boxes/box.css": "fca43c6853716e0ac89823d8e73827a371d3b718",
+    "/audit/index.html": "d292c09051d16954ef24ec7abaa2d4ba294c8e8a",
+    "/assets/products/img_8578.jpeg": "d480faa380429f0796488c3075f783d5c5b9da85",
+    "/assets/products/processed-6a2b4c86-b2fa-467f-9e3b-06bfda52372a.jpeg": "d1f6a413a74b5633aa156d9340a303063c53f4b4",
+    "/assets/products/sumatran-blue-amber/uv-three-quarter.jpg": "3afa5bc254d555d57e333102280e4171154b3cf4",
+    "/assets/products/tourmaline-white/8575.jpg": "6edeeef29e840f88b7526a7bc12ce7352c83d9d6",
+    "/assets/products/sumatran-blue-amber/thumbs/left.jpg": "b2a2f8b3a038a872afdfa14cd0090f2b9abc70e2",
+    "/admin/inventory/inventory.bundle.js": "cbe21e2ed2a6387387e2ca7ce3fff34043677cef",
+    "/robots.txt": "0eb82abc495309ff8ad9aabf919559827df0e015",
+    "/llms.txt": "a3595a7a2c2de3e34d4ab0270d0828a8c8e1a239",
+    "/sitemap.xml": "bb1e0b03882cde53455aeb262b41db823dff4c6a",
+    "/assets/bundle-pricing.js": "a59759d443db0ef1096cf9ab2a5c70d87f88a7c5",
+    "/admin/inventory/orders/index.html": "d79c001b746d08c5421501d1b3381501ea46bf76",
+    "/admin/inventory/orders/orders.js": "10a49558bbf4619810c322c58a029ba13f6de41b",
+    "/admin/inventory/products/index.html": "1a456ffae6cf5407a4873f2e1534d04d4cb8d269",
+    "/admin/inventory/products/products.js": "f3eed5e9cebf450a7ff3c5ed1fea7880c1119013",
+    "/admin/inventory/products/catalog.json": "90ac6cd626a4d8f38e83ef57a70abcc70c1ffefb",
+    "/admin/main-gallery.js": "5356cdb0413910dde68ce7c8cb9804b8f6c130e7",
+    "/assets/crystal-circle.png": "97e75a3865c1d1fdd4454c2fab35f9a12fc60bf4",
+    "/assets/shop-footer.css": "069861ea7083afe28d36696edcca7ccb44578a49"
+  },
+  "functionZipSHA256": {
+    "inventory-description": "88a8a1ee197a59ac2cfd25f6ad3b6540b992905d9ea1977b7bb56e67f5bc1d90",
+    "box-receipt": "e29a3a9676177e96ec9a829b1d0271709d2e677f6786b455fafe014e8f1e09d0",
+    "inventory-photo": "018c9631d1704d3f02f23ae69d3548dd706a1ccc9ed1e265ded4d44d71764b77",
+    "mystery-box-checkout": "398161f7ef86508fd486a3e7511b90485b769cce5d301f848963352ab938a41c",
+    "stripe-webhook": "09f8ea8c9a2a689aa49f53c7e2891a074764fe1037f20a597b218419b45db8ee",
+    "inventory-piece": "977f3a073ab13e49c63ba5443dae021ba1781463490f738380b4c716c0f17207",
+    "crystal-therapy": "4025b3b40d5121f2a525b85b43421600b6839d56e793613fe848934f3a140718",
+    "published-catalog": "ddb4b44fa4f0b3e338c67cbd9150602408600ca46a3db79342256e6d234bdced",
+    "inventory-admin": "8f1e69c10640fb24faf2e6cac1593ed7c365fa68254a838a959a2e41f309931f",
+    "dream-interpretation": "aa32c6d371201f201aa379bad0afe0c91b0841c59c5af9588efb9f346ac0be94",
+    "box-operations": "b9953c20ce21f5ddf510df7bb9f6e2a8957cd5570228eb86214fd23f048db006",
+    "box-sales-sync": "186ff19580e3ce2ada110b2445b1c200e1d9f2e5c7c7afb1c160fad46a6b1782",
+    "create-checkout": "8789b5f8d96381617789c2cf8d0f75838c2626d0105cbdfb273148bfbf8e0528",
+    "gift-card": "51dfc9bd6be1c62076902929c460a42ef5fc22da0e4bfb2e174d47d46740fe57",
+    "inventory-orders": "3b484868026dfbd4be4bab9b7b0951218eb739eeb4965dc9eb7fd6c71cd63890",
+    "product-editor": "c361970e1ee9479bbb5c933755277dbd20292643eb71d04b63490a70b02c5b77",
+    "order-sync": "88de681bfb0b78911de130bc7b3ec83c8d9952c9fe709e0c4fd9c9c7495c53cb"
+  },
+  "entries": {
+    "inventory-description": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/inventory-description/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "netlify/functions/inventory-description.mjs": {
+        "source": "release/dec12/inventory-description/netlify/functions/inventory-description.mjs",
+        "sha256": "cd1b6a472891eee52ec9287a943788a2a36e01df311c068b6178343e0a95c25d"
+      }
+    },
+    "box-receipt": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/box-receipt/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "netlify/functions/box-receipt.mjs": {
+        "source": "release/dec12/box-receipt/netlify/functions/box-receipt.mjs",
+        "sha256": "79b3a6e49da3d820b5bad9cfd1fca9f0dff1fb5be16eb891e95843a62bb84b8a"
+      }
+    },
+    "inventory-photo": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/inventory-photo/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "netlify/functions/inventory-photo.mjs": {
+        "source": "release/dec12/inventory-photo/netlify/functions/inventory-photo.mjs",
+        "sha256": "e013960268b57f9f6f7b5cc791159fb341399af486eaa003332d415be5e02855"
+      }
+    },
+    "mystery-box-checkout": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/mystery-box-checkout/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "netlify/functions/mystery-box-checkout.mjs": {
+        "source": "release/dec12/mystery-box-checkout/netlify/functions/mystery-box-checkout.mjs",
+        "sha256": "2efb0e22a7c50adcecf9b82c40e179585f1c3bc7b2c93af418bca76181c9feaa"
+      }
+    },
+    "stripe-webhook": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/stripe-webhook/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "netlify/functions/package.json": {
+        "source": "netlify/functions/package.json",
+        "sha256": "1bf0e53fc74b05f1aade7451fbac72f1944b067d4229d96bae7a225519a250e4"
+      },
+      "netlify/functions/stripe-webhook.mjs": {
+        "source": "netlify/functions/stripe-webhook.js",
+        "sha256": "1e96d1b52608dd946890195072630cb6d4be3273453036a3c9817a9456db862f"
+      },
+      "netlify/lib/therapy-orders.mjs": {
+        "source": "netlify/lib/therapy-orders.mjs",
+        "sha256": "f3f0fe04c7bafa634f45ab3fe7d6674a580c530d084e389e5467967bbc3c4ec7"
+      },
+      "netlify/lib/stock.mjs": {
+        "source": "netlify/lib/stock.mjs",
+        "sha256": "902d668cb2cb5e3821009d820fc7a6628fdac5d24ac23ebf4be7d94191259ee5"
+      },
+      "netlify/lib/card-store.mjs": {
+        "source": "netlify/lib/card-store.mjs",
+        "sha256": "75a7cdb262c0469e5f043a8cff28214fb6b59e5941a5820a143c82e4d32f1b06"
+      },
+      "netlify/lib/gift-cards.js": {
+        "source": "netlify/lib/gift-cards.js",
+        "sha256": "c45a0d9db5dbf7e839a14470f4548a9c424089be6a0f1daab95b857c55587c33"
+      }
+    },
+    "inventory-piece": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/inventory-piece/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "index.html": {
+        "source": "release/dec12/inventory-piece/index.html",
+        "sha256": "6e81d80890bc814fd3f83bdf6014c8b026da13062a6c9e4d9d24ded56343c6f8"
+      },
+      "admin/inventory/products/catalog.json": {
+        "source": "admin/inventory/products/catalog.json",
+        "sha256": "93ac9f61ee74525b37bcf1046e4117763b00e5f58635cae3cfa47dc42ed02950"
+      },
+      "netlify/functions/inventory-piece.mjs": {
+        "source": "release/dec12/inventory-piece/netlify/functions/inventory-piece.mjs",
+        "sha256": "4472ad84e7541c4350c5d4093eb956336ed1d12571464bab094e0134743685fb"
+      },
+      "netlify/lib/listing-visibility.mjs": {
+        "source": "netlify/lib/listing-visibility.mjs",
+        "sha256": "731aa725d27351c71b7ad86edd55d9d6108d17ac6afa51bb32462dc11ad6a444"
+      }
+    },
+    "crystal-therapy": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/crystal-therapy/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "netlify/functions/crystal-therapy.mjs": {
+        "source": "release/dec12/crystal-therapy/netlify/functions/crystal-therapy.mjs",
+        "sha256": "73276702e1a19cebe0e9856463fb72168d16b91628735d06661d462608aec2ce"
+      }
+    },
+    "published-catalog": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/published-catalog/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "admin/inventory/products/catalog.json": {
+        "source": "admin/inventory/products/catalog.json",
+        "sha256": "93ac9f61ee74525b37bcf1046e4117763b00e5f58635cae3cfa47dc42ed02950"
+      },
+      "netlify/functions/published-catalog.mjs": {
+        "source": "netlify/functions/published-catalog.mjs",
+        "sha256": "4bd7127b8a4bdfc96b814c1b10880a8ba1f0da777c0d01e3c15ec32255c9549e"
+      },
+      "netlify/lib/listing-visibility.mjs": {
+        "source": "netlify/lib/listing-visibility.mjs",
+        "sha256": "731aa725d27351c71b7ad86edd55d9d6108d17ac6afa51bb32462dc11ad6a444"
+      },
+      "netlify/lib/stock.mjs": {
+        "source": "netlify/lib/stock.mjs",
+        "sha256": "902d668cb2cb5e3821009d820fc7a6628fdac5d24ac23ebf4be7d94191259ee5"
+      },
+      "netlify/lib/inventory-store.mjs": {
+        "source": "netlify/lib/inventory-store.mjs",
+        "sha256": "b3f820193a00cfca7e852f88c00fb5531fe723e034f61e84117f9d110d3b6381"
+      },
+      "netlify/lib/inventory-taxonomy.mjs": {
+        "source": "netlify/lib/inventory-taxonomy.mjs",
+        "sha256": "72091b79a4596de572050440346ef28075c8c91ccaeeaa7d8f564978f3ac9e43"
+      },
+      "admin/inventory/options.json": {
+        "source": "admin/inventory/options.json",
+        "sha256": "9935a7a143ede00494ebfc45b48b369676effcd3c5cd6ac974ac8935b07a7879"
+      }
+    },
+    "inventory-admin": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/inventory-admin/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "netlify/functions/inventory-admin.mjs": {
+        "source": "release/dec12/inventory-admin/netlify/functions/inventory-admin.mjs",
+        "sha256": "fc572dd77f1b4884677ccd1cbfcd4927cdac5c80b05ad5b4b7807489e578f010"
+      }
+    },
+    "dream-interpretation": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/dream-interpretation/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "netlify/functions/dream-interpretation.mjs": {
+        "source": "release/dec12/dream-interpretation/netlify/functions/dream-interpretation.mjs",
+        "sha256": "e66cb05646d2917fa4a20a3c98d15b6890d6b3b5701cbc780c01079bf0f9da66"
+      }
+    },
+    "box-operations": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/box-operations/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "netlify/functions/box-operations.mjs": {
+        "source": "release/dec12/box-operations/netlify/functions/box-operations.mjs",
+        "sha256": "ed747a0389a962aa307e85147afacd5ad29dbcc584cd8a4ff7334494f799f668"
+      }
+    },
+    "box-sales-sync": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/box-sales-sync/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "netlify/functions/box-sales-sync.mjs": {
+        "source": "release/dec12/box-sales-sync/netlify/functions/box-sales-sync.mjs",
+        "sha256": "2760ffbfe82a94e5df723693902a9630f2ef3f997174ce98e78e4bf3d66c41fe"
+      }
+    },
+    "create-checkout": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/create-checkout/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "netlify/functions/package.json": {
+        "source": "netlify/functions/package.json",
+        "sha256": "1bf0e53fc74b05f1aade7451fbac72f1944b067d4229d96bae7a225519a250e4"
+      },
+      "netlify/functions/create-checkout.mjs": {
+        "source": "netlify/functions/create-checkout.js",
+        "sha256": "59e78b15265894666a470a85da3b3e0956c56e6a701051768ff5c639a3db81de"
+      },
+      "admin/inventory/options.json": {
+        "source": "admin/inventory/options.json",
+        "sha256": "9935a7a143ede00494ebfc45b48b369676effcd3c5cd6ac974ac8935b07a7879"
+      },
+      "assets/bundle-pricing.js": {
+        "source": "assets/bundle-pricing.js",
+        "sha256": "05447785e32aaef9d119c5d9112971186b478f8f63b7c3f9bbbe20c7cf130e01"
+      },
+      "netlify/lib/stock.mjs": {
+        "source": "netlify/lib/stock.mjs",
+        "sha256": "902d668cb2cb5e3821009d820fc7a6628fdac5d24ac23ebf4be7d94191259ee5"
+      },
+      "netlify/lib/card-store.mjs": {
+        "source": "netlify/lib/card-store.mjs",
+        "sha256": "75a7cdb262c0469e5f043a8cff28214fb6b59e5941a5820a143c82e4d32f1b06"
+      },
+      "netlify/lib/gift-cards.js": {
+        "source": "netlify/lib/gift-cards.js",
+        "sha256": "c45a0d9db5dbf7e839a14470f4548a9c424089be6a0f1daab95b857c55587c33"
+      },
+      "netlify/lib/inventory-store.mjs": {
+        "source": "netlify/lib/inventory-store.mjs",
+        "sha256": "b3f820193a00cfca7e852f88c00fb5531fe723e034f61e84117f9d110d3b6381"
+      },
+      "netlify/lib/inventory-taxonomy.mjs": {
+        "source": "netlify/lib/inventory-taxonomy.mjs",
+        "sha256": "72091b79a4596de572050440346ef28075c8c91ccaeeaa7d8f564978f3ac9e43"
+      },
+      "netlify/lib/therapy-orders.mjs": {
+        "source": "netlify/lib/therapy-orders.mjs",
+        "sha256": "f3f0fe04c7bafa634f45ab3fe7d6674a580c530d084e389e5467967bbc3c4ec7"
+      },
+      "netlify/lib/shop-tax.mjs": {
+        "source": "netlify/lib/shop-tax.mjs",
+        "sha256": "266fbea07a064808c69a2604ac4862e5052de970c085361d4f58da7763ac6aa7"
+      }
+    },
+    "gift-card": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/gift-card/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "netlify/functions/gift-card.mjs": {
+        "source": "release/dec12/gift-card/netlify/functions/gift-card.mjs",
+        "sha256": "219cd1c59ebe2ae53fa83493963e8b8de15571c73afc94a5c7367d7e9d59bdf6"
+      },
+      "netlify/functions/package.json": {
+        "source": "netlify/functions/package.json",
+        "sha256": "1bf0e53fc74b05f1aade7451fbac72f1944b067d4229d96bae7a225519a250e4"
+      }
+    },
+    "inventory-orders": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/inventory-orders/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "netlify/functions/inventory-orders.mjs": {
+        "source": "netlify/functions/inventory-orders.mjs",
+        "sha256": "a1b8447876b87515693813f6bc2132c072fdc7d54d98e82d8b9f55b847ca0a62"
+      },
+      "netlify/lib/inventory-auth.mjs": {
+        "source": "netlify/lib/inventory-auth.mjs",
+        "sha256": "a2ef6b266ad914cd3d8dae8f19686320a0e1951086d42e97e16380418d3e9b89"
+      },
+      "netlify/lib/order-mail.mjs": {
+        "source": "netlify/lib/order-mail.mjs",
+        "sha256": "93f94f9c89c6c3aa3eeff9998028b3ca8deb7f2ed29323b2cebc7326821a91b0"
+      }
+    },
+    "product-editor": {
+      "data/catalog-ids.json": {
+        "source": "data/catalog-ids.json",
+        "sha256": "6a79b4cdc97c9e016579e4eee06ffa0c6ae589a2881df63e56d3655bc4e4e131"
+      },
+      "data/products.json": {
+        "source": "release/dec12/product-editor/data/products.json",
+        "sha256": "0c44dda0b2b84899cfdb18a384eff518186d7917daaae217bf051fb3bb6d7139"
+      },
+      "data/variant-prices.clean.json": {
+        "source": "data/variant-prices.clean.json",
+        "sha256": "8518c912ded88a15dd643e7fb640f4aed6382a680a6dbd9d563e2b54eda52b7a"
+      },
+      "netlify/functions/product-editor.mjs": {
+        "source": "netlify/functions/product-editor.mjs",
+        "sha256": "238ab0ef20591ebcae9d20b74114bc1036eb7d2c8c4f878faa1db41ee2eb9d6f"
+      },
+      "netlify/lib/inventory-auth.mjs": {
+        "source": "netlify/lib/inventory-auth.mjs",
+        "sha256": "a2ef6b266ad914cd3d8dae8f19686320a0e1951086d42e97e16380418d3e9b89"
+      },
+      "netlify/lib/inventory-store.mjs": {
+        "source": "release/dec12/product-editor/netlify/lib/inventory-store.mjs",
+        "sha256": "b63b3e472d426814230d8845ff713fa66ca2d62ef91e2e4fc2b1afcee0c52253"
+      },
+      "netlify/lib/inventory-taxonomy.mjs": {
+        "source": "netlify/lib/inventory-taxonomy.mjs",
+        "sha256": "72091b79a4596de572050440346ef28075c8c91ccaeeaa7d8f564978f3ac9e43"
+      },
+      "admin/inventory/options.json": {
+        "source": "admin/inventory/options.json",
+        "sha256": "9935a7a143ede00494ebfc45b48b369676effcd3c5cd6ac974ac8935b07a7879"
+      },
+      "netlify/lib/listing-visibility.mjs": {
+        "source": "netlify/lib/listing-visibility.mjs",
+        "sha256": "731aa725d27351c71b7ad86edd55d9d6108d17ac6afa51bb32462dc11ad6a444"
+      },
+      "admin/inventory/products/catalog.json": {
+        "source": "admin/inventory/products/catalog.json",
+        "sha256": "93ac9f61ee74525b37bcf1046e4117763b00e5f58635cae3cfa47dc42ed02950"
+      }
+    },
+    "order-sync": {
+      "netlify/functions/package.json": {
+        "source": "netlify/functions/package.json",
+        "sha256": "1bf0e53fc74b05f1aade7451fbac72f1944b067d4229d96bae7a225519a250e4"
+      },
+      "netlify/functions/order-sync.mjs": {
+        "source": "netlify/functions/order-sync.mjs",
+        "sha256": "491d67500e03d750c1424c13ccfd3cac13b091611d805d1d10ea3f8565d1fca5"
+      },
+      "netlify/lib/stock.mjs": {
+        "source": "netlify/lib/stock.mjs",
+        "sha256": "902d668cb2cb5e3821009d820fc7a6628fdac5d24ac23ebf4be7d94191259ee5"
+      },
+      "netlify/lib/shop-tax.mjs": {
+        "source": "netlify/lib/shop-tax.mjs",
+        "sha256": "266fbea07a064808c69a2604ac4862e5052de970c085361d4f58da7763ac6aa7"
+      },
+      "netlify/lib/order-mail.mjs": {
+        "source": "netlify/lib/order-mail.mjs",
+        "sha256": "93f94f9c89c6c3aa3eeff9998028b3ca8deb7f2ed29323b2cebc7326821a91b0"
+      }
+    }
+  }
+}

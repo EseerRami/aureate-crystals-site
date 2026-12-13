@@ -31,6 +31,10 @@ const files = fs.readdirSync(CONTENT).filter(f => f.endsWith('.json'));
 const allProducts = files.map(f => {
   const data = JSON.parse(fs.readFileSync(path.join(CONTENT, f), 'utf-8'));
   const id = f.replace(/\.json$/, '');
+  const stock = data.stock === '' ? null : data.stock;
+  if (stock != null && (!Number.isSafeInteger(stock) || stock < 0)) {
+    throw new Error(f + ' stock must be a nonnegative whole number or null.');
+  }
   const chakra = toTagArray(data.chakra).map(associationName);
   const zodiac = toTagArray(data.zodiac).map(associationName);
   const properties = toTagArray(data.properties ?? data.keywords);
@@ -40,8 +44,10 @@ const allProducts = files.map(f => {
   if (properties.length !== 3 || new Set(properties.map(s => s.toLowerCase())).size !== 3) {
     throw new Error(f + ' needs exactly three distinct metaphysical keywords.');
   }
-  return { ...data, id, chakra, zodiac, properties };
+  return { ...data, id, stock, chakra, zodiac, properties };
 });
+
+fs.writeFileSync(path.join(ROOT, 'admin/inventory/products/catalog.json'), JSON.stringify(allProducts));
 
 // Hide unavailable from the public site. They stay in content/ so wife can
 // re-list them by toggling Available back on in the CMS.
@@ -83,6 +89,8 @@ const productLines = products.map(p => {
     `properties:${arrLit(p.properties)}`,
   ];
   if (p.oneOfAKind === true) fields.push('oneOfAKind:true');
+  if (p.created) fields.push(`created:${escapeJsString(p.created)}`);
+  if (p.stock != null) fields.push(`stock:${p.stock}`);
   const gallery = [p.image, ...(p.photos || [])].filter(Boolean);
   if (gallery.length && gallery.every(src => src.startsWith('/assets/products/') &&
     fs.existsSync(path.join(ROOT, src.replace(/\/([^/]+)$/, '/thumbs/$1'))))) {
@@ -96,7 +104,7 @@ const productLines = products.map(p => {
 });
 
 const productsBlock =
-  'const PRODUCTS = [\n' +
+  'const bundledProducts = [\n' +
   productLines.join(',\n') +
   '\n];';
 
@@ -130,28 +138,29 @@ for (const p of products) {
     p.variants = deduped;
   }
 }
-const variantsBlock = 'const VARIANTS = ' + JSON.stringify(variantsObj) + ';';
+const variantsBlock = 'const VARIANTS = ' + escapeJsString(variantsObj) + ';';
 
 // ───── Write index.html with both blocks replaced ─────
 const kit = {id:'therapy-cleansing-kit',name:'Cleanse & charge kit',price:8,image:''};
 const therapyProducts = [kit];
-const designated = allProducts.filter(p=>p.crystalTherapy === true);
-const launchPieces = new Set(['sumatran-blue-amber-feathered-headdress-skull-carving','bumblebee-jasper-skull-with-headdress','black-tourmaline-quartz-on-feldspar']);
-const selection = designated.length ? designated : allProducts.filter(p=>launchPieces.has(p.id));
-const stones = selection.flatMap(p=>{
+// Reserve even hidden product slugs when an owner publishes a new listing.
+fs.mkdirSync(path.dirname(OUT_PROD), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'data', 'catalog-ids.json'),
+  JSON.stringify([...allProducts, ...therapyProducts].map(p => p.id).sort(), null, 2) + '\n');
+const stones = allProducts.flatMap(p=>{
   const options = p.variants?.length ? p.variants : [null];
   return options.map(v=>({
     id: v ? JSON.stringify([p.id,v.name]) : p.id,
-    available:p.available!==false && (!v || !!v.available), exact:!designated.length, productId:p.id, variantName:v?.name || '', name:v ? p.name+' · '+v.name : p.name,
+    available:p.available!==false && p.stock!==0 && (!v || !!v.available), exact:true, zodiac:toTagArray(p.zodiac), chakra:toTagArray(p.chakra), properties:toTagArray(p.properties), productId:p.id, variantName:v?.name || '', name:v ? p.name+' · '+v.name : p.name,
     price:v ? v.price : p.price, image:v?.image || p.image || '',
     theme:[...toTagArray(p.properties),p.description || ''].join(' ').slice(0,500),
-    hz:Number.isFinite(p.therapyFrequency) && p.therapyFrequency >= 20 && p.therapyFrequency <= 2000 ? p.therapyFrequency : 432
+    hz:Number.isFinite(p.therapyFrequency) && p.therapyFrequency >= 20 && p.therapyFrequency <= 2000 ? p.therapyFrequency : null
   })).filter(s=>Number.isFinite(s.price) && s.price>0);
 });
 fs.writeFileSync(path.join(ROOT,'crystal-therapy','catalog.json'),JSON.stringify({kit,stones},null,2)+'\n');
 let html = fs.readFileSync(INDEX, 'utf-8').replace(/const THERAPY_PRODUCTS = .*?;\n/, ()=>'const THERAPY_PRODUCTS = '+JSON.stringify(therapyProducts)+';\n');
 
-const productsRe = /const PRODUCTS\s*=\s*\[[\s\S]*?\n\];/;
+const productsRe = /const (?:bundledProducts|PRODUCTS)\s*=\s*\[[\s\S]*?\n\];/;
 if (!productsRe.test(html)) {
   console.error('❌ Could not find PRODUCTS array in index.html');
   process.exit(1);
@@ -198,6 +207,7 @@ const slimProducts = products.map(p => ({
   price: p.price,
   image: p.image || '',
   ...(p.oneOfAKind === true ? { oneOfAKind: true } : {}),
+  ...(p.stock != null ? { stock: p.stock } : {}),
 }));
 fs.writeFileSync(OUT_PROD, JSON.stringify([...slimProducts,...therapyProducts], null, 2));
 

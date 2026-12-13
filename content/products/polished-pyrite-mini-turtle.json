@@ -1,0 +1,19 @@
+{
+  "name": "Polished Pyrite Mini Turtle",
+  "price": 12,
+  "available": true,
+  "stock": 12,
+  "oneOfAKind": false,
+  "image": "/assets/products/pyrite-mini-turtle-01.png",
+  "photos": [
+    "/assets/products/pyrite-mini-turtle-02.png",
+    "/assets/products/pyrite-mini-turtle-03.png",
+    "/assets/products/pyrite-mini-turtle-04.png"
+  ],
+  "categories": ["crystal-type/polished/pyrite"],
+  "chakra": ["solar-plexus"],
+  "zodiac": ["Leo"],
+  "properties": ["Abundance", "Confidence", "Protection"],
+  "description": "Fine grooves divide the rounded shell of this mini pyrite turtle into small sections that catch the light. Its polished surface brings out the stone’s metallic luster.\n\nYou’ll receive one turtle for $12. Natural markings and carving details vary slightly from piece to piece.",
+  "created": "2026-12-01T16:08:23Z"
+}

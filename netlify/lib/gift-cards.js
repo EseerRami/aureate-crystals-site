@@ -9,7 +9,7 @@ class GiftError extends Error {
 
 function checkoutContext(request, requestedMode) {
   const origin = new URL(request.url).origin;
-  const preview = process.env.CONTEXT === 'deploy-preview' || /^deploy-preview-\d+--/.test(new URL(origin).hostname);
+  const preview = process.env.CONTEXT === 'deploy-preview' || /^(?:deploy-preview-\d+|[a-f0-9]{24})--/.test(new URL(origin).hostname);
   const mode = preview || requestedMode === 'test' ? 'test' : 'live';
   return { origin, mode, key: mode === 'test' ? process.env.STRIPE_TEST_KEY : process.env.STRIPE_SECRET_KEY };
 }
@@ -94,7 +94,7 @@ async function inspect(store, stripe, key, fingerprint) {
         if (order.status === 'open') throw error;
       }
     }
-    if (order.status === 'open') return { record, balance, reserved: amount, url: order.url };
+    if (order.status === 'open') return { record, balance, reserved: amount, url: order.url, sessionId: order.id };
     let spent = card.spent;
     if (order.status === 'complete') {
       spent += completedDebit(order, key, amount);
@@ -106,9 +106,9 @@ async function inspect(store, stripe, key, fingerprint) {
 
 async function redeem(store, stripe, code, params) {
   const key = keyFor(code);
-  const fingerprint = hash(JSON.stringify([params.line_items, params.success_url, ...(params.metadata?.therapy_cards ? [params.metadata.therapy_cards] : [])]));
-  const { balance, record, url } = await inspect(store, stripe, key, fingerprint);
-  if (url) return { url };
+  const fingerprint = hash(JSON.stringify([params.line_items, params.automatic_tax, params.success_url, ...(params.metadata?.therapy_cards ? [params.metadata.therapy_cards] : [])]));
+  const { balance, record, url, sessionId } = await inspect(store, stripe, key, fingerprint);
+  if (url) return { url, id: sessionId, reused: true };
   const total = params.line_items.reduce((sum, line) => sum + line.quantity * line.price_data.unit_amount, 0);
   let amount = Math.min(total, balance);
   // When a split payment is needed, leave at least Stripe's 50-cent USD minimum
@@ -125,7 +125,7 @@ async function redeem(store, stripe, code, params) {
     await stripe.checkout.sessions.expire(session.id);
     throw new GiftError('Another checkout just updated this card. Please try again.', 409);
   }
-  return { url: session.url };
+  return { url: session.url, id: session.id };
 }
 
 module.exports = { GiftError, checkoutContext, amountInCents, keyFor, purchase, inspect, redeem, settleOrder };

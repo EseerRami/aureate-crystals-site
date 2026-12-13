@@ -1,3 +1,3 @@
 import { createClient } from '@supabase/supabase-js';
 
-export const supabase = createClient("https://bcgzqbhnrldoqwtvxown.supabase.co", "sb_publishable_TEB-234kDqpGhaqDheOguw_CBUdy1lo", { auth: { storageKey: 'aureate-box-admin', flowType: 'pkce' } });
+export const supabase = createClient("https://bcgzqbhnrldoqwtvxown.supabase.co", process.env.BOX_SUPABASE_PUBLISHABLE_KEY, { auth: { storageKey: 'aureate-box-admin', flowType: 'pkce' } });

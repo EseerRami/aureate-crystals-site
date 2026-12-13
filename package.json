@@ -4,7 +4,7 @@
   "private": true,
   "description": "Aureate Crystals storefront — static site + Netlify Functions for Stripe Checkout.",
   "scripts": {
-    "build": "node scripts/build-catalog.js && node scripts/build-navigation.js && node scripts/build-box-dashboard.js",
+    "build": "node scripts/build-catalog.js && node scripts/build-navigation.js && node scripts/build-box-dashboard.js && node admin/inventory/build.cjs",
     "migrate": "node scripts/migrate-to-cms.js"
   },
   "dependencies": {

@@ -1,14 +1,10 @@
 // Use the storefront menu as the source for every customer page, including category links.
 const fs = require('node:fs');
 const path = require('node:path');
+const { pieceNavigation } = require('../netlify/lib/piece-page.cjs');
 const root = path.resolve(__dirname, '..');
 const storefront = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const menu = storefront.match(/<nav class="nav" id="nav">[\s\S]*?<\/nav>/)[0];
-const innerMenu = menu.replace('href="#" class="nav-logo"', 'href="/" id="home" class="nav-logo"')
-  .replace('href="#home"', 'href="/"').replace('href="#shop"', 'href="/#shop" id="shop"')
-  .replaceAll('href="#shop/', 'href="/#shop/')
-  .replace(/ aria-controls="cartPanel" onclick="toggleCart\(event\)"/, ' data-cart')
-  .replace(' onclick="toggleNav()"', '');
+const innerMenu = pieceNavigation(storefront);
 const pages = ['about', 'dream', 'crystal-therapy', 'gift-cards', 'mystery-boxes', 'mystery-boxes/guide',
   ...fs.readdirSync(path.join(root, 'pieces')).map(slug => 'pieces/' + slug)];
 for (const page of pages) {

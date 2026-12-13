@@ -1,3 +1,4 @@
+import crystalBundlePricing from '../../assets/bundle-pricing.js';
 import {selectedCards,saveCards,bindCards,readOrderCard} from '../lib/therapy-orders.mjs';
 /**
  * Netlify Function — POST /.netlify/functions/create-checkout
@@ -16,10 +17,13 @@ import {selectedCards,saveCards,bindCards,readOrderCard} from '../lib/therapy-or
  *   STRIPE_TEST_KEY     — test mode key (sk_test_…); used when client posts mode='test'
  */
 
+import { californiaTaxReady } from '../lib/shop-tax.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import Stripe from 'stripe';
 import { cardStore } from '../lib/card-store.mjs';
+import { readStock, reserveStock, StockError, stockLimits, stockStore } from '../lib/stock.mjs';
+import { publishedProducts } from '../lib/inventory-store.mjs';
 import giftCards from '../lib/gift-cards.js';
 const { GiftError, checkoutContext, redeem } = giftCards;
 
@@ -32,13 +36,43 @@ function loadCatalog() {
   if (!VARIANTS) VARIANTS = JSON.parse(fs.readFileSync(VARIANTS_FILE, 'utf-8'));
 }
 
-export default async function handler(request) {
+function withPublishedProducts(published) {
+  // Bundled products keep their original prices, variants and stock rules.
+  const staticIds = new Set(PRODUCTS.map(p => p.id));
+  const drafts = new Set(published.filter(p=>p.available===false).map(p=>p.id));
+  return [...PRODUCTS.filter(p=>!drafts.has(p.id)), ...published.filter(p => p.available !== false && !staticIds.has(p.id))];
+}
+
+export default function handler(request) { return createCheckout(request); }
+
+export async function createCheckout(request, {
+  listPublished = publishedProducts, inventoryStore = stockStore,
+  stripeClient = (key, options) => new Stripe(key, options),
+} = {}) {
   const url=new URL(request.url);
+  if (request.method === 'GET' && url.searchParams.get('stock') === '1') {
+    const headers = { 'Cache-Control': 'private, no-store' };
+    try {
+      loadCatalog();
+      let products = PRODUCTS;
+      try { products = withPublishedProducts(await listPublished(request)); }
+      catch { /* The bundled catalog remains available during a Studio outage. */ }
+      const limits = stockLimits(products);
+      const { mode, key } = checkoutContext(request, url.searchParams.get('mode'));
+      const stock = Object.keys(limits).length
+        ? await readStock(inventoryStore(mode), stripeClient(key), limits)
+        : {};
+      return Response.json({ stock }, { headers });
+    } catch (error) {
+      console.error('Stock lookup unavailable', error.name);
+      return Response.json({ error: 'Current stock is temporarily unavailable.' }, { status: 503, headers });
+    }
+  }
   if(request.method==='GET' && url.searchParams.has('card')){
     const {mode,key}=checkoutContext(request,url.searchParams.get('mode'));
     const headers={'Content-Type':'text/plain; charset=UTF-8','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff'};
     try {
-      const details=await readOrderCard(mode,url.searchParams.get('card'),new Stripe(key));
+      const details=await readOrderCard(mode,url.searchParams.get('card'),stripeClient(key));
       return new Response(details || 'Card unavailable.',{status:details ? 200 : 404,headers});
     } catch {return new Response('Please try again later.',{status:503,headers});}
   }
@@ -52,21 +86,30 @@ export default async function handler(request) {
 
   // Test vs live mode is decided by the client (which page sent the request).
   // /testing/ sends mode='test' → uses STRIPE_TEST_KEY; otherwise live.
+  if (!body || typeof body !== 'object') return Response.json({ error: 'Invalid cart' }, { status: 400 });
   const { mode, key: stripeKey, origin } = checkoutContext(request, body.mode);
   if (!stripeKey) {
     return Response.json({ error: `Stripe ${mode} mode is not configured on the server.` }, { status: 500 });
   }
-  const stripe = new Stripe(stripeKey, { apiVersion: '2024-11-20.acacia' });
+  const stripe = stripeClient(stripeKey, { apiVersion: '2024-11-20.acacia' });
 
   const items = Array.isArray(body.items) ? body.items : [];
   if (!items.length) {
     return Response.json({ error: 'Cart is empty' }, { status: 400 });
+  }
+  if (items.some(item => !item || typeof item.id !== 'string')) {
+    return Response.json({ error: 'Invalid product' }, { status: 400 });
   }
 
   try {
     loadCatalog();
   } catch (e) {
     return Response.json({ error: 'Catalog data missing on server' }, { status: 500 });
+  }
+  let products = PRODUCTS;
+  {
+    try { products = withPublishedProducts(await listPublished(request)); }
+    catch { return Response.json({ error: 'Current inventory is temporarily unavailable.' }, { status: 503 }); }
   }
 
   // Validate + build line_items from server-side catalog.
@@ -75,6 +118,10 @@ export default async function handler(request) {
   const line_items = [];
   const cartManifest = [];
   const seenOriginals = new Set();
+  const countedUnits = {};
+  let limits;
+  try { limits = stockLimits(products); }
+  catch { return Response.json({ error: 'Catalog stock is unavailable.' }, { status: 503 }); }
   for (const item of items) {
     const productId = String(item.id);
     const variantName = (item.variantName || '').toString();
@@ -83,7 +130,7 @@ export default async function handler(request) {
       return Response.json({ error: 'Invalid item quantity.' }, { status: 400 });
     }
 
-    const product = PRODUCTS.find(p => String(p.id) === productId);
+    const product = products.find(p => p.id === productId);
     if (!product) {
       return Response.json({ error: `Unknown product id ${productId}` }, { status: 400 });
     }
@@ -95,10 +142,26 @@ export default async function handler(request) {
     let unitAmount;           // cents
     let displayName = product.name;
 
-    cartManifest.push({ id: productId, v: variantName, q: qty });
+    const line = { id: productId, v: variantName, q: qty };
+    if (Object.hasOwn(limits, productId)) {
+      countedUnits[productId] = (countedUnits[productId] ?? 0) + qty;
+      if (countedUnits[productId] > limits[productId]) {
+        return Response.json({ error: 'The requested quantity exceeds stock.' }, { status: 409 });
+      }
+      line.s = 1;
+    }
+    cartManifest.push(line);
 
-    if (variantName) {
-      const variants = VARIANTS[productId] || [];
+    const pieceVariation = product.variations?.find(v => v.label === variantName);
+    if (product.variations) {
+      if (!pieceVariation) return Response.json({error:'Select a valid piece.'},{status:400});
+      const key = productId + ':' + variantName;
+      countedUnits[key] = (countedUnits[key] || 0) + qty;
+      if (countedUnits[key] > limits[key]) return Response.json({error:'That piece is unavailable in the requested quantity.'},{status:409});
+      unitAmount = Math.round((pieceVariation.price ?? product.price) * 100);
+      displayName += ' — Piece ' + variantName;
+    } else if (variantName) {
+      const variants = Object.hasOwn(VARIANTS, productId) ? VARIANTS[productId] : [];
       const variant = variants.find(v => v.n === variantName);
       if (!variant) {
         return Response.json({ error: `Unknown variant "${variantName}" for product ${productId}` }, { status: 400 });
@@ -122,9 +185,11 @@ export default async function handler(request) {
       quantity: qty,
       price_data: {
         currency: 'usd',
+        tax_behavior: 'exclusive',
         product_data: {
+          tax_code: 'txcd_99999999',
           name: displayName,
-          images: product.image ? [new URL(product.image, origin).href] : [],
+          images: product.image ? [new URL(pieceVariation?.image || product.image, origin).href] : [],
         },
         unit_amount: unitAmount,
       },
@@ -133,22 +198,32 @@ export default async function handler(request) {
 
   // Stripe metadata caps each value at 500 chars. Compact manifest fits
   // ~20 line items in 500B; chunk if your catalog ever exceeds that.
+  const bundle=crystalBundlePricing(items.map((item,i)=>({...item,qty:line_items[i].quantity,cents:line_items[i].price_data.unit_amount})));
+  const pricedLines=line_items.flatMap((line,i)=>{
+    const discounted=bundle.quantities[i];
+    if(!discounted)return [line];
+    const price=line.price_data;
+    const pairedLine={quantity:discounted,price_data:{...price,unit_amount:price.unit_amount-bundle.perUnit[i],
+      product_data:{...price.product_data,name:price.product_data.name+' (5% off bundled kit)'}}};
+    return discounted===line.quantity?[pairedLine]:[pairedLine,{...line,quantity:line.quantity-discounted}];
+  });
   const cartJson = JSON.stringify(cartManifest);
   // Return to wherever the buyer came from — keep test mode buyers on /testing/.
   const returnPath = mode === 'test' ? '/testing/' : '/';
 
   const sessionParams = {
     mode: 'payment',
-    line_items,
+    line_items: pricedLines,
     success_url: `${origin}${returnPath}?checkout=success`,
     cancel_url: `${origin}${returnPath}?checkout=cancel`,
     shipping_options: [{ shipping_rate_data: {
+      tax_behavior: 'exclusive', tax_code: 'txcd_92010001',
       display_name: 'Flat-rate shipping', type: 'fixed_amount',
       fixed_amount: { amount: 1000, currency: 'usd' },
     } }],
     shipping_address_collection: { allowed_countries: ['US', 'CA'] },
     phone_number_collection: { enabled: false },
-    automatic_tax: { enabled: false },
+    automatic_tax: { enabled: await californiaTaxReady(stripe) },
   };
   if (cartJson.length <= 500) {
     sessionParams.metadata = { cart: cartJson };
@@ -162,6 +237,11 @@ export default async function handler(request) {
   let cards;
   try { cards=selectedCards(items); } catch {return Response.json({error:"Please select your Crystal Therapy recommendation again."},{status:400});}
   let session;
+  const counted = Object.keys(countedUnits).length > 0;
+  if (counted) {
+    sessionParams.expires_at = Math.floor(Date.now() / 1000) + 32 * 60;
+    sessionParams.metadata.stock_hold = '1';
+  }
   try {
     if(cards.length){
       const id=await saveCards(mode,cards);
@@ -175,8 +255,17 @@ export default async function handler(request) {
     session = body.giftCode
       ? await redeem(cardStore(mode), stripe, body.giftCode, sessionParams)
       : await stripe.checkout.sessions.create(sessionParams);
+    if (counted) {
+      await reserveStock(inventoryStore(mode), stripe, limits, countedUnits, session.id, Boolean(body.giftCode));
+    }
     if(cards.length && session.id)await bindCards(mode,sessionParams.metadata.therapy_cards,session.id);
   } catch (err) {
+    if (counted && session?.id && !session.reused) {
+      // Never return a payable session that wasn't successfully reserved.
+      try { await stripe.checkout.sessions.expire(session.id); }
+      catch { /* A completed or already-expired session cannot be expired. */ }
+    }
+    if (err instanceof StockError) return Response.json({ error: err.message }, { status: 409 });
     if (!(err instanceof GiftError)) console.error('Checkout unavailable', err.name, err.code || '');
     return Response.json({ error: err instanceof GiftError ? err.message : 'Checkout is temporarily unavailable. Please try again.' },
       { status: err instanceof GiftError ? err.status : 503 });

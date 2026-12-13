@@ -9,5 +9,11 @@ scraper/.chrome-profile/
 scraper/progress.json
 scraper/diagnose-output.txt
 box-dashboard/dashboard.bundle.js
+admin/inventory/inventory.bundle.js
+admin/inventory/inventory.bundle.js.LEGAL.txt
 box-dashboard/dashboard.bundle.js.LEGAL.txt
 /dist/
+
+.claude/
+*.pem
+*.key

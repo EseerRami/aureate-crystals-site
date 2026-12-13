@@ -21,6 +21,7 @@ import {deliverCards} from '../lib/therapy-orders.mjs';
 
 import Stripe from 'stripe';
 import { cardStore } from '../lib/card-store.mjs';
+import { settleStock, stockStore } from '../lib/stock.mjs';
 import giftCards from '../lib/gift-cards.js';
 const { settleOrder } = giftCards;
 
@@ -118,7 +119,7 @@ export default async function handler(request) {
 
   const stripeKey = process.env.STRIPE_SECRET_KEY;
   const whSecret  = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!stripeKey || !whSecret || !REPO || !TOKEN) {
+  if (!stripeKey || !whSecret) {
     console.error('[webhook] missing required env vars');
     return new Response('Webhook misconfigured', { status: 500 });
   }
@@ -139,12 +140,18 @@ export default async function handler(request) {
     return new Response(`Bad signature: ${e.message}`, { status: 400 });
   }
 
-  if (!['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(stripeEvent.type)) {
+  if (!['checkout.session.completed', 'checkout.session.async_payment_succeeded',
+    'checkout.session.async_payment_failed', 'checkout.session.expired'].includes(stripeEvent.type)) {
     return new Response('ignored', { status: 200 });
   }
 
   const session = stripeEvent.data.object;
-  if (!session.livemode || !['paid', 'no_payment_required'].includes(session.payment_status)) {
+  if (!session.livemode) return new Response('ignored', { status: 200 });
+  if (session.metadata?.stock_hold === '1') {
+    try { await settleStock(stockStore('live'), session, stripeEvent.type); }
+    catch { return new Response('Inventory settlement pending', { status: 500 }); }
+  }
+  if (!['paid', 'no_payment_required'].includes(session.payment_status)) {
     return new Response('ignored', { status: 200 });
   }
   if (session.metadata?.gift_purchase) return new Response('gift card funded', { status: 200 });
@@ -163,7 +170,8 @@ export default async function handler(request) {
   // the GitHub API. A handful of items per checkout is normal.
   for (const item of cart) {
     try {
-      if (item.id === 'therapy-cleansing-kit') continue;
+      if (item.id === 'therapy-cleansing-kit' || (item.s === 1 && session.metadata.stock_hold === '1')) continue;
+      if (!REPO || !TOKEN) return new Response('GitHub inventory sync is not configured', { status: 500 });
       await markUnavailable(String(item.id), item.v || '');
     } catch (e) {
       console.error('[webhook] failed to mark item', item, e.message);

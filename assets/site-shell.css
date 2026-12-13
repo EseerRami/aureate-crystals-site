@@ -19,3 +19,5 @@ h1,h2,h3,.product-name,.feature-copy h1{font-family:var(--title-font);font-style
 .shop-footer{display:block;font:16px/1.4 Georgia,serif;letter-spacing:normal}
 #entry textarea{margin-bottom:18px}
 @media(max-width:700px){.object-feature{margin-top:18px}.shop-footer{padding:22px 5%}}
+
+#nav .nav-links.open{width:min(390px,92vw);max-height:calc(100dvh - 65px);height:calc(100dvh - 65px);overscroll-behavior:contain;padding:8px 22px 28px}#nav .nav-links>a,#nav .nav-links>details{border-bottom:1px solid #ddd4c5}#nav .nav-links summary{display:block;list-style:none;padding:15px 0}#nav .nav-links summary::-webkit-details-marker{display:none}#nav .nav-links summary::after{content:'+';float:right}#nav .nav-links details[open]>summary::after{content:'−'}#nav .nav-links a{padding:12px 0}

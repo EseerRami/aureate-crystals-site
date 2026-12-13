@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /audit/
+Disallow: /box-dashboard/
+Disallow: /testing/
+
+Sitemap: https://aureatecrystals.com/sitemap.xml
+Sitemap: https://aureatecrystals.com/.netlify/functions/published-catalog?format=sitemap

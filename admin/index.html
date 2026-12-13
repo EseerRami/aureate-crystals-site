@@ -7,18 +7,40 @@
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <!-- Netlify Identity (auth) -->
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-</head>
+<style>
+    @media (max-width: 800px) {
+      html.editing nav[aria-label="Seller tools"] { display:none !important }
+      [class*="ToolbarContainer"] { min-width:0 !important; max-width:100vw }
+      [class*="ToolbarSectionMain"] { min-width:0; padding:0 4px !important; flex:1 1 auto !important }
+      [class*="ToolbarSectionBackLink"] { padding:0 8px !important }
+      [class*="BackCollection"], [class*="BackStatus"] { display:none }
+      [class*="BackArrow"] {margin-right:0 !important}
+      [class*="EditorContainer"], [class*="StyledSplitPane"], .Pane1 { min-width:0 !important; max-width:100vw }
+      .Pane1 { width:100% !important; flex:1 1 100% !important }
+      [class*="ControlPaneContainer"] { width:100%; box-sizing:border-box; padding-inline:.75rem }
+    }
+  </style>
+  <script>
+    function markEditor(){ document.documentElement.classList.toggle('editing',/\/(entries|new)(\/|$)/.test(location.hash)); }
+    markEditor();window.addEventListener('hashchange',markEditor);
+  </script></head>
 <body>
-  <a href="/box-dashboard/" style="position:fixed;right:1rem;bottom:1rem;z-index:10000;background:#28211b;color:#fff;padding:.6rem 1rem;border-radius:.4rem;font:16px system-ui">Box dashboard</a>
+  <nav aria-label="Seller tools" style="position:fixed;right:1rem;bottom:1rem;z-index:10000;display:flex;gap:.5rem;flex-wrap:wrap;font:16px system-ui">
+    <a href="/admin/inventory/products/" style="background:#493816;color:white;padding:.7rem 1rem;border-radius:.4rem">All products</a>
+    <a href="/box-dashboard/" style="background:#28211b;color:white;padding:.7rem 1rem;border-radius:.4rem">Box dashboard</a>
+  </nav>
   <!-- Decap CMS -->
+  <script>window.CMS_MANUAL_INIT=true;</script>
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script src="/admin/main-gallery.js"></script>
+  <script>CMS.init();</script>
   <script>
     // After login, force a token refresh and reload so Decap sees Identity.
     if (window.netlifyIdentity) {
       window.netlifyIdentity.on("init", user => {
         if (!user) {
           window.netlifyIdentity.on("login", () => {
-            document.location.href = "/admin/";
+            document.location.reload();
           });
         }
       });

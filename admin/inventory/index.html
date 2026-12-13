@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Add a listing · Aureate Crystals</title>
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/assets/brand-type.css">
+  <link rel="stylesheet" href="/admin/inventory/inventory.css">
+  <script defer src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/"><img src="/assets/logo.png" alt="">Aureate Crystals</a>
+    <a href="/" class="shop-link">View shop <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section id="gate" class="gate panel">
+      <h1>Seller sign-in</h1>
+      <p id="gate-message" role="status">Checking your seller account…</p>
+      <div class="row" id="gate-actions" hidden>
+        <button id="sign-in" type="button" class="primary">Sign in to Aureate</button>
+        <button id="check-session" type="button" class="plain" hidden>Retry access check</button>
+        <button id="switch-user" type="button" class="plain" hidden>Switch account</button>
+      </div>
+      <noscript>Enable JavaScript to open the inventory editor.</noscript>
+    </section>
+
+    <div id="studio" hidden>
+      <div class="page-heading">
+        <h1 id="page-title">Add a listing</h1>
+        <div class="account"><span id="account-email"></span><button id="sign-out" type="button" class="plain">Sign out</button></div>
+      </div>
+      <p><a class="action" href="products/">All products</a> <a class="action" href="products/#drafts">Drafts</a> <a class="action" href="orders/">Orders</a></p>
+      <p id="save-notice" class="muted" role="status" hidden></p>
+      <form id="editor" novalidate>
+        <fieldset id="edit-fields">
+          <section class="panel">
+            <h2>Photos</h2>
+            <p class="hint">The first photo is the cover. Add up to 100 photos of the item.</p>
+            <label id="drop-zone" class="upload">
+              <span class="upload-icon" aria-hidden="true">＋</span>
+              <span><strong>Add photos</strong><small>Choose from your device or drop photos here</small></span>
+              <input id="photos" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" aria-label="Add product photos">
+            </label>
+            <div id="photo-manager" hidden>
+              <div id="photo-list" class="photo-list" role="group" aria-label="Listing photos"></div>
+              <div class="photo-tools">
+                <span id="photo-position" class="muted"></span>
+                <div class="row compact">
+                  <button id="cover" type="button">Set as cover</button>
+                  <button id="earlier" type="button" aria-label="Move selected photo earlier">← Earlier</button>
+                  <button id="later" type="button" aria-label="Move selected photo later">Later →</button>
+                  <button id="remove" type="button" class="plain">Remove</button>
+                </div>
+              </div>
+            </div>
+            <p id="photo-notice" class="hint" aria-live="polite" hidden></p>
+          </section>
+          <section class="panel">
+            <h2>Item details</h2>
+            <label for="name">Item name <span class="optional">Can be generated</span></label>
+            <input id="name" maxlength="140" autocomplete="off" placeholder="e.g. Sunset labradorite freeform">
+            <label for="notes">Notes about the item <span class="optional">Optional</span></label>
+            <textarea id="notes" rows="3" maxlength="1500" placeholder="Stone, shape, origin, measurements, or details you want in the listing"></textarea>
+            <div class="two-fields">
+              <div><label for="price">Price (USD)</label><input id="price" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00"></div>
+              <div><label for="stock">Quantity</label><input id="stock" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
+            </div>
+            <label class="variation-toggle"><input type="checkbox" id="has-variations"> Sell lettered variations</label>
+            <section id="variation-editor" hidden>
+              <label for="last-letter">Last letter</label>
+              <select id="last-letter"></select>
+              <p class="hint">Enter a price for each piece. The lowest becomes the listing’s starting price. Select up to four photos at once for each letter. The first photo is its cover.</p>
+              <div id="variation-rows"></div>
+            </section>
+            <div id="generate-row" class="row form-actions">
+              <button id="generate" type="button" class="primary">Generate description</button>
+              <button id="manual" type="button" class="secondary">Write it myself</button>
+            </div>
+          </section>
+          <section id="details-panel" class="panel" hidden aria-labelledby="listing-details">
+            <h2 id="listing-details" tabindex="-1">Listing details</h2>
+            <label for="description">Product description</label>
+            <textarea id="description" rows="6" maxlength="6000"></textarea>
+            <div class="pick">
+              <label for="category">Shop categories</label><select id="category"></select>
+              <div id="category-chips" class="chips" aria-label="Selected categories"></div>
+            </div>
+            <fieldset><legend>Collections (optional)</legend><p class="hint">Check every collection this listing belongs in.</p><div id="collection-checks"></div></fieldset>
+            <h3>Traditional crystal associations</h3>
+            <div class="two-fields">
+              <div class="pick"><label for="chakra">Chakras</label><select id="chakra"></select><div id="chakra-chips" class="chips" aria-label="Selected chakras"></div></div>
+              <div class="pick"><label for="zodiac">Zodiac signs</label><select id="zodiac"></select><div id="zodiac-chips" class="chips" aria-label="Selected zodiac signs"></div></div>
+            </div>
+            <label for="keywords">Three keywords</label>
+            <input id="keywords" maxlength="150" placeholder="Calm, Communication, Clarity" aria-describedby="keyword-help">
+            <p class="hint field-help" id="keyword-help">Separate each keyword with a comma.</p>
+            <div class="row form-actions"><button type="button" id="review" class="primary">Review listing</button></div>
+          </section>
+        </fieldset>
+      </form>
+      <section id="confirmation" class="panel" hidden>
+        <div class="review-grid"><img id="review-cover" class="review-cover" alt="Listing cover">
+          <div><h2 id="review-name"></h2><p id="review-price" class="amount"></p><p id="review-quantity" class="hint"></p></div>
+        </div>
+        <p class="description" id="review-description"></p>
+        <dl class="review-facts" id="review-facts"></dl>
+        <div class="row form-actions">
+          <button id="save-draft" type="button">Save as draft</button>
+          <button id="publish" type="button" class="primary">Publish listing</button>
+          <button id="edit" type="button" class="secondary">Edit listing</button>
+        </div>
+      </section>
+      <section id="done" class="panel" hidden>
+        <h2>Listing published</h2>
+        <p id="done-name"></p>
+        <a id="public-link" class="live-link" target="_blank" rel="noopener"></a>
+        <div class="row form-actions"><button id="new" type="button" class="primary">Add another listing</button></div>
+      </section>
+      <p id="status" class="status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+    </div>
+  </main>
+  <script type="module" src="/admin/inventory/inventory.bundle.js?v=46c364ef9838"></script>
+</body>
+</html>

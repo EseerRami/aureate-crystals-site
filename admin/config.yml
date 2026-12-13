@@ -29,8 +29,10 @@ collections:
     # Filename auto-derived from product name (e.g. "Rose Quartz Heart" →
     # rose-quartz-heart.json). No manual ID picking — collisions impossible.
     slug: '{{slug}}'
+    editor:
+      preview: false
     identifier_field: name
-    summary: '{{fields.name}} — ${{fields.price}}{{#if fields.available}}{{else}} · SOLD{{/if}}'
+    summary: '{{fields.name}} — ${{fields.price}}'
     sortable_fields: [name, price, created]
     fields:
       - label: Name
@@ -40,9 +42,18 @@ collections:
 
       - label: Available for purchase
         name: available
-        widget: boolean
+        widget: hidden
         default: true
-        hint: 'Auto-flips to false after a Stripe sale. Toggle back on to re-list.'
+        hint: 'Switch off to remove this listing from the shop.'
+
+      - label: Total units supplied
+        name: stock
+        widget: number
+        value_type: int
+        required: false
+        min: 0
+        step: 1
+        hint: 'Enter the starting quantity. When restocking, add new units to this total. Checkout deducts sales and holds automatically. Leave blank for products without quantity tracking.'
 
       - label: Intuitively chosen for Crystal Therapy
         name: crystalTherapy
@@ -72,17 +83,9 @@ collections:
         min: 0
         step: 0.01
 
-      - label: Main image
-        name: image
-        widget: image
-        required: false
-        hint: 'Square image works best. Drop a file or click to upload.'
-
-      - label: Additional photos
-        name: photos
-        widget: list
-        required: false
-        field: { label: Photo, name: photo, widget: image }
+      - { name: image, widget: hidden, required: false }
+      - { name: photos, widget: hidden, required: false }
+      - { label: Main listing photos, name: mainPhotoSelection, widget: main-gallery, required: false }
 
       - label: Description
         name: description
@@ -99,6 +102,7 @@ collections:
           - { label: Crystal Type, value: crystal-type }
           - { label: Crystal Type / Polished, value: crystal-type/polished }
           - { label: Polished / Bumblebee Jasper, value: crystal-type/polished/bumblebee-jasper }
+          - { label: Polished / Pyrite, value: crystal-type/polished/pyrite }
           - { label: Crystal Type / Specimen, value: crystal-type/specimen }
           - { label: Specimen / Black Tourmaline, value: crystal-type/specimen/black-tourmaline }
           - { label: Specimen / Quartz, value: crystal-type/specimen/quartz }
@@ -149,7 +153,7 @@ collections:
         name: variants
         widget: list
         required: false
-        summary: '{{fields.name}} — ${{fields.price}}{{#if fields.available}}{{else}} (sold out){{/if}}'
+        summary: '{{fields.name}} — ${{fields.price}}'
         fields:
           - { label: Variant name, name: name, widget: string }
           - { label: Price (USD), name: price, widget: number, value_type: float, min: 0, step: 0.01 }
