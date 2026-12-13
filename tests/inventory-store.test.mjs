@@ -131,3 +131,18 @@ test('published data persists across production deploys and is isolated from pre
   assert.notEqual(inventoryStoreName(production, { CONTEXT: 'deploy-preview' }), inventoryStoreName(production, {}));
   assert.equal(inventoryStoreName(preview, { DEPLOY_ID: 'first' }), inventoryStoreName(preview, { DEPLOY_ID: 'second' }));
 });
+
+test('sale and imperfect flags survive review and publication alongside existing categories',async()=>{
+  const f=fixture(),draftId=randomUUID();
+  const photo=await (await f.upload(draftId,0)).json();
+  const categories=['crystal-type/polished','jewelry','sale','sale/imperfects'];
+  const body={draftId,product:{...product,categories},photos:[photo]};
+  for(const step of ['review','publish']){
+    const response=await f.submit(body,step);
+    assert.equal(response.status,200);
+    const saved=await response.json();
+    assert.deepEqual(saved.product.categories,categories);
+    assert.equal(saved.product.price,product.price);
+    assert.equal(saved.product.stock,product.stock);
+  }
+});

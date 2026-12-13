@@ -118,6 +118,7 @@ collections:
           - { label: Jewelry / Bracelets, value: jewelry/bracelets }
           - { label: Cleansing, value: cleansing }
           - { label: Sale, value: sale }
+          - { label: Sale / Imperfects, value: sale/imperfects }
           - { label: Wholesale, value: wholesale }
 
       - label: Chakras

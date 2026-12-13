@@ -1,3 +1,4 @@
+import { isSale, saleFields } from './sale.mjs';
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>Object.assign(document.createElement(tag),text===undefined?{}:{textContent:text});
 const origin='https://aureatecrystals.com';
@@ -106,7 +107,10 @@ function editProduct(original){
  }
  if(p.variations?.length){form.append(make('h2','Lettered pieces'));for(const v of p.variations){const group=make('details');group.className='variation';group.append(make('summary','Piece '+v.label));form.append(group);amounts(group,v);photos(group,[v.image,...(v.extraImages||[])],4,urls=>{v.image=urls[0];v.extraImages=urls.slice(1)})}}else amounts(form,p);
  photos(form,[p.image,...(p.photos||[])],10,urls=>{p.image=urls[0];p.photos=urls.slice(1)});
- checks(form,'Categories and collections',[...options.categories,...options.collections],p.categories,v=>p.categories=v);
+ p.categories ??= [];
+ checks(form,'Categories and collections',options.categories.filter(o=>!isSale(o.value)),
+   p.categories.filter(v=>!isSale(v)),v=>p.categories=[...v,...p.categories.filter(isSale)]);
+ form.append(saleFields(()=>p.categories,v=>p.categories=v));
  checks(form,'Chakras',options.chakras,p.chakra.map(v=>v.toLowerCase().replaceAll(' ','-')),v=>p.chakra=v);checks(form,'Zodiac signs',options.zodiac,p.zodiac,v=>p.zodiac=v);
  field(form,'Three keywords, separated by commas',(p.properties||[]).join(', '),v=>p.properties=v.split(',').map(x=>x.trim()).filter(Boolean));
  const submit=make('button','Save changes');submit.className='primary';submit.type='submit';form.append(submit);

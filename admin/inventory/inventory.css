@@ -82,3 +82,10 @@ input::placeholder, textarea::placeholder { color:#756c60; }
 }
 
 #collection-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:3px 14px}#collection-checks label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:normal}#collection-checks input{width:20px;height:20px;margin:0}
+
+.sale-fields { margin:18px 0 0; padding:6px 14px 12px; border:1px solid var(--border); border-radius:10px; background:#faf5eb; }
+.sale-fields legend { padding:0 6px; font-weight:600; color:var(--gold); }
+.sale-fields > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(118px,100%),1fr)); gap:0 12px; }
+.sale-fields label { display:flex; align-items:center; gap:9px; min-height:44px; margin:0; font-weight:400; cursor:pointer; }
+.sale-fields input[type=checkbox] { flex:0 0 20px; width:20px; height:20px; min-height:20px; margin:0; padding:0; accent-color:var(--gold); }
+.sale-fields .hint { margin:3px 0 0; }

@@ -22,9 +22,10 @@
     {"value":"accessories","label":"Accessories"},
     {"value":"mystery-boxes","label":"Mystery Boxes"},
     {"value":"sale","label":"Sale"},
+    {"value":"sale/imperfects","label":"Sale / Imperfects"},
     {"value":"wholesale","label":"Wholesale"}
   ],
-  "collections": ["statement-pieces","jewelry","home-decor","accessories","cleansing","mystery-boxes"],
+  "collections": ["statement-pieces","jewelry","home-decor","accessories","cleansing","mystery-boxes","sale","sale/imperfects"],
   "chakras": ["root","sacral","solar-plexus","heart","throat","third-eye","crown","all"],
   "zodiac": ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"]
 }

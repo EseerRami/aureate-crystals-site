@@ -1,3 +1,4 @@
+import { isSale, saleFields } from './products/sale.mjs';
 import { analysisPhoto, localPhoto } from './photos.mjs';
 import { readDraft, writeDraft } from './drafts.mjs';
 
@@ -79,9 +80,15 @@ function optionsFor(id) {
 }
 function populatePickers() {
   const collections=taxonomy.collections || [];
+  const standardCollections=collections.filter(key=>!isSale(key));
   const checks=el('collection-checks');
   checks.replaceChildren();
-  for(const key of collections){
+  el('sale-options').replaceChildren(saleFields(
+    () => draft.categories,
+    categories => { draft.categories = categories; queueSave(); }
+  ));
+  for(const key of standardCollections){
+
     const label=document.createElement('label');
     const box=document.createElement('input');
     box.type='checkbox';
@@ -90,7 +97,7 @@ function populatePickers() {
     box.onchange=()=>{
       draft.categories=box.checked ? [...new Set([...draft.categories,key])] : draft.categories.filter(value=>!inCollection(value));
       populatePickers();
-      checks.querySelectorAll('input')[collections.indexOf(key)].focus();
+      checks.querySelectorAll('input')[standardCollections.indexOf(key)].focus();
       queueSave();
     };
     const title=optionsFor('category').find(option=>option.value===key)?.label || pretty(key);
@@ -369,7 +376,8 @@ function useSuggestion(suggestion, source) {
   for (const [id,picker] of Object.entries(pickers)) {
     const allowed = new Set(optionsFor(id).map(option=>option.value));
     const keep=id==='category' ? draft.categories.filter(value=>taxonomy.collections?.some(key=>value===key || value.startsWith(key+'/'))) : [];
-    draft[picker.field]=[...new Set([...keep,...(suggestion[picker.field] || [])])].filter(value=>allowed.has(value));
+    const suggestions=(suggestion[picker.field] || []).filter(value=>id!=='category' || !isSale(value));
+    draft[picker.field]=[...new Set([...keep,...suggestions])].filter(value=>allowed.has(value));
   }
   draft.details=true;
   for (const id of ['name','description','keywords']) el(id).value=draft[id];
@@ -511,7 +519,7 @@ async function checkSession() {
       const access=await api(adminEndpoint);
       if (access.authorized!==true) throw Error('This account does not have inventory access.');
       if (!taxonomy) {
-        const response=await fetch('/admin/inventory/options.json');
+        const response=await fetch('/admin/inventory/options.json',{cache:'no-cache'});
         if (!response.ok) throw Error('The shop categories could not load. Please check sign-in again.');
         taxonomy=await response.json();
         if (!Array.isArray(taxonomy.categories) || !Array.isArray(taxonomy.chakras) || !Array.isArray(taxonomy.zodiac)) {
