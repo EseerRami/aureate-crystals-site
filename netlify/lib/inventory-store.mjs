@@ -190,11 +190,23 @@ export function listingResult(product) {
   return { product, url: `/pieces/${product.id}/` };
 }
 
-function existingPublication(records, id, draft, fingerprint) {
+export function parseItemNumber(value) {
+  if (value == null || (typeof value === 'string' && !value.trim())) return '';
+  return plainText(value, 'an item number of up to 64 characters', 64);
+}
+
+export function checkItemNumber(records, number, exceptId) {
+  if (!number) return;
+  const match = records.find(r => r.product.id !== exceptId && r.itemNumber?.toLowerCase() === number.toLowerCase());
+  if (match) throw fail(409, 'Item number already used by “' + match.product.name + '”. Edit that listing or choose a different number.');
+}
+
+function existingPublication(records, id, draft, fingerprint, number) {
   const sameDraft = records.find(record => record.draft === draft);
   if (sameDraft && sameDraft.fingerprint === fingerprint) return sameDraft.product;
   if (sameDraft) throw fail(409, 'This draft has already published a different listing.');
-  if (records.some(record => record.product.id === id)) throw fail(409, 'A listing with this URL already exists.');
+  checkItemNumber(records, number);
+  if (records.some(record => record.product.id === id)) throw fail(409, 'This name is already in use. For a different piece, add a unique item number or change the name.');
   return null;
 }
 
@@ -218,29 +230,37 @@ export async function processListing(store, body, staticIds = staticProductIds) 
     fields.price = Math.min(...fields.variations.map(v=>v.price ?? fields.price));
     if (fields.variations.reduce((sum, v) => sum + v.stock, 0) !== fields.stock) throw fail(400, 'Variation quantities must match total stock.');
   }
-  const fingerprint = sha(JSON.stringify([fields, images]));
+  const number = parseItemNumber(product.itemNumber);
+  const reserved = await staticIds();
+  const reviewing = action === 'review';
+  const recordsForReview = reviewing ? (await store.get(catalogKey, {type:'json'}) ?? []) : [];
+  const review = reviewing ? null : await store.get('reviews/' + draft, {type:'json'});
+  // Keep numbers private. A second piece with the same name gets an unrelated URL suffix.
+  const needsSuffix = reviewing
+    ? reserved.includes(fields.id) || recordsForReview.some(r => r.product.id === fields.id && r.draft !== draft)
+    : review?.suffix;
+  const suffix = Boolean(number && needsSuffix);
+  if (suffix) fields.id = fields.id.slice(0, 87).replace(/-+$/, '') + '-' + sha(draft).slice(0, 12);
+  const fingerprint = sha(JSON.stringify(number ? [fields, images, number] : [fields, images]));
   const urls = images.map(photo => publicPhotoUrl(fields.id, photo));
   const listing = { ...fields, image: urls[0], photos: urls.slice(1) };
-  const reserved = await staticIds();
-  if (reserved.includes(fields.id)) throw fail(409, 'An existing catalog listing uses this URL. Choose another name.');
+  if (reserved.includes(fields.id)) throw fail(409, 'An existing catalog listing uses this URL. Add a unique item number or choose another name.');
   if (action === 'review') {
-    const records = await store.get(catalogKey, { type: 'json' }) ?? [];
-    const existing = existingPublication(records, fields.id, draft, fingerprint);
+    const existing = existingPublication(recordsForReview, fields.id, draft, fingerprint, number);
     if (existing) return listingResult(existing);
-    await store.setJSON('reviews/' + draft, { fingerprint });
+    await store.setJSON('reviews/' + draft, { fingerprint, suffix });
     return listingResult(listing);
   }
-  const review = await store.get('reviews/' + draft, { type: 'json' });
   if (review?.fingerprint !== fingerprint) throw fail(409, 'Review these listing details and photos before publishing.');
   // All photos are immutable. This single conditional write makes the complete
   // listing and only its selected photos visible together, including after retries.
   for (let attempt = 0; attempt < 8; attempt++) {
     const current = await store.getWithMetadata(catalogKey, { type: 'json' });
     const records = current?.data ?? [];
-    const existing = existingPublication(records, fields.id, draft, fingerprint);
+    const existing = existingPublication(records, fields.id, draft, fingerprint, number);
     if (existing) return listingResult(existing);
     const published = { ...listing, available:body.saveAsDraft!==true, created: new Date().toISOString() };
-    const record = { draft, fingerprint, product: published, images };
+    const record = { draft, fingerprint, product: published, images, ...(number ? {itemNumber:number} : {}) };
     const condition = current ? { onlyIfMatch: current.etag } : { onlyIfNew: true };
     if ((await store.setJSON(catalogKey, [...records, record], condition)).modified) return listingResult(published);
   }

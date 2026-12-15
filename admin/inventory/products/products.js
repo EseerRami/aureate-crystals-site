@@ -43,11 +43,11 @@ async function saveProduct(p,version){
 }
 function showList(){
  const query=$('search').value.trim().toLowerCase();
- const matches=catalog.filter(p=>(view==='all'||(view==='draft')===(p.available===false))&&(p.name+' '+p.id.replaceAll('-',' ')).toLowerCase().includes(query)).sort((a,b)=>a.name.localeCompare(b.name));
+ const matches=catalog.filter(p=>(view==='all'||(view==='draft')===(p.available===false))&&(p.name+' '+(p.itemNumber||'')+' '+p.id.replaceAll('-',' ')).toLowerCase().includes(query)).sort((a,b)=>a.name.localeCompare(b.name));
  $('count').textContent=matches.length+' of '+catalog.length+' products';$('rows').replaceChildren();
  for(const p of matches){
  const btn=make('button');btn.className='product';btn.type='button';const img=make('img');img.src=imageUrl(p.image);img.alt='';img.loading='lazy';
- const info=make('span',p.name);info.append(make('small',(p.variations?.length?'From ':'')+'$'+Number(p.price).toFixed(2)+' · '+availability(p)));
+ const info=make('span',p.name);if(p.itemNumber)info.append(make('small','Item #'+p.itemNumber));info.append(make('small',(p.variations?.length?'From ':'')+'$'+Number(p.price).toFixed(2)+' · '+availability(p)));
  btn.append(img,info,make('b','Edit'));btn.onclick=()=>editProduct(p);$('rows').append(btn);}
  $('detail').hidden=true;$('list').hidden=false;
 }
@@ -87,7 +87,23 @@ function editProduct(original){
    delete liveStock[p.id];await refreshStock().catch(()=>{});catalog[catalog.findIndex(item=>item.id===p.id)]=updated;showList();$('message').textContent=p.name+(updated.available?' is published.':' was moved to Drafts.');
  }
  field(form,'Product name',p.name,v=>p.name=v.trim()).required=true;
- field(form,'Description',p.description,v=>p.description=v,'textarea');
+ const number=field(form,'Item number (optional, private)',p.itemNumber||'',v=>p.itemNumber=v.trim());
+ Object.assign(number,{maxLength:64,autocomplete:'off',spellcheck:false,placeholder:'e.g. 1151'});
+ const description=field(form,'Description',p.description,v=>p.description=v,'textarea');
+ const match=p.description?.match(/\n\s*([A-Za-z0-9_-]{1,64})[ \t]+item number\s*$/i);
+ if(match && !p.itemNumber){
+   const move=make('button','Move '+match[1]+' from description to item number');
+   move.type='button';
+   move.onclick=()=>{
+     if(number.value.trim() || !description.value.endsWith(match[0]))return;
+     number.value=p.itemNumber=match[1];
+     description.value=p.description=description.value.slice(0,-match[0].length).trimEnd();
+     move.remove();number.focus();
+   };
+   const toggle=()=>{move.hidden=!!number.value.trim() || !description.value.endsWith(match[0])};
+   number.addEventListener('input',toggle);description.addEventListener('input',toggle);
+   description.parentElement.before(move);
+ }
  function amounts(parent,obj){const price=field(parent,'Price (USD)',obj.price,v=>obj.price=Number(v),'number');Object.assign(price,{min:'0.01',step:'0.01',required:true});
  const key = obj === p ? p.id : p.id + ':' + obj.label;
  const available = liveStock[key];

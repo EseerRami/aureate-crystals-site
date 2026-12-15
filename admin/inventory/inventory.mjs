@@ -10,7 +10,7 @@ const pickers = {
   chakra: {field:'chakra', options:'chakras', placeholder:'Choose a chakra'},
   zodiac: {field:'zodiac', options:'zodiac', placeholder:'Choose a sign'},
 };
-const textFields = ['name','notes','price','stock','description','keywords'];
+const textFields = ['name','itemNumber','notes','price','stock','description','keywords'];
 let owner, draft, taxonomy, selectedSlot, authCheck, savingTimer, busy = false;
 const identity = window.netlifyIdentity;
 const previewURLs = new Map();
@@ -21,7 +21,7 @@ copyNotice.textContent = 'AI was unavailable. This editable draft was written fr
 el('listing-details').after(copyNotice);
 
 function makeDraft() {
-  return {id:crypto.randomUUID(), name:'', notes:'', price:'', stock:'1',
+  return {id:crypto.randomUUID(), name:'', itemNumber:'', notes:'', price:'', stock:'1',
     description:'', keywords:'', categories:[], chakra:[], zodiac:[],
     photos:[], details:false, stage:'edit', pending:false, reviewed:null, published:null};
 }
@@ -295,6 +295,8 @@ function showStage() {
     const product = draft.reviewed.product;
     el('review-cover').src = imageURL(draft.photos[0]);
     el('review-name').textContent = product.name;
+    el('review-number').hidden = !product.itemNumber;
+    el('review-number').textContent = product.itemNumber ? 'Item number (private) · '+product.itemNumber : '';
     el('review-price').textContent = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(product.price);
     el('review-quantity').textContent = 'Quantity '+product.stock+' · '+draft.photos.length+' '+(draft.photos.length===1?'photo':'photos');
     el('review-description').textContent = product.description;
@@ -309,7 +311,7 @@ function showStage() {
   }
 }
 function refreshFields() {
-  for (const id of textFields) el(id).value = draft[id];
+  for (const id of textFields) el(id).value = draft[id] ?? '';
   populatePickers(); displayPhotos(); showStage();
 }
 function setBusy(active) {
@@ -413,7 +415,7 @@ function validatedProduct() {
   if (!draft.chakra.length || !draft.zodiac.length) throw Error('Choose at least one chakra and one zodiac sign.');
   const properties=draft.keywords.split(',').map(v=>v.trim());
   if (properties.length!==3 || properties.some(v=>!v) || new Set(properties.map(v=>v.toLowerCase())).size!==3) throw Error('Enter exactly three different keywords, separated by commas.');
-  return {name:draft.name.trim(),description:draft.description.trim(),price,stock,...(variations.length?{variations}:{}),
+  return {name:draft.name.trim(),itemNumber:(draft.itemNumber || '').trim(),description:draft.description.trim(),price,stock,...(variations.length?{variations}:{}),
     categories:draft.categories,chakra:draft.chakra,zodiac:draft.zodiac,properties};
 }
 async function retryReviewStep(action,label) {

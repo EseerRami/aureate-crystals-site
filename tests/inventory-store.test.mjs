@@ -146,3 +146,40 @@ test('the standalone Imperfect collection survives review and publication alongs
     assert.equal(saved.product.stock,product.stock);
   }
 });
+
+import {serveEditor} from '../netlify/functions/product-editor.mjs';
+
+test('private numbers distinguish same-name pieces and survive edits without changing the URL',async()=>{
+  const f=fixture();
+  async function prepare(itemNumber){
+    const draftId=randomUUID();
+    const photo=await (await f.upload(draftId,0)).json();
+    return {draftId,photos:[photo],product:{...product,itemNumber}};
+  }
+  const first=await prepare('001151'), second=await prepare('OP-002');
+  for(const body of [first,second]){
+    assert.equal((await f.submit(body,'review')).status,200);
+    const result=await f.submit(body,'publish');
+    assert.equal(result.status,200);
+    assert.equal((await f.submit(body,'publish')).status,200);
+  }
+  const publicRows=await publishedProducts(null,f.store);
+  assert.equal(new Set(publicRows.map(p=>p.id)).size,2);
+  assert.equal(publicRows.some(p=>'itemNumber' in p || p.id.includes('op-002')),false);
+  assert.equal((await f.submit(await prepare('op-002'),'review')).status,409);
+  const edit=(method='GET',body)=>serveEditor(new Request(origin+'/editor',{method,body:JSON.stringify(body)}),async()=>{},()=>f.store);
+  const find=async()=> (await (await edit()).json()).find(p=>p.id==='sunstone-flower');
+  const p=await find();
+  assert.equal(p.itemNumber,'001151');
+  const save=(row,itemNumber)=>edit('POST',{version:row.version,product:{...row,itemNumber}});
+  assert.equal((await save(p,'OP-002')).status,409);
+  assert.equal((await save(p,'1151')).status,200);
+  assert.equal((await save(p,'other')).status,409);
+  const updated=await find();
+  assert.equal(updated.itemNumber,'1151');
+  assert.equal((await edit('PATCH',{id:p.id,version:updated.version,available:false})).status,200);
+  assert.equal((await find()).itemNumber,'1151');
+  assert.equal((await save(await find(),'')).status,200);
+  assert.equal((await find()).itemNumber,undefined);
+  assert.equal((await publishedProducts(null,f.store)).some(row=>'itemNumber' in row),false);
+});

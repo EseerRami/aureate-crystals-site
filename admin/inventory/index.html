@@ -62,6 +62,8 @@
             <h2>Item details</h2>
             <label for="name">Item name <span class="optional">Can be generated</span></label>
             <input id="name" maxlength="140" autocomplete="off" placeholder="e.g. Sunset labradorite freeform">
+            <label for="itemNumber">Item number <span class="optional">Optional · Private</span></label>
+            <input id="itemNumber" type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="e.g. 1151">
             <label for="notes">Notes about the item <span class="optional">Optional</span></label>
             <textarea id="notes" rows="3" maxlength="1500" placeholder="Stone, shape, origin, measurements, or details you want in the listing"></textarea>
             <div class="two-fields">
@@ -103,7 +105,7 @@
       </form>
       <section id="confirmation" class="panel" hidden>
         <div class="review-grid"><img id="review-cover" class="review-cover" alt="Listing cover">
-          <div><h2 id="review-name"></h2><p id="review-price" class="amount"></p><p id="review-quantity" class="hint"></p></div>
+          <div><h2 id="review-name"></h2><p id="review-number" hidden></p><p id="review-price" class="amount"></p><p id="review-quantity" class="hint"></p></div>
         </div>
         <p class="description" id="review-description"></p>
         <dl class="review-facts" id="review-facts"></dl>
@@ -122,6 +124,6 @@
       <p id="status" class="status" role="status" aria-live="polite" tabindex="-1" hidden></p>
     </div>
   </main>
-  <script type="module" src="/admin/inventory/inventory.bundle.js?v=d06c1c366d6c"></script>
+  <script type="module" src="/admin/inventory/inventory.bundle.js?v=efe6885a3c9f"></script>
 </body>
 </html>
