@@ -66,11 +66,11 @@ function checks(parent,label,entries,current,update){
 function photos(parent,initial,limit,update){
  let urls=[...new Set(initial.filter(Boolean))];
  const group=make('details'),gallery=make('div');gallery.className='gallery';const title=make('summary'),upload=make('input');upload.type='file';upload.accept='image/jpeg,image/png,image/webp';upload.multiple=true;
- const main=limit===10;group.open=main;
+ const main=limit>=10;group.open=main;
  const clear=make('button','Remove all photos');clear.type='button';
  clear.onclick=()=>{if(confirm('Remove all main listing photos from this edit?')){urls=[];update([]);draw()}};
  if(main)group.append(clear);
- const label=make('label',main?'Add main listing photos (up to 10 total)':'Add photos');label.append(upload);group.append(title,gallery,label);parent.append(group);
+ const label=make('label',main?'Add main listing photos (up to '+limit+' total)':'Add photos');label.append(upload);group.append(title,gallery,label);parent.append(group);
  function draw(){clear.disabled=!urls.length;title.textContent=(main?'Main listing photos':'Photos')+' ('+urls.length+'/'+limit+')';gallery.replaceChildren();urls.forEach((src,i)=>{const b=make('button');b.type='button';const img=make('img');img.className='thumb';img.src=imageUrl(src);img.alt='';b.append(img,'Remove '+(i+1));b.onclick=()=>{urls.splice(i,1);update([...urls]);draw()};gallery.append(b)});upload.disabled=urls.length>=limit;}
  upload.onchange=async()=>{const files=[...upload.files];upload.value='';if(files.length+urls.length>limit){alert('Choose up to '+limit+' photos total.');return}
  upload.disabled=true;clear.disabled=true;parent.closest('form').querySelector('[type=submit]')?.setAttribute('disabled','');gallery.inert=true;try{const added=await Promise.all(files.map(f=>new Promise((resolve,reject)=>{if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>4000000)return reject(Error('Use JPEG, PNG or WebP files under 4 MB.'));const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(f)})));urls.push(...added);update([...urls]);draw()}catch(e){alert(e.message)}finally{gallery.inert=false;parent.closest('form').querySelector('[type=submit]')?.removeAttribute('disabled');draw()}};draw();
@@ -80,17 +80,11 @@ function editProduct(original){
  const statusLabel=make('label','Available to purchase'),status=make('input');status.type='checkbox';status.checked=p.available!==false;
  const hint=make('small',status.checked?'Published in the shop':'Draft — hidden from the shop');
  status.onchange=()=>{p.available=status.checked;hint.textContent=status.checked?'Published in the shop':'Draft — hidden from the shop'};
+ statusLabel.style.cssText='display:flex;align-items:center;gap:.5rem';status.style.cssText='width:1.3rem;height:1.3rem;min-height:0;margin:0';
  statusLabel.prepend(status);form.append(statusLabel,hint);
  async function saveVisibility(){
    const updated=await api('PATCH',JSON.stringify({id:p.id,version:original.version,available:status.checked}),'application/json');
    delete liveStock[p.id];await refreshStock().catch(()=>{});catalog[catalog.findIndex(item=>item.id===p.id)]=updated;showList();$('message').textContent=p.name+(updated.available?' is published.':' was moved to Drafts.');
- }
- if(p.legacy){
-   form.prepend(make('h2',p.name));
-   const submit=make('button','Save listing status');submit.type='submit';submit.className='primary';form.append(submit);
-   const details=make('a','Edit other product details');details.href='/admin/#/collections/products/entries/'+encodeURIComponent(p.id);form.append(details);
-   form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{await saveVisibility()}catch(error){$('message').textContent=error.message}finally{submit.disabled=false}};
-   $('back').onclick=showList;return;
  }
  field(form,'Product name',p.name,v=>p.name=v.trim()).required=true;
  field(form,'Description',p.description,v=>p.description=v,'textarea');
@@ -99,13 +93,15 @@ function editProduct(original){
  const available = liveStock[key];
  const supplied = obj.stock ?? 1;
  const committed = supplied - (available ?? supplied);
+ if (obj.stock == null) obj.stock = supplied;
  const stock = field(parent,available == null ? 'Total supplied' : 'Available quantity',available ?? supplied,
    value => obj.stock = Number(value) + committed,'number');
  Object.assign(stock,{min:'0',step:'1',required:true});
+ if (obj.oneOfAKind) stock.max = String(Math.max(0,1-committed));
  if (committed) parent.append(make('small',committed+' sold or reserved. Enter the quantity still available.'));
  }
  if(p.variations?.length){form.append(make('h2','Lettered pieces'));for(const v of p.variations){const group=make('details');group.className='variation';group.append(make('summary','Piece '+v.label));form.append(group);amounts(group,v);photos(group,[v.image,...(v.extraImages||[])],4,urls=>{v.image=urls[0];v.extraImages=urls.slice(1)})}}else amounts(form,p);
- photos(form,[p.image,...(p.photos||[])],10,urls=>{p.image=urls[0];p.photos=urls.slice(1)});
+ photos(form,[p.image,...(p.photos||[])],Math.max(10,1+(p.photos||[]).length),urls=>{p.image=urls[0];p.photos=urls.slice(1)});
  checks(form,'Categories and collections',options.categories,(p.categories||[]).filter(v=>v!=='sale'),v=>p.categories=[...v,...(p.categories||[]).filter(key=>key==='sale')]);
  checks(form,'Chakras',options.chakras,p.chakra.map(v=>v.toLowerCase().replaceAll(' ','-')),v=>p.chakra=v);checks(form,'Zodiac signs',options.zodiac,p.zodiac,v=>p.zodiac=v);
  field(form,'Three keywords, separated by commas',(p.properties||[]).join(', '),v=>p.properties=v.split(',').map(x=>x.trim()).filter(Boolean));

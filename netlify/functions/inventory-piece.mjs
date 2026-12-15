@@ -1,4 +1,4 @@
-import {allListings,originalListing} from '../lib/listing-visibility.mjs';
+import {resolveListing} from '../lib/listing-visibility.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import piecePage from '../lib/piece-page.cjs';
@@ -31,7 +31,7 @@ export async function servePiece(request, lookup) {
   const match = new URL(request.url).pathname.match(/^\/pieces\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/);
   if (!match || match[1].length > 100) return reply(404, statusPage('Piece not found'));
   try {
-    const product = await lookup(match[1], request) ?? originalListing(match[1]);
+    const product = resolveListing(match[1], await lookup(match[1], request));
     if (!product || product.available === false) return reply(404, statusPage('Piece not found'));
     const listing = product.oneOfAKind && product.stock == null ? {...product,stock:1} : product;
     return reply(200, piecePage.renderPiecePage(listing, navigationHtml()));

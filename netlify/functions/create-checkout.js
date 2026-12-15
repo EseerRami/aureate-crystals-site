@@ -37,10 +37,11 @@ function loadCatalog() {
 }
 
 function withPublishedProducts(published) {
-  // Bundled products keep their original prices, variants and stock rules.
+  // Only server-validated edits may supersede a bundled product with the same ID.
+  const edits = new Map(published.filter(p=>p.editedOriginal===true).map(p=>[p.id,p]));
   const staticIds = new Set(PRODUCTS.map(p => p.id));
   const drafts = new Set(published.filter(p=>p.available===false).map(p=>p.id));
-  return [...PRODUCTS.filter(p=>!drafts.has(p.id)), ...published.filter(p => p.available !== false && !staticIds.has(p.id))];
+  return [...PRODUCTS.filter(p=>!drafts.has(p.id)).map(p=>edits.get(p.id) ?? p), ...published.filter(p => p.available !== false && !staticIds.has(p.id))];
 }
 
 export default function handler(request) { return createCheckout(request); }

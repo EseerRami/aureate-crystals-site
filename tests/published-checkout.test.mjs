@@ -122,3 +122,58 @@ test('a standalone cleansing kit still registers a receipt without consuming a t
   assert.equal(f.params.metadata.stock_hold,'1');
   assert.equal((await (await f.get()).json()).stock[turtle],12);
 });
+
+import {serveEditor} from '../netlify/functions/product-editor.mjs';
+import {servePiece} from '../netlify/functions/inventory-piece.mjs';
+
+test('all six original products support full edits and keep their checkout IDs', async t => {
+  const prior = process.env.STRIPE_TEST_KEY;
+  process.env.STRIPE_TEST_KEY = 'sk_test_fixture';
+  t.after(() => { if (prior === undefined) delete process.env.STRIPE_TEST_KEY; else process.env.STRIPE_TEST_KEY = prior; });
+  let rows, rev=0;
+  const store={
+    get:()=>structuredClone(rows),
+    getWithMetadata:()=>rows && {data:structuredClone(rows),etag:String(rev)},
+    setJSON(key,data,guard){
+      assert.equal(key,'catalog/v1');
+      assert.deepEqual(guard,rows?{onlyIfMatch:String(rev)}:{onlyIfNew:true});
+      rows=structuredClone(data);rev++;
+      return {modified:true};
+    }
+  };
+  const edit=(method='GET',body)=>serveEditor(new Request(origin+'/editor',{method,body:JSON.stringify(body)}),async()=>{},()=>store);
+  const list=async()=> (await edit()).json();
+  const originals=await list();
+  assert.equal(originals.length,6);
+  for(const product of originals){
+    assert.ok(!product.legacy);
+    assert.equal(product.stock,product.id===turtle?12:1);
+    const response=await edit('POST',{product,version:product.version});
+    assert.equal(response.status,200,await response.text());
+  }
+  const getTurtle=async()=> (await list()).find(p=>p.id===turtle);
+  const p=await getTurtle();
+  const product={...p,stock:4,price:13.25,name:'Test turtle',categories:[...p.categories,'imperfect']};
+  const save=()=>edit('POST',{product,version:p.version});
+  assert.equal((await save()).status,200);
+  assert.equal((await save()).status,409);
+  for(const available of [false,true]){
+    const {version}=await getTurtle();
+    assert.equal((await edit('PATCH',{id:turtle,version,available})).status,200);
+    assert.equal((await getTurtle()).stock,4);
+  }
+  const records=rows.map(r=>r.product);
+  const page=await servePiece(new Request(origin+'/pieces/'+turtle+'/'),async id=>records.find(p=>p.id===id));
+  assert.match(await page.text(),/Test turtle/);
+  const catalog=await serveCatalog(new Request(origin),async()=>records,{get:()=>({sold:{[turtle]:1},holds:{}})});
+  const found=(await catalog.json()).products.filter(p=>p.id===turtle);
+  assert.equal(found.length,1);
+  assert.equal(found[0].stock,3);
+  assert.ok(found[0].categories.includes('imperfect'));
+  const f=fixture(records);
+  assert.equal((await f.get()).status,200);
+  assert.equal((await f.post([{id:turtle,qty:5}])).status,409);
+  assert.equal((await f.post([{id:turtle,qty:1}])).status,200);
+  assert.equal(f.params.line_items[0].price_data.unit_amount,1325);
+  assert.equal((await (await f.get()).json()).stock[turtle],3);
+});

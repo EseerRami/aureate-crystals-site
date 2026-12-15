@@ -1975,7 +1975,7 @@ async function refreshPublishedCatalog() {
       if (!product || ids.has(product.id)) continue;
       ids.add(product.id);
       const original = bundledProducts.find(p=>p.id===product.id);
-      catalog.push(original?.oneOfAKind ? {...original,stock:1} : original || product);
+      catalog.push(product.editedOriginal ? product : original?.oneOfAKind ? {...original,stock:1} : original || product);
     }
     catalog.sort((a,b) => (Date.parse(b.created) || 0) - (Date.parse(a.created) || 0));
     PRODUCTS.splice(0, PRODUCTS.length, ...catalog);
